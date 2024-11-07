@@ -19,6 +19,7 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  let data = 0;
   return (
     <html lang="en">
       <body
