@@ -19,7 +19,7 @@
   "devDependencies": {
     "eslint": "^8.57.1",
     "eslint-config-next": "15.0.2",
-    "husky": "^8.0.0",
+    "husky": "^8.0.3",
     "lint-staged": "^15.2.10",
     "postcss": "^8",
     "prettier": "^3.3.3",
@@ -28,9 +28,6 @@
   "lint-staged": {
     "*.js": "eslint --fix",
     "*.ts": "eslint --fix",
-    "*.tsx": "eslint --fix",
-    "!tailwind.config.js": "",
-    "!webpack.config.js": "",
-    "!babel.config.js": ""
+    "*.tsx": "eslint --fix"
   }
 }
