@@ -1,3 +1,29 @@
 {
-  "extends": "next/core-web-vitals"
+ "env": {
+    "node": true,          // Enable Node.js global variables like `module`
+    "es2020": true,        // Enables ECMAScript 2020 features
+    "browser": true        // Enables browser-specific globals like `window`
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended"
+  ],
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "module"
+  },
+  "rules": {
+    // Custom ESLint rules go here
+    "react/react-in-jsx-scope": "off", // Next.js doesn"t require React to be imported in each file
+    "no-console": "warn", // Warn on console.log statements
+    "semi": ["error", "always"],              // Enforce semicolons
+    "quotes": ["error", "single"],            // Enforce single quotes
+    "jsx-quotes": ["error", "prefer-double"], // Enforce double quotes in JSX
+    "eqeqeq": "error",                        // Require strict equality operators
+    "react/jsx-props-no-spreading": "off",    // Allow props spreading
+    "react/prop-types": "off",
+    "no-unused-vars": ["error", { "vars": "all", "args": "after-used", "ignoreRestSiblings": false }],
+    "no-undef": "error",
+    "@typescript-eslint/explicit-module-boundary-types": "off"
+    }
 }
