@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.app-layout {
+  .main-content {
+    background-color: #2a2d3e;
+  }
+}

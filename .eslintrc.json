@@ -11,6 +11,10 @@
   "plugins": [
     "@typescript-eslint"
   ],
+  "parserOptions": {
+    "ecmaVersion": 12,
+    "sourceType": "module"
+  },
   "rules": {
     // Custom ESLint rules go here
     "react/react-in-jsx-scope": "off", // Next.js doesn"t require React to be imported in each file
@@ -23,7 +27,6 @@
     "react/prop-types": "off",
     "no-undef": "error",
     "@typescript-eslint/explicit-module-boundary-types": "off",
-    "no-unused-vars": "error"  // This will show an error for unused variables
-
-    }
+    "no-unused-vars": "error"
+  }
 }

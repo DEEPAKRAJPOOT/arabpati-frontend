@@ -1,12 +1,11 @@
-import HomePage from './Home';
-
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <HomePage />
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center"></footer>
+    <div className="p-4">
+    <div className="grid grid-cols-3 gap-4">
+      <div className="card bg-[#2a2d3e] p-4 rounded-lg text-white">Card 1</div>
+      <div className="card bg-[#2a2d3e] p-4 rounded-lg text-white">Card 2</div>
+      <div className="card bg-[#2a2d3e] p-4 rounded-lg text-white">Card 3</div>
     </div>
+  </div>
   );
 }
