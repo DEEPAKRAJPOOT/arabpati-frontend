@@ -1,9 +1,12 @@
 
 export default function Header() {
   return (
-    <header className={' bg-[#1a1a2e] text-white flex items-center px-4'}>
-      <h1 className="text-lg font-semibold">Arabpati</h1>
-      {/* Additional header content can go here */}
+    <header className="flex items-center justify-between bg-blue-800 p-4">
+      <div className="text-white font-bold">LuckyBird</div>
+      <div className="flex space-x-4">
+        <button className="bg-green-500 px-4 py-2 rounded text-white">Buy</button>
+        <button className="bg-gray-700 px-4 py-2 rounded text-white">Redeem</button>
+      </div>
     </header>
   );
 }

@@ -26,14 +26,16 @@ export default function RootLayout({ children, chat }) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <StateProvider>
-          <Header />
-          <div className="flex flex-1 overflow-hidden">
-            <Sidebar />
-            <main className="main-content flex-1 overflow-y-auto p-4">
-              {children}
-            </main>
-            {chat}
-          </div>
+        <div className="flex h-screen">
+      <Sidebar />
+      <div className="flex-1 flex flex-col">
+        <Header />
+        <div className="flex flex-1 p-4">
+          {children}
+          {chat}
+        </div>
+      </div>
+    </div>
         </StateProvider>
       </body>
     </html>

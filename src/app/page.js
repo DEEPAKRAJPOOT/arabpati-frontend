@@ -1,11 +1,30 @@
 export default function Home() {
   return (
-    <div className="p-4">
-    <div className="grid grid-cols-3 gap-4">
-      <div className="card bg-[#2a2d3e] p-4 rounded-lg text-white">Card 1</div>
-      <div className="card bg-[#2a2d3e] p-4 rounded-lg text-white">Card 2</div>
-      <div className="card bg-[#2a2d3e] p-4 rounded-lg text-white">Card 3</div>
+    <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="bg-cardPurple p-4 rounded-lg text-center text-white shadow-lg hover:bg-purple-700">
+        Dice
+      </div>
+      <div className="bg-cardPurple p-4 rounded-lg text-center text-white shadow-lg hover:bg-purple-700">
+        Limbo
+      </div>
+      <div className="bg-cardPurple p-4 rounded-lg text-center text-white shadow-lg hover:bg-purple-700">
+        Crash
+      </div>
+      <div className="bg-cardPurple p-4 rounded-lg text-center text-white shadow-lg hover:bg-purple-700">
+        Plinko
+      </div>
+      <div className="bg-cardPurple p-4 rounded-lg text-center text-white shadow-lg hover:bg-purple-700">
+        Tower
+      </div>
+      <div className="bg-cardPurple p-4 rounded-lg text-center text-white shadow-lg hover:bg-purple-700">
+        Keno
+      </div>
+      <div className="bg-cardPurple p-4 rounded-lg text-center text-white shadow-lg hover:bg-purple-700">
+        Mines
+      </div>
+      <div className="bg-cardPurple p-4 rounded-lg text-center text-white shadow-lg hover:bg-purple-700">
+        Roulette
+      </div>
     </div>
-  </div>
   );
 }
