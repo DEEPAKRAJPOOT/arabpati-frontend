@@ -2,7 +2,8 @@ import localFont from 'next/font/local';
 import { StateProvider } from '@/store';
 import Sidebar from '../components/Sidebar';
 import Header from '../components/Header';
-
+import LoginSignup from '@/components/LoginSignup';
+import './global.scss';
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',
   variable: '--font-geist-sans',
@@ -22,20 +23,22 @@ export const metadata = {
 export default function RootLayout({ children, chat }) {
   return (
     <html lang="en">
+
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <StateProvider>
-        <div className="flex h-screen">
-      <Sidebar />
-      <div className="flex-1 flex flex-col">
-        <Header />
-        <div className="flex flex-1 p-4">
-          {children}
-          {chat}
-        </div>
-      </div>
-    </div>
+          <LoginSignup />
+          <div className="flex h-screen">
+            <Sidebar />
+            <div className="flex-1 flex flex-col">
+              <Header />
+              <div className="flex flex-1 p-4">
+                {children}
+                {chat}
+              </div>
+            </div>
+          </div>
         </StateProvider>
       </body>
     </html>
