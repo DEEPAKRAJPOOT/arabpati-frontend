@@ -1,5 +1,6 @@
 .container {
   padding-right: 16px;
+  height: 100%;
 }
 
 .tabContainer {
@@ -17,4 +18,8 @@
 .line {
   background: #1f4071;
   height: 4px;
+}
+
+.fullButton {
+  margin-top: auto;
 }
