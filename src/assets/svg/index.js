@@ -1,5 +1,6 @@
-import toggleLogo from './toggleLogo.svg';
-
+import toggleLogo from './toggle.svg';
+import doubleRight from './double-right.svg';
 export {
-  toggleLogo
+  toggleLogo,
+  doubleRight
 };

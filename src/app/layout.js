@@ -1,9 +1,10 @@
 import localFont from 'next/font/local';
 import { StateProvider } from '@/store';
-import Sidebar from '../components/Sidebar';
 import Header from '../components/Header';
 import LoginSignup from '@/components/LoginSignup';
 import './global.scss';
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import SidebarSection from '../components/SidebarSection';
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',
   variable: '--font-geist-sans',
@@ -29,16 +30,14 @@ export default function RootLayout({ children, chat }) {
       >
         <StateProvider>
           <LoginSignup />
-          <div className="flex h-screen">
-            <Sidebar />
-            <div className="flex-1 flex flex-col">
+          <SidebarProvider>
+              <SidebarSection />
+            <SidebarInset>
               <Header />
-              <div className="flex flex-1 p-4">
-                {children}
-                {chat}
-              </div>
-            </div>
-          </div>
+              {children}
+            </SidebarInset>
+            {chat}
+          </SidebarProvider>
         </StateProvider>
       </body>
     </html>
