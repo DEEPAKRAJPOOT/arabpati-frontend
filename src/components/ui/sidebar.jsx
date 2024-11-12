@@ -39,7 +39,7 @@ function useSidebar() {
 
 const SidebarProvider = React.forwardRef((
   {
-    defaultOpen = true,
+    defaultOpen = false,
     defaultOpenRight = true,
     open: openProp,
     openRight: openPropRight,
