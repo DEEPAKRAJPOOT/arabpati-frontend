@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '../ui/toggle-group';
-import { Coins, DollarSign } from 'lucide-react';
 import { CURRENCY } from '@/constants';
 import Image from 'next/image';
 

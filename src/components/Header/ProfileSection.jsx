@@ -1,7 +1,7 @@
 import React from 'react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
 import Image from 'next/image';
-import { down, profile } from '@/assets/svg';
+import { chevronDown, profile } from '@/assets/svg';
 import { PROFILE_ITEMS } from '@/constants';
 
 function ProfileSection() {
@@ -12,7 +12,8 @@ function ProfileSection() {
         <Image
           width={18}
           height={18}
-          src={down}
+          src={chevronDown}
+          style={{ color: '#fff' }}
           alt="down"
           className="ml-2 transition-transform transform"
         />

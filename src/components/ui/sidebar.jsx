@@ -2,7 +2,6 @@
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
-import { PanelLeft } from 'lucide-react';
 
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
@@ -17,6 +16,8 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import Image from 'next/image';
+import { panelLeft } from '@/assets/svg';
 
 const SIDEBAR_COOKIE_NAME = 'sidebar:state';
 const SIDEBAR_COOKIE_NAME_RIGHT = 'sidebar:stateRight';
@@ -281,7 +282,7 @@ const SidebarTrigger = React.forwardRef(({ className, side, onClick, icon, ...pr
         else toggleSidebar();
       }}
       {...props}>
-      {icon ? icon : <PanelLeft />}
+      {icon ? icon : <Image src={panelLeft} />}
       <span className="sr-only">Toggle Sidebar</span>
     </Button>)
   );
