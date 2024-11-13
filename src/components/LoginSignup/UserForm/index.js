@@ -3,7 +3,6 @@
 import { useForm } from 'react-hook-form';
 // import { z } from 'zod';
 
-import { Button } from '@/components/ui/button';
 import {
     Form,
     FormControl,
@@ -16,13 +15,13 @@ import style from './style.module.scss';
 import { ELEMENT } from '@/common/form-control';
 
 
-const UserForm = ({ controls }) => {
+const UserForm = ({ controls, isSignUp = false }) => {
     const form = useForm({
         mode: 'onBlur',
     });
 
     const onSubmit = (data) => {
-        console.log(data);  // handle form submit here
+        console.log(data);
     };
 
     return (
@@ -59,13 +58,17 @@ const UserForm = ({ controls }) => {
                     })}
 
                     {/* Submit Button */}
-                    <Button
+                    {/* <Button
                         size="lg"
                         className={`w-full mt-auto ${style.fullButton}`}
                         type="submit"
                     >
                         Submit
-                    </Button>
+                    </Button> */}
+
+                    <button type="submit" className="w-full bg-green-500 py-2 mt-4 text-white rounded">
+                        {isSignUp ? 'Sign Up' : 'Sign In'}
+                    </button>
                 </form>
             </Form>
         </div>
