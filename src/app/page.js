@@ -1,5 +1,6 @@
 'use client';
 import { doubleRight } from '@/assets/svg';
+import Banner from '@/components/banner';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { useStateContext } from '@/store';
 import Image from 'next/image';
@@ -8,7 +9,8 @@ export default function Home() {
   const { state, dispatch } = useStateContext();
 
   return (
-    <>
+    <> 
+      <Banner />
       <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-cardPurple p-4 rounded-lg text-center text-white shadow-lg hover:bg-purple-700">
           Dice
