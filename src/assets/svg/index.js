@@ -18,6 +18,14 @@ import minus from './minus.svg';
 import cross from './cross.svg';
 import gripVertical from './gripVertical.svg';
 import panelLeft from './panelLeft.svg';
+import enFlag from './en-flag.svg';
+import chestAndCard from './chest-card.svg';
+import notice from './notice.svg';
+import peoples from './peoples.svg';
+import rain from './rain.svg';
+import task from './task.svg';
+import verified from './verified.svg';
+import setting from './setting.svg';
 
 export {
   toggleLogo,
@@ -39,5 +47,13 @@ export {
   cross,
   minus,
   gripVertical,
-  panelLeft
+  panelLeft,
+  enFlag,
+  chestAndCard,
+  notice,
+  peoples,
+  rain,
+  task,
+  verified,
+  setting,
 };

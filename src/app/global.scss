@@ -39,7 +39,7 @@ input {
 //   @apply text-red-400;
 // }
 .button-floating {
-  @apply fixed bottom-8 right-[17.5rem] p-[6.5px] bg-blue-950 text-white rounded-full shadow-lg transition-all ease-in-out duration-300 hover:bg-blue-600 hover:scale-105;
+  @apply absolute bottom-8 right-[1.5rem] p-[6.5px] bg-blue-950 text-white rounded-full shadow-lg transition-all ease-in-out duration-300 hover:bg-blue-600 hover:scale-105;
 
   &:hover {
     @apply shadow-2xl;
@@ -98,6 +98,7 @@ input {
     --lb-red: 245 108 108;
     --lb-red-100: 251 70 70;
     --lb-yellow-100: 230 162 60;
+    --chat-user-text: 220, 46%, 61%;
   }
   .dark {
     --background: 240 10% 3.9%;
@@ -133,5 +134,61 @@ input {
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+@layer utilities {
+  .hexagon {
+    cursor: default;
+    position: absolute;
+    width: 20px; 
+    height: 11.547005383792516px;
+    background-color: #3786c3;
+    margin: 5.773502691896258px auto 0 auto;
+    box-shadow: 0 0 50px rgba(0,255,255,0);
+    border-left: solid 1px #ffffff;
+    border-right: solid 1px #ffffff;
+    display: grid;
+    transition: 0s;
+  }
+
+  .hexagon:before, .hexagon:after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      width: 14.14213562373095px;
+      height: 14.14213562373095px;
+      transform: scaleY(0.5774) rotate(-45deg);
+      background-color: inherit;
+      left: 1.9289321881345254px;
+      box-shadow: 0 0 50px rgba(0,255,255,0);
+      transition: 0s;
+  }
+
+  .hexagon:before {
+      top: -7.071067811865475px;
+      border-top: solid 1.4142135623730951px #ffffff;
+      border-right: solid 1.4142135623730951px #ffffff;
+  }
+
+  .hexagon:after {
+      bottom: -7.071067811865475px;
+      border-bottom: solid 1.4142135623730951px #ffffff;
+      border-left: solid 1.4142135623730951px #ffffff;
+  }
+
+  .hexagon span {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: absolute;
+      font-size: 8px;
+      color: #ffffff;
+      top: 0.5773502691896257px;
+      left: 0;
+      width: 18px;
+      height: 10.3923px;
+      z-index: 2;
+      background: inherit;
+      transition: 0s;
   }
 }

@@ -182,6 +182,7 @@ const Sidebar = React.forwardRef((
     collapsible = 'offcanvas',
     className,
     children,
+    width = "16rem",
     ...props
   },
   ref
@@ -230,6 +231,7 @@ const Sidebar = React.forwardRef((
       data-collapsible={side == 'right' ? (stateRight === 'collapsed' ? collapsible : '') : (state === 'collapsed' ? collapsible : '')}
       data-variant={variant}
       data-side={side}
+      style={{'--sidebar-width': width}}
     >
       {/* This is what handles the sidebar gap on desktop */}
       <div
