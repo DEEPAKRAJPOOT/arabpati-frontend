@@ -31,7 +31,7 @@ export default function RootLayout({ children, chat }) {
         <StateProvider>
           <LoginSignup />
           <SidebarProvider>
-              <SidebarSection />
+            <SidebarSection />
             <SidebarInset>
               <Header />
               {children}

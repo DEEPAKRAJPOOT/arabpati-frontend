@@ -23,6 +23,21 @@ input::placeholder {
   @apply text-gray-400;
 }
 
+input::-ms-value {
+  @apply text-gray-400;
+}
+
+input {
+  color: white;
+
+  &::-ms-value {
+    color: white;
+  }
+}
+
+// label {
+//   @apply text-red-400;
+// }
 .button-floating {
   @apply fixed bottom-8 right-[17.5rem] p-[6.5px] bg-blue-950 text-white rounded-full shadow-lg transition-all ease-in-out duration-300 hover:bg-blue-600 hover:scale-105;
 
@@ -33,9 +48,9 @@ input::placeholder {
 
 @layer base {
   :root {
-    --background:224 94% 13%;
-    --foreground:253 36% 15%;
-    --header:215.58, 77.19%, 21.18%;
+    --background: 224 94% 13%;
+    --foreground: 253 36% 15%;
+    --header: 215.58, 77.19%, 21.18%;
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
@@ -60,7 +75,7 @@ input::placeholder {
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
     --lb-spacing: 2.5px;
-    --lb-spacing-rem: .025rem;
+    --lb-spacing-rem: 0.025rem;
     --lb-blue-100: 223 232 250;
     --lb-blue-200: 111 125 152;
     --lb-blue-250: 115 140 188;
@@ -82,7 +97,7 @@ input::placeholder {
     --lb-yellow: 255 210 80;
     --lb-red: 245 108 108;
     --lb-red-100: 251 70 70;
-    --lb-yellow-100: 230 162 60
+    --lb-yellow-100: 230 162 60;
   }
   .dark {
     --background: 240 10% 3.9%;
