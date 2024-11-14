@@ -70,9 +70,11 @@ const SidebarProvider = React.forwardRef((
     } else {
       _setOpen(openState);
     }
+    if (typeof window !== 'undefined') {
+      // This sets the cookie to keep the sidebar state.
+      document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
+    }
 
-    // This sets the cookie to keep the sidebar state.
-    document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
   }, [setOpenProp, open]);
 
   const setOpenRight = React.useCallback((value) => {
@@ -82,9 +84,11 @@ const SidebarProvider = React.forwardRef((
     } else {
       _setOpenRight(openStateRight);
     }
+    if (typeof window !== 'undefined') {
+      // This sets the cookie to keep the sidebar state.
+      document.cookie = `${SIDEBAR_COOKIE_NAME_RIGHT}=${openStateRight}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
+    }
 
-    // This sets the cookie to keep the sidebar state.
-    document.cookie = `${SIDEBAR_COOKIE_NAME_RIGHT}=${openStateRight}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
   }, [setOpenPropRight, openRight]);
 
   // Helper to toggle the sidebar.
@@ -111,9 +115,10 @@ const SidebarProvider = React.forwardRef((
         toggleSidebar();
       }
     };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    if (typeof window !== 'undefined') {
+      window.addEventListener('keydown', handleKeyDown);
+      return () => window.removeEventListener('keydown', handleKeyDown);
+    }
   }, [toggleSidebar]);
 
   // We add a state so that we can do data-state="expanded" or "collapsed".
@@ -182,7 +187,7 @@ const Sidebar = React.forwardRef((
     collapsible = 'offcanvas',
     className,
     children,
-    width = "16rem",
+    width = '16rem',
     ...props
   },
   ref
@@ -205,7 +210,7 @@ const Sidebar = React.forwardRef((
 
   if (isMobile) {
     return (
-      (<Sheet open={side == 'right' ? openMobileRight : openMobile} onOpenChange={side == 'right' ? setOpenMobileRight : setOpenMobile} {...props}>
+      (<Sheet open={side === 'right' ? openMobileRight : openMobile} onOpenChange={side === 'right' ? setOpenMobileRight : setOpenMobile} {...props}>
         <SheetContent
           data-sidebar="sidebar"
           data-mobile="true"
@@ -227,11 +232,11 @@ const Sidebar = React.forwardRef((
     (<div
       ref={ref}
       className="group peer hidden md:block text-sidebar-foreground"
-      data-state={side == 'right' ? stateRight : state}
-      data-collapsible={side == 'right' ? (stateRight === 'collapsed' ? collapsible : '') : (state === 'collapsed' ? collapsible : '')}
+      data-state={side === 'right' ? stateRight : state}
+      data-collapsible={side === 'right' ? (stateRight === 'collapsed' ? collapsible : '') : (state === 'collapsed' ? collapsible : '')}
       data-variant={variant}
       data-side={side}
-      style={{'--sidebar-width': width}}
+      style={{ '--sidebar-width': width }}
     >
       {/* This is what handles the sidebar gap on desktop */}
       <div

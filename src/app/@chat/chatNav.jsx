@@ -21,7 +21,7 @@ const ChatNav = () => {
           ({ id, icon, path, tooltip, newNotification = false, value }) => (
             <Tooltip key={id}>
               <TooltipTrigger className="hover:bg-transparent">
-                <Button className="relative bg-transparent shadow-none text-white p-2 hover:bg-transparent">
+                <div className="relative bg-transparent shadow-none text-white p-2 hover:bg-transparent">
                   {
                     <>
                       <Image width={20} height={20} src={icon} alt={tooltip} />
@@ -35,7 +35,7 @@ const ChatNav = () => {
                       )}
                     </>
                   }
-                </Button>
+                </div>
               </TooltipTrigger>
               <TooltipContent sideOffset={8}>{tooltip}</TooltipContent>
             </Tooltip>

@@ -50,7 +50,7 @@ const ChatConversation = () => {
             <div>
               <div className="flex gap-2 items-center">
                 {isVerified && !isBot && (
-                  <Image width={20} height={20} src={verified} />
+                  <Image width={20} height={20} src={verified} alt="chat" />
                 )}
                 {isBot && (
                   <span className="bg-green-600 text-white text-xs rounded-lg uppercase px-2">
