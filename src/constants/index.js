@@ -25,13 +25,13 @@ export const PROFILE_ITEMS = [
 
 export const CURRENCY = [
   {
-    label: 'SC',
-    icon: usd,
-    value:'sc'
-  },
-  {
     label: 'GC',
     icon: coins,
-    value:'gold'
-  }
+    value: 'gold'
+  },
+  {
+    label: 'SC',
+    icon: usd,
+    value: 'sc'
+  },
 ];
