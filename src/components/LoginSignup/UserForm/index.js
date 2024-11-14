@@ -1,18 +1,12 @@
 'use client';
 
-import { useForm } from 'react-hook-form';
-
 import { ELEMENT } from '@/common/form-control';
 import { Button } from '@/components/ui/button';
 import { Controller } from 'react-hook-form';
-const UserForm = ({ controls, isSignUp = false }) => {
-    const { control, handleSubmit } = useForm({
-        mode: 'onBlur',
-    });
+import useUserAuth from '../hooks/useUserAuth';
+const UserForm = ({ controls, isSignUp = false, setOpen }) => {
 
-    const onSubmit = (data) => {
-        console.log(data);
-    };
+    const { control, handleSubmit, onSubmit } = useUserAuth({ setOpen, isSignUp });
 
     return (
         <form

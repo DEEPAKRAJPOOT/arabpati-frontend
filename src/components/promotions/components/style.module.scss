@@ -1,0 +1,31 @@
+.wrapCenter {
+  display: flex;
+  width: 100%;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 2vw 3vw;
+}
+
+.bannerBox {
+  margin-bottom: 24px;
+}
+
+.infoCard {
+  border: 2px dashed #2e5183;
+  padding: 18px;
+  width: 100%;
+  border-radius: 4px;
+  background: #051438;
+  color: #738cbc !important;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.cardColor {
+  background: #10254a;
+}
+
+.cardTextLabelColor {
+  color: #738cbc;
+}

@@ -1,5 +1,5 @@
 import { postRequest } from './axios';
-const API_URL = `${process.env.REACT_APP_BASE_URL}/api/v1`;
+const API_URL = `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1`;
 
 export const UserAuthSession = (data) =>
   postRequest(`${API_URL}/user/auth`, data);
@@ -15,3 +15,11 @@ export const DepositPayment = (data) =>
   postRequest(`${API_URL}/payment/create-payment`, data);
 export const WithdrawPayment = (data) =>
   postRequest(`${API_URL}/payment/withdraw-amount`, data);
+
+
+export const userSignUp = (data) =>
+  postRequest(`${API_URL}/user/sign-up`, data);
+
+
+export const userLogin = (data) =>
+  postRequest(`${API_URL}/user/login`, data);

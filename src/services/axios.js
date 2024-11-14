@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { redirect } from 'react-router-dom';
+// import { redirect } from 'react-router-dom';
 import { getAccessToken, removeLoginToken } from './storageUtils';
 
 const axiosInstance = axios.create();
@@ -13,7 +13,7 @@ export const setupInterceptors = () => {
       const { status } = error.response;
       if (status === 401 || status === 403) {
         removeLoginToken();
-        redirect('/login');
+        // redirect('/login');
       }
 
       return Promise.reject(error);

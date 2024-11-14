@@ -12,13 +12,13 @@ import { useState } from 'react';
 import { SIGNIN, SIGNUP } from './constant';
 
 const LoginSignup = () => {
-    const [open, setOpen] = useState(false);
+    const [open, setOpen] = useState(true);
     const handleOpenChange = (isOpen) => {
         setOpen(isOpen);
     };
 
     return (
-        <Dialog open={!open} onOpenChange={handleOpenChange} modal>
+        <Dialog open={open} onOpenChange={handleOpenChange} modal>
             <DialogContent
                 onPointerDownOutside={(e) => e.preventDefault()}
                 className="p-2 border-radius-0 gap-0 w-full sm:w-[680px]  flex border-none"
@@ -44,10 +44,10 @@ const LoginSignup = () => {
                                 </TabsTrigger>
                             </TabsList>
                             <TabsContent value="siguUp" className="h-full mt-6">
-                                <UserForm controls={SIGNIN} />
+                                <UserForm controls={SIGNIN} isSignUp setOpen={setOpen} />
                             </TabsContent>
                             <TabsContent value="signIn" className="h-full mt-6">
-                                <UserForm controls={SIGNUP} isSignUp />
+                                <UserForm controls={SIGNUP} setOpen={setOpen} />
                             </TabsContent>
                         </Tabs>
                         <div className="hidden sm:block relative">
