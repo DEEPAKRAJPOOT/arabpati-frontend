@@ -1,6 +1,7 @@
 'use client';
 import { doubleRight } from '@/assets/svg';
 import Banner from '@/components/banner';
+import Footer from '@/components/footer/components';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { useStateContext } from '@/store';
 import Image from 'next/image';
@@ -43,6 +44,7 @@ export default function Page() {
           icon={<Image src={doubleRight} alt="logo" />}
         />
       </div>
+      <Footer/>
     </>
 
   );

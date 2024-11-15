@@ -26,6 +26,42 @@ import rain from './rain.svg';
 import task from './task.svg';
 import verified from './verified.svg';
 import setting from './setting.svg';
+import media1  from './casino.svg';
+import media2  from './online-casino.svg';
+import media3  from './sportsbook-review.svg';
+import media4  from './mr-sweepstakes.svg';
+import media5  from './coinku.svg';
+import media6  from './sweeps-king.svg';
+import media7  from './sweep-stake.svg';
+import media8  from './united-gambling.svg';
+import media9  from './outlook.svg';
+import media10  from './covers.svg';
+import media11  from './cards-chat.svg';
+import media12  from './casino-online.svg';
+import media13  from './gamble-usa.svg';
+import media14  from './sweep-stake-casino.svg';
+import media15  from './sweeps-codes.svg';
+import media16  from './deadspin.svg';
+import global1  from './bgaming.svg';
+import global2  from './game-art.svg';
+import global3  from './endorphina.svg';
+import global4  from './booming-games.svg';
+import global5  from './3-oks-gaming.svg';
+import global6  from './belatra-games.svg';
+import footerImg1  from './bticoin.svg';
+import footerImg2  from './ethereum.svg';
+import footerImg3  from './doge-coin.svg';
+import footerImg4  from './lite-coin.svg';
+import footerImg5  from './bit-coin-cash.svg';
+import footerImg6  from './tether.svg';
+import footerImg7  from './sol.svg';
+import footerImg8  from './xrp.svg';
+import footerImg9  from './xlm.svg';
+import footerImg10  from './tron.svg';
+import footerImg11  from './responsible-gambling.svg';
+import footerImg12  from './18-plus.svg';
+import poweredByImg from './powerd-by-img.svg';
+import installButton from './download-button.svg';
 
 export {
   toggleLogo,
@@ -56,4 +92,40 @@ export {
   task,
   verified,
   setting,
+  media1,
+  media2,
+  media3,
+  media4,
+  media5,
+  media6,
+  media7,
+  media8,
+  media9,
+  media10,
+  media11,
+  media12,
+  media13,
+  media14,
+  media15,
+  media16,
+  global1,
+  global2,
+  global3,
+  global4,
+  global5,
+  global6,
+  footerImg1,
+  footerImg2,
+  footerImg3,
+  footerImg4,
+  footerImg5,
+  footerImg6,
+  footerImg7,
+  footerImg8,
+  footerImg9,
+  footerImg10,
+  footerImg11,
+  footerImg12,
+  installButton,
+  poweredByImg
 };
