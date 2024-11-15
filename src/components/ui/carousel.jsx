@@ -4,7 +4,7 @@ import useEmblaCarousel from 'embla-carousel-react';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { arrowLeft, arrowRight } from '@/assets/svg';
+import { chevronLeft, chevronRight } from '@/assets/svg';
 import Image from 'next/image';
 
 const CarouselContext = React.createContext(null);
@@ -164,7 +164,7 @@ const CarouselPrevious = React.forwardRef(({ className, variant = 'outline', siz
       disabled={!canScrollPrev}
       onClick={scrollPrev}
       {...props}>
-      <Image alt="logo" src={arrowLeft} className="h-4 w-4" />
+      <Image alt="logo" src={chevronLeft} className="h-4 w-4" />
       <span className="sr-only">Previous slide</span>
     </Button>)
   );
@@ -185,7 +185,7 @@ const CarouselNext = React.forwardRef(({ className, variant = 'outline', size = 
       disabled={!canScrollNext}
       onClick={scrollNext}
       {...props}>
-      <Image alt="logo" src={arrowRight} className="h-4 w-4" />
+      <Image alt="logo" src={chevronRight} className="h-4 w-4" />
       <span className="sr-only">Next slide</span>
     </Button>)
   );

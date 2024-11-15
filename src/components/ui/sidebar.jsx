@@ -1,3 +1,4 @@
+/* eslint-disable no-undef */
 'use client';
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
@@ -584,7 +585,8 @@ SidebarMenuBadge.displayName = 'SidebarMenuBadge';
 const SidebarMenuSkeleton = React.forwardRef(({ className, showIcon = false, ...props }, ref) => {
   // Random width between 50 to 90%.
   const width = React.useMemo(() => {
-    return `${Math.floor(Math.random() * 40) + 50}%`;
+    const randomNumber = typeof window !== 'undefined' ? `${Math.floor(Math.random() * 40) + 50}%` : 0;
+    return randomNumber;
   }, []);
 
   return (

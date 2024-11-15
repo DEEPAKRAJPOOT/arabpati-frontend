@@ -14,5 +14,5 @@ const PaginationDots = ({ selectedIndex, slideCount, onDotClick }) =>
       ))}
     </div>
   );
-  export default PaginationDots
+  export default PaginationDots;
   

@@ -2,23 +2,23 @@ import { coins, usd } from '@/assets/svg';
 
 export const PROFILE_ITEMS = [
   {
-    label: 'My Account',
+    label: 'myAccount',
     value: 'my-account',
   },
   {
-    label: 'Settings',
+    label: 'settings',
     value: 'settings',
   },
   {
-    label: 'Privacy',
+    label: 'privacy',
     value: 'privacy',
   },
   {
-    label: 'Notifications',
+    label: 'notifications',
     value: 'notifications',
   },
   {
-    label: 'Log Out',
+    label: 'logout',
     value: 'log-out',
   },
 ];

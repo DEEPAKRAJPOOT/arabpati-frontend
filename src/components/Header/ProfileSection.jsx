@@ -4,7 +4,8 @@ import Image from 'next/image';
 import { chevronDown, profile } from '@/assets/svg';
 import { PROFILE_ITEMS } from '@/constants';
 
-function ProfileSection() {
+async function ProfileSection({ t }) {
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="flex items-center hover:bg-[hsl(var(--header))]">
@@ -23,7 +24,7 @@ function ProfileSection() {
         {PROFILE_ITEMS.map((item) => {
           return (
             <DropdownMenuItem className="text-white" key={item.value}>
-              {item?.label}
+              {t(item?.label)}
             </DropdownMenuItem>
           );
         })}

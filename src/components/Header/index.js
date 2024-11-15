@@ -3,7 +3,7 @@ import CoinToggler from './CoinToggler';
 import Logo from './Logo';
 import ProfileSection from './ProfileSection';
 
-export default function Header() {
+export default function Header({ t }) {
   return (
     <header className="flex items-center justify-between bg-[hsl(var(--header))] p-3 shadow-md">
       <Logo />
@@ -13,7 +13,7 @@ export default function Header() {
         <Button className="bg-[#24386d] w-[67px] h-[42px] leading-[42px] cursor-pointer text-center rounded-[30px]" >Redeem</Button>
       </div>
       <div>
-        <ProfileSection />
+        <ProfileSection t={t} />
       </div>
     </header>
   );

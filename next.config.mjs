@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: true,
+  reactStrictMode: false,
+  images: {
+    // domains: [],
+  },
+  output: 'standalone',
+  compress: true,
 };
 
 export default nextConfig;

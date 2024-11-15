@@ -1,4 +1,4 @@
 import Promotions from '@/components/promotions/components';
-export default function Promotion() {
+export default function Page() {
   return (<Promotions />);
 }

@@ -6,7 +6,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { Button } from '@/components/ui/button';
+// import { Button } from '@/components/ui/button';
 import { enFlag } from '@/assets/svg';
 
 const ChatNav = () => {
@@ -18,7 +18,7 @@ const ChatNav = () => {
       </div>
       <div className="flex gap-2">
         {chatNavBtnData?.map(
-          ({ id, icon, path, tooltip, newNotification = false, value }) => (
+          ({ id, icon, tooltip, newNotification = false, value }) => (
             <Tooltip key={id}>
               <TooltipTrigger className="hover:bg-transparent">
                 <div className="relative bg-transparent shadow-none text-white p-2 hover:bg-transparent">
