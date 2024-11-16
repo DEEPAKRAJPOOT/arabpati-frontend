@@ -1,0 +1,32 @@
+'use client';
+const PanelTabs = ({ activeTab = '', setActiveTab = () => { }, tabControls = [] }) => {
+
+    const handleTabClick = (value) => {
+        setActiveTab(value);
+    };
+
+    return (
+        <div className="xl:block sticky top-2 min-w-[180px] max-w-max">
+            <ul className="bg-[rgb(var(--lb-blue-900))] rounded py-2">
+                {tabControls.map((tab) => (
+                    <li
+                        onClick={() => handleTabClick(tab?.value)}
+                        key={tab?.value}
+                        className={`h-8 pt-5 pb-5 hover:bg-[rgb(var(--lb-blue-600))] text-[14px] cursor-pointer ${activeTab === tab.value
+                            ? 'bg-[rgb(var(--lb-blue-600))] border-green-500 border-l-2'
+                            : ''
+                            }`}
+                    >
+                        <div
+                            className="flex items-center h-full text-white indent-4"
+                        >
+                            {tab?.label}
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+};
+
+export default PanelTabs;

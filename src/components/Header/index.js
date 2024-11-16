@@ -5,7 +5,7 @@ import ProfileSection from './ProfileSection';
 
 export default function Header({ t }) {
   return (
-    <header className="flex items-center justify-between bg-[hsl(var(--header))] p-3 shadow-md">
+    <header className="flex items-center justify-between bg-[hsl(var(--header))] p-3 shadow-md sticky top-0">
       <Logo />
       <CoinToggler />
       <div className="flex space-x-4">

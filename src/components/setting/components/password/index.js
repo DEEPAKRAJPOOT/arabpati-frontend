@@ -1,0 +1,150 @@
+'use client';
+
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Eye, EyeOff } from 'lucide-react'; // ShadCN-compatible icons
+import usePassword from '../../hooks/usePassword';
+import { Controller } from 'react-hook-form';
+
+const Password = () => {
+    const { control, handleSubmit, onSubmit } = usePassword();
+    const [showPassword, setShowPassword] = useState({
+        currentPassword: false,
+        newPassword: false,
+        confirmNewPassword: false,
+    });
+
+    const togglePasswordVisibility = (field) => {
+        setShowPassword((prev) => ({ ...prev, [field]: !prev[field] }));
+    };
+
+    return (
+        <section className="border border-[rgb(var(--lb-blue-300))] rounded">
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <div className="p-5 border-b border-[rgb(var(--lb-blue-300))] space-y-5">
+                    {/* Current Password */}
+                    <div className="mb-2">
+                        <div className="text-white text-[14px] font-bold">
+                            Current Password <span className="text-red-500">*</span>
+                        </div>
+                        <Controller
+                            control={control}
+                            name="currentPassword"
+                            rules={{ required: 'Please enter your Current password' }}
+                            render={({ field, fieldState }) => {
+                                const error = fieldState?.error;
+                                return (
+                                    <>
+                                        <div className="flex items-center space-x-2 w-[50%] relative">
+                                            <Input
+                                                type={showPassword.currentPassword ? 'text' : 'password'}
+                                                className={`border border-[rgb(var(--lb-blue-200))] w-[368px] ${error ? 'border-red-500' : ''}`}
+                                                {...field}
+                                            />
+                                            <div
+                                                onClick={() => togglePasswordVisibility('currentPassword')}
+                                                className="absolute right-3 cursor-pointer text-gray-500"
+                                            >
+                                                {showPassword.currentPassword ? <EyeOff /> : <Eye />}
+                                            </div>
+                                        </div>
+                                        {error && <div className="text-red-500 text-sm absolute">{error.message}</div>}
+                                    </>
+                                );
+                            }}
+                        />
+                    </div>
+
+                    {/* New Password */}
+                    <div className="mb-2">
+                        <div className="text-white text-[14px] font-bold">
+                            New Password <span className="text-red-500">*</span>
+                        </div>
+                        <Controller
+                            control={control}
+                            name="newPassword"
+                            rules={{
+                                required: 'Please enter your New Password',
+                                pattern: {
+                                    value: /^(?=.*[A-Za-z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{6,}$/,
+                                    message: 'Password must be at least 6 characters long',
+                                },
+                            }}
+                            render={({ field, fieldState }) => {
+                                const error = fieldState?.error;
+                                return (
+                                    <>
+                                        <div className="flex items-center space-x-2 w-[50%] relative">
+                                            <Input
+                                                type={showPassword.newPassword ? 'text' : 'password'}
+                                                className={`border border-[rgb(var(--lb-blue-200))] w-[368px] ${error ? 'border-red-500' : ''}`}
+                                                {...field}
+                                            />
+                                            <div
+                                                onClick={() => togglePasswordVisibility('newPassword')}
+                                                className="absolute right-3 cursor-pointer text-gray-500"
+                                            >
+                                                {showPassword.newPassword ? <EyeOff /> : <Eye />}
+                                            </div>
+                                        </div>
+                                        {error && <div className="text-red-500 text-sm absolute">{error.message}</div>}
+                                    </>
+                                );
+                            }}
+                        />
+                    </div>
+
+                    {/* Confirm New Password */}
+                    <div className="mb-2">
+                        <div className="text-white text-[14px] font-bold">
+                            Confirm New Password <span className="text-red-500">*</span>
+                        </div>
+                        <Controller
+                            control={control}
+                            name="confirmNewPassword"
+                            rules={{
+                                required: 'Please enter your Confirm New Password',
+                                validate: (value) =>
+                                    value === control._defaultValues.newPassword || 'Passwords do not match',
+                            }}
+                            render={({ field, fieldState }) => {
+                                const error = fieldState?.error;
+                                return (
+                                    <>
+                                        <div className="flex items-center space-x-2 w-[50%] relative">
+                                            <Input
+                                                type={showPassword.confirmNewPassword ? 'text' : 'password'}
+                                                className={`border border-[rgb(var(--lb-blue-200))] w-[368px] ${error ? 'border-red-500' : ''}`}
+                                                {...field}
+                                            />
+                                            <div
+                                                onClick={() => togglePasswordVisibility('confirmNewPassword')}
+                                                className="absolute right-3 cursor-pointer text-gray-500"
+                                            >
+                                                {showPassword.confirmNewPassword ? <EyeOff /> : <Eye />}
+                                            </div>
+                                        </div>
+                                        {error && <div className="text-red-500 text-sm absolute">{error.message}</div>}
+                                    </>
+                                );
+                            }}
+                        />
+                    </div>
+                </div>
+
+                {/* Submit Button */}
+                <div className="mt-0 p-4 flex justify-end">
+                    <Button className="bg-gray-500 py-2 text-white rounded hover:bg-gray-600 mr-2">
+                        Forget Password?
+                    </Button>
+                    <Button type="submit" className="bg-green-500 py-2 text-white rounded hover:bg-green-600">
+                        Submit
+                    </Button>
+                </div>
+            </form>
+        </section>
+    );
+};
+
+export default Password;
