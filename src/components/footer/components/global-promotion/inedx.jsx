@@ -1,5 +1,5 @@
 
-import { FOOTER_IMG_LIST, GLOBAL_PROMOTION_LIST } from '@/constants';
+import { FOOTER_IMG_LIST, GLOBAL_PROMOTION_LIST } from '@/components/footer/constants';
 import Image from 'next/image';
 import React from 'react';
 

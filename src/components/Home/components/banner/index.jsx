@@ -1,0 +1,50 @@
+'use client';
+import * as React from 'react';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from '@/components/ui/carousel';
+import Image from 'next/image';
+import PaginationDots from '@/components/ui/pagination-dots';
+import { banners } from '../../constants';
+import useBanner from '../../hooks/useBanner';
+
+const Banner = () => {
+  const {
+    selectedIndex,
+    setApi,
+    api
+  } = useBanner();
+  return (
+    <Carousel className="relative w-full" setApi={setApi}>
+      <CarouselContent className="mx-6 mt-2">
+        {banners.map((banner) => (
+          <CarouselItem
+            key={banner.id}
+            className="sm:basis-1/2 md:basis-1/3 p-2 overflow-hidden"
+          >
+            <Image
+              src={banner.image}
+              alt={banner.alt}
+              className="object-cover w-full h-auto rounded-lg"
+            />
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselPrevious className="absolute -left-8 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
+
+      <CarouselNext className="absolute -right-8 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
+
+      <PaginationDots
+        selectedIndex={selectedIndex}
+        slideCount={banners.length}
+        onDotClick={(index) => api && api.scrollTo(index)}
+      />
+    </Carousel>
+  );
+};
+
+export default Banner;

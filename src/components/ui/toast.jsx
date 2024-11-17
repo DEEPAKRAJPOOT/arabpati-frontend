@@ -66,7 +66,7 @@ const ToastClose = React.forwardRef(({ className, ...props }, ref) => (
     )}
     toast-close=""
     {...props}>
-    <Image src={cross} className="h-4 w-4" />
+    <Image src={cross} className="h-4 w-4" alt="cross" />
   </ToastPrimitives.Close>
 ));
 ToastClose.displayName = ToastPrimitives.Close.displayName;

@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ToggleGroup, ToggleGroupItem } from '../ui/toggle-group';
-import { CURRENCY } from '@/constants';
 import Image from 'next/image';
-import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 import { coins, usd } from '@/assets/svg';
+import { CURRENCY } from '../constant';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 function CoinToggler() {
   const [selectedCoin, setSelectedCoin] = useState('gold');
@@ -22,7 +22,7 @@ function CoinToggler() {
           type="single"
           value={selectedCoin}
           onValueChange={(value) => setSelectedCoin(value)}
-          className="flex items-center space-x-2 p-2 bg-[rgb(var(--lb-blue-800))] rounded-full"
+          className="flex items-center space-x-2 p-2 bg-[rgb(var(--lb-blue-800))] hover:bg-[rgb(var(--lb-blue-800))] rounded-full"
         >
           <ToggleGroupItem
             key={CURRENCY[0].value}

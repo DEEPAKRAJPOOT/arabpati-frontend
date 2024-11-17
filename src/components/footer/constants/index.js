@@ -1,40 +1,4 @@
-import { coins, footerImg1, footerImg10, footerImg11, footerImg12, footerImg2, footerImg3, footerImg4, footerImg5, footerImg6, footerImg7, footerImg8, footerImg9, global1, global2, global3, global4, global5, global6, media1, media10, media11, media12, media13, media14, media15, media16, media2, media3, media4, media5, media6, media7, media8, media9, usd } from '@/assets/svg';
-
-export const PROFILE_ITEMS = [
-  {
-    label: 'myAccount',
-    value: 'my-account',
-  },
-  {
-    label: 'settings',
-    value: 'settings',
-  },
-  {
-    label: 'privacy',
-    value: 'privacy',
-  },
-  {
-    label: 'notifications',
-    value: 'notifications',
-  },
-  {
-    label: 'logout',
-    value: 'log-out',
-  },
-];
-
-export const CURRENCY = [
-  {
-    label: 'GC',
-    icon: coins,
-    value: 'gold'
-  },
-  {
-    label: 'SC',
-    icon: usd,
-    value: 'sc'
-  },
-];
+import { footerImg1, footerImg10, footerImg11, footerImg12, footerImg2, footerImg3, footerImg4, footerImg5, footerImg6, footerImg7, footerImg8, footerImg9, global1, global2, global3, global4, global5, global6, media1, media10, media11, media12, media13, media14, media15, media16, media2, media3, media4, media5, media6, media7, media8, media9 } from '@/assets/svg';
 
 export const MEDIA_PROMOTION_LIST = [
   {
@@ -106,78 +70,78 @@ export const MEDIA_PROMOTION_LIST = [
 
 export const GLOBAL_PROMOTION_LIST = [
   {
-    img:global1 ,
+    img: global1,
     alt: 'b gaming'
   },
   {
-    img:global2 ,
+    img: global2,
     alt: 'game art'
   },
   {
-    img:global3 ,
+    img: global3,
     alt: 'endorphina'
   },
   {
-    img:global4 ,
+    img: global4,
     alt: 'booming games'
   },
   {
-    img:global5 ,
+    img: global5,
     alt: '3 oaks gaming'
   },
   {
-    img:global6 ,
+    img: global6,
     alt: 'beltara games'
   },
 ];
 
-export const FOOTER_IMG_LIST =[
+export const FOOTER_IMG_LIST = [
   {
-     img:footerImg1 ,
+    img: footerImg1,
     alt: 'bitcoin'
   },
   {
-     img:footerImg2 ,
+    img: footerImg2,
     alt: 'ethereum'
   },
   {
-     img:footerImg3 ,
+    img: footerImg3,
     alt: 'doge coin'
   },
   {
-     img:footerImg4 ,
+    img: footerImg4,
     alt: 'lite coin'
   },
   {
-     img:footerImg5 ,
+    img: footerImg5,
     alt: 'bitcoin cash'
   },
   {
-     img:footerImg6 ,
+    img: footerImg6,
     alt: 'tether'
   },
   {
-     img:footerImg7 ,
+    img: footerImg7,
     alt: 'sol'
   },
   {
-     img:footerImg8 ,
+    img: footerImg8,
     alt: 'xrp'
   },
   {
-     img:footerImg9 ,
+    img: footerImg9,
     alt: 'xlm'
   },
   {
-     img:footerImg10 ,
+    img: footerImg10,
     alt: 'tron'
   },
   {
-     img:footerImg11 ,
+    img: footerImg11,
     alt: 'responsible gambling'
   },
   {
-     img:footerImg12 ,
+    img: footerImg12,
     alt: '18 plus'
   },
 ];

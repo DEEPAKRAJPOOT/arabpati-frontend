@@ -1,11 +1,16 @@
+'use client';
 import React from 'react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../ui/dropdown-menu';
 import Image from 'next/image';
 import { chevronDown, profile } from '@/assets/svg';
-import { PROFILE_ITEMS } from '@/constants';
+import { PROFILE_ITEMS } from '../constant';
+import useProfile from '../hooks/useProfile';
 
-async function ProfileSection({ t }) {
-
+function ProfileSection() {
+  const {
+    handleProfileSection,
+    t,
+  } = useProfile();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="flex items-center hover:bg-[hsl(var(--header))]">
@@ -23,7 +28,7 @@ async function ProfileSection({ t }) {
       <DropdownMenuContent className="bg-[hsl(var(--header))] border-none mt-5 shadow-lg">
         {PROFILE_ITEMS.map((item) => {
           return (
-            <DropdownMenuItem className="text-white" key={item.value}>
+            <DropdownMenuItem className="text-white" onClick={() => handleProfileSection(item.value)} key={item.value}>
               {t(item?.label)}
             </DropdownMenuItem>
           );

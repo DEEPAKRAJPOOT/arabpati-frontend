@@ -1,6 +1,6 @@
 import localFont from 'next/font/local';
 import { StateProvider } from '@/store';
-import Header from '../../components/Header';
+import Header from '../../components/Header/components';
 import LoginSignup from '@/components/LoginSignup';
 import './global.scss';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
@@ -11,6 +11,8 @@ import TranslationsProvider from '@/components/TranslationProvider';
 import i18nConfig from '../../../i18nConfig';
 import { dir } from 'i18next';
 import initTranslations from '../i18n';
+import Footer from '@/components/footer/components';
+import FloatElements from '@/components/FloatElements';
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',
   variable: '--font-geist-sans',
@@ -54,6 +56,8 @@ export default async function RootLayout({ children, params: { locale } }) {
                   <SidebarInset>
                     <Header t={t} />
                     {children}
+                    <FloatElements />
+                    <Footer />
                   </SidebarInset>
                   <ChatModule />
                 </SidebarProvider>

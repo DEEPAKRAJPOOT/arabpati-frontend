@@ -3,5 +3,9 @@
   "settings": "Settings",
   "privacy": "Privacy",
   "notifications": "Notifications",
-  "logout": "Log Out"
+  "logout": "Log Out",
+  "redeem": "Redeem",
+  "buy": "Buy",
+  "myInfo": "My Info",
+  "notice": "Notice"
 }

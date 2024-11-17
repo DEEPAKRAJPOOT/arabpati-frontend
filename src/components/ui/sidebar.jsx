@@ -290,7 +290,7 @@ const SidebarTrigger = React.forwardRef(({ className, side, onClick, icon, ...pr
         else toggleSidebar();
       }}
       {...props}>
-      {icon ? icon : <Image src={panelLeft} />}
+      {icon ? icon : <Image src={panelLeft} alt="left-panel" />}
       <span className="sr-only">Toggle Sidebar</span>
     </Button>)
   );

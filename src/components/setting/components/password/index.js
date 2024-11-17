@@ -3,9 +3,10 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Eye, EyeOff } from 'lucide-react'; // ShadCN-compatible icons
 import usePassword from '../../hooks/usePassword';
 import { Controller } from 'react-hook-form';
+import { eye, eyeOff } from '@/assets/svg';
+import Image from 'next/image';
 
 const Password = () => {
     const { control, handleSubmit, onSubmit } = usePassword();
@@ -46,7 +47,7 @@ const Password = () => {
                                                 onClick={() => togglePasswordVisibility('currentPassword')}
                                                 className="absolute right-3 cursor-pointer text-gray-500"
                                             >
-                                                {showPassword.currentPassword ? <EyeOff /> : <Eye />}
+                                                {showPassword.currentPassword ? <Image src={eyeOff} alt="eye-off" /> : <Image src={eye} alt="eye" />}
                                             </div>
                                         </div>
                                         {error && <div className="text-red-500 text-sm absolute">{error.message}</div>}
@@ -85,7 +86,7 @@ const Password = () => {
                                                 onClick={() => togglePasswordVisibility('newPassword')}
                                                 className="absolute right-3 cursor-pointer text-gray-500"
                                             >
-                                                {showPassword.newPassword ? <EyeOff /> : <Eye />}
+                                                {showPassword.newPassword ? <Image src={eyeOff} alt="eye-off" /> : <Image src={eye} alt="eye" />}
                                             </div>
                                         </div>
                                         {error && <div className="text-red-500 text-sm absolute">{error.message}</div>}
@@ -122,7 +123,7 @@ const Password = () => {
                                                 onClick={() => togglePasswordVisibility('confirmNewPassword')}
                                                 className="absolute right-3 cursor-pointer text-gray-500"
                                             >
-                                                {showPassword.confirmNewPassword ? <EyeOff /> : <Eye />}
+                                                {showPassword.confirmNewPassword ? <Image src={eyeOff} alt="eye-off" /> : <Image src={eye} alt="eye" />}
                                             </div>
                                         </div>
                                         {error && <div className="text-red-500 text-sm absolute">{error.message}</div>}

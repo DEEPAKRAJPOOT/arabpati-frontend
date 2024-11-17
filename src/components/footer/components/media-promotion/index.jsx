@@ -1,4 +1,4 @@
-import { MEDIA_PROMOTION_LIST } from '@/constants';
+import { MEDIA_PROMOTION_LIST } from '@/components/footer/constants';
 import Image from 'next/image'
 import React from 'react'
 
