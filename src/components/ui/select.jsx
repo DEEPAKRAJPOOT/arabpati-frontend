@@ -23,7 +23,7 @@ const SelectTrigger = React.forwardRef(({ className, children, ...props }, ref) 
     {...props}>
     {children}
     <SelectPrimitive.Icon asChild>
-      <Image src={chevronDown} className="h-4 w-4 opacity-50" />
+      <Image src={chevronDown} className="h-4 w-4 opacity-50" alt="arrow-icon" />
     </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
 ));
@@ -34,7 +34,7 @@ const SelectScrollUpButton = React.forwardRef(({ className, ...props }, ref) => 
     ref={ref}
     className={cn('flex cursor-default items-center justify-center py-1', className)}
     {...props}>
-    <Image src={chevronUp} className="h-4 w-4" />
+    <Image src={chevronUp} className="h-4 w-4" alt="arrow-icon" />
   </SelectPrimitive.ScrollUpButton>
 ));
 SelectScrollUpButton.displayName = SelectPrimitive.ScrollUpButton.displayName;
@@ -44,7 +44,7 @@ const SelectScrollDownButton = React.forwardRef(({ className, ...props }, ref) =
     ref={ref}
     className={cn('flex cursor-default items-center justify-center py-1', className)}
     {...props}>
-    <Image src={chevronDown} className="h-4 w-4" />
+    <Image src={chevronDown} className="h-4 w-4" alt="arrow-icon" />
   </SelectPrimitive.ScrollDownButton>
 ));
 SelectScrollDownButton.displayName =
@@ -92,7 +92,7 @@ const SelectItem = React.forwardRef(({ className, children, ...props }, ref) => 
     {...props}>
     <span className="absolute right-2 flex h-3.5 w-3.5 items-center justify-center">
       <SelectPrimitive.ItemIndicator>
-        <Image src={check} className="h-4 w-4" />
+        <Image src={check} className="h-4 w-4" alt="arrow-icon" />
       </SelectPrimitive.ItemIndicator>
     </span>
     <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

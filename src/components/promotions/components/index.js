@@ -41,7 +41,7 @@ const Promotions = () => {
         <div className="w-full mb-1">
             <p className="text-16 md:text-18 font-bold text-white">Prize pool: 20,000 SC</p>
             <div className="flex gap-4 mt-4 mb-2">
-                <div style={{ color: '#738cbc' }} className={`font-bold text-10 md:text-12 text-center w-[50%] flex items-center justify-center ${style.cardTextLabelColor}`}>
+                <div style={{ color: '#738cbc' }} className={`font-bold  text-10 md:text-12 text-center w-[50%] flex items-center justify-center ${style.cardTextLabelColor}`}>
                     Prize
                 </div>
                 <div style={{ color: '#738cbc' }} className={`font-bold text-11 md:text-13 text-center w-[50%] flex items-center justify-center ${style.cardTextLabelColor}`}>

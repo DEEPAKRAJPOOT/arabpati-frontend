@@ -33,3 +33,9 @@ export const TABLE_CONFIG = [
         value: 'balance',
     }
 ];
+
+export const TABLE_SELECT_COUNT = [
+    { label: 11, value: 11 },
+    { label: 25, value: 25 },
+    { label: 25, value: 51 }
+];

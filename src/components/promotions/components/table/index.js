@@ -3,7 +3,8 @@
 import Tabs from '@/common/components/custom-tab';
 import CustomTableCard from '@/common/components/custom-table';
 import { useState } from 'react';
-import { TABLE_CONFIG } from '../../constant';
+import { TABLE_CONFIG, TABLE_SELECT_COUNT } from '../../constant';
+import CustomSelect from '@/common/components/custom-select';
 const options = [
     {
         label: 'My Plays',
@@ -73,10 +74,15 @@ const tableData = [
 
     },
 ];
+
+
 const TableComponent = () => {
     const [active, setActive] = useState('plays');
     return <div>
-        <Tabs options={options} active={active} setActive={setActive} />
+        <div className="flex justify-between">
+            <Tabs options={options} active={active} setActive={setActive} />
+            <CustomSelect options={TABLE_SELECT_COUNT} className="w-[120px]" />
+        </div>
         <div className="mt-4">
             <CustomTableCard controls={TABLE_CONFIG} data={tableData} />
         </div>

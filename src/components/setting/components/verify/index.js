@@ -1,6 +1,6 @@
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
-
-
+import BasicInformation from './basic-information';
+import NameVerification from './name-verification';
 const Verify = () => {
     return <section>
         <div className="text-white text-[14px] font-bold">Your account status: <span className="text-red-500 text-[14px] font-bold">Not Verified</span></div>
@@ -14,7 +14,7 @@ const Verify = () => {
                         Basic Information: <span className="text-red-500 text-[14px] font-bold">(Not Verified)</span></div>
                 </AccordionTrigger>
                 <AccordionContent className="border-t border-[rgb(var(--lb-blue-300))]">
-                    Yes. It adheres to the WAI-ARIA design pattern.
+                    <BasicInformation />
                 </AccordionContent>
             </AccordionItem>
             <AccordionItem
@@ -25,8 +25,7 @@ const Verify = () => {
                     <div className="text-white text-[13px] font-bold">Name Verification: <span className="text-red-500 text-[14px] font-bold">(Not Verified)</span></div>
                 </AccordionTrigger>
                 <AccordionContent className="border-t border-[rgb(var(--lb-blue-300))]">
-                    Yes. It comes with default styles that matches the other
-                    components&apos; aesthetic.
+                    <NameVerification />
                 </AccordionContent>
             </AccordionItem>
         </Accordion>
