@@ -140,55 +140,56 @@ input {
   .hexagon {
     cursor: default;
     position: absolute;
-    width: 20px; 
+    width: 20px;
     height: 11.547005383792516px;
     background-color: #3786c3;
     margin: 5.773502691896258px auto 0 auto;
-    box-shadow: 0 0 50px rgba(0,255,255,0);
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0);
     border-left: solid 1px #ffffff;
     border-right: solid 1px #ffffff;
     display: grid;
     transition: 0s;
   }
 
-  .hexagon:before, .hexagon:after {
-      content: "";
-      position: absolute;
-      z-index: 1;
-      width: 14.14213562373095px;
-      height: 14.14213562373095px;
-      transform: scaleY(0.5774) rotate(-45deg);
-      background-color: inherit;
-      left: 1.9289321881345254px;
-      box-shadow: 0 0 50px rgba(0,255,255,0);
-      transition: 0s;
+  .hexagon:before,
+  .hexagon:after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    width: 14.14213562373095px;
+    height: 14.14213562373095px;
+    transform: scaleY(0.5774) rotate(-45deg);
+    background-color: inherit;
+    left: 1.9289321881345254px;
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0);
+    transition: 0s;
   }
 
   .hexagon:before {
-      top: -7.071067811865475px;
-      border-top: solid 1.4142135623730951px #ffffff;
-      border-right: solid 1.4142135623730951px #ffffff;
+    top: -7.071067811865475px;
+    border-top: solid 1.4142135623730951px #ffffff;
+    border-right: solid 1.4142135623730951px #ffffff;
   }
 
   .hexagon:after {
-      bottom: -7.071067811865475px;
-      border-bottom: solid 1.4142135623730951px #ffffff;
-      border-left: solid 1.4142135623730951px #ffffff;
+    bottom: -7.071067811865475px;
+    border-bottom: solid 1.4142135623730951px #ffffff;
+    border-left: solid 1.4142135623730951px #ffffff;
   }
 
   .hexagon span {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: absolute;
-      font-size: 8px;
-      color: #ffffff;
-      top: 0.5773502691896257px;
-      left: 0;
-      width: 18px;
-      height: 10.3923px;
-      z-index: 2;
-      background: inherit;
-      transition: 0s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    font-size: 8px;
+    color: #ffffff;
+    top: 0.5773502691896257px;
+    left: 0;
+    width: 18px;
+    height: 10.3923px;
+    z-index: 2;
+    background: inherit;
+    // transition: 0s;
   }
 }
