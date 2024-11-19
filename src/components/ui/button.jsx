@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
-
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
@@ -34,15 +33,34 @@ const buttonVariants = cva(
   }
 );
 
-const Button = React.forwardRef(({ className, variant, size, asChild = false, ...props }, ref) => {
+// Spinner component
+const Spinner = () => (
+  <div className="flex justify-center items-center space-x-2">
+    <div className="w-3 h-3 rounded-full bg-[rgb(var(--lb-blue-400))] animate-pulse"></div>
+    <div className="w-3 h-3 rounded-full bg-[rgb(var(--lb-blue-600))] animate-pulse animation-delay-200"></div>
+    <div className="w-3 h-3 rounded-full bg-[rgb(var(--lb-blue-800))] animate-pulse animation-delay-400"></div>
+  </div>
+);
+
+const Button = React.forwardRef(({ className, variant, size, asChild = false, loading, ...props }, ref) => {
   const Comp = asChild ? Slot : 'button';
+
   return (
-    (<Comp
+    <Comp
       className={cn(buttonVariants({ variant, size, className }))}
       ref={ref}
-      {...props} />)
+      disabled={loading}  // Disable the button if loading is true
+      {...props}
+    >
+      {loading ? (
+        <Spinner />  // Show spinner when loading is true
+      ) : (
+        props.children  // Show button text when not loading
+      )}
+    </Comp>
   );
 });
+
 Button.displayName = 'Button';
 
 export { Button, buttonVariants };
