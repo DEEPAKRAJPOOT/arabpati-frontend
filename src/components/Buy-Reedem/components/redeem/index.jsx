@@ -69,7 +69,7 @@ const Redeem = () => {
           Warning:
         </p>
         <p>
-          You Can reedem after{' '}
+          You Can reedem after
           <span className="underline cursor-pointer">seeting email</span>.
         </p>
       </div>
@@ -84,7 +84,7 @@ const Redeem = () => {
               <div>
                 <Label className="flex flex-col">
                   <p className="flex items-center">
-                    Redeemable{' '}
+                    Redeemable
                     <Image
                       src={circleHelp}
                       alt="circle help icon"
@@ -108,7 +108,7 @@ const Redeem = () => {
             <div className="relative">
               <Input
                 type="text"
-                className="text-white rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-gray-500"
+                className="text-white rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-2 border-[rgb(var(--lb-blue-400))]"
               />
               <Image
                 src={usd}
@@ -122,7 +122,7 @@ const Redeem = () => {
             <Label>Bitcoin(BTC) Address</Label>
             <Input
               type="text"
-              className="text-white rounded-md bg-[rgb(var(--lb-blue-900))]  border-gray-500 p-5"
+              className="text-white rounded-md bg-[rgb(var(--lb-blue-900))] border-2 border-[rgb(var(--lb-blue-400))] p-5"
             />
           </div>
           <div className="space-y-2">
@@ -147,7 +147,7 @@ const Redeem = () => {
               <Input
                 type="text"
                 placeholder="0.000"
-                className="text-white bg-[rgb(var(--lb-blue-900))]  border-gray-500 rounded-md p-5"
+                className="text-white bg-[rgb(var(--lb-blue-900))] border-2  border-[rgb(var(--lb-blue-400))] rounded-md p-5"
               />
               <Image
                 src={selectedCrypto.icon}

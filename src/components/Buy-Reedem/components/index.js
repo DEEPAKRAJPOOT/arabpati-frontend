@@ -12,7 +12,7 @@ import Tab from './tab';
 const BuyReedem = ({ isOpen, handleClick, buttonType}) => {
   return (
     <Dialog open={isOpen} onOpenChange={handleClick} className="">
-      <DialogContent className="w-full max-w-lg  mx-auto mb-6 rounded-lg shadow-lg border-none">
+      <DialogContent className="max-w-lg  mx-auto mb-6 rounded-lg shadow-lg border-none">
         <DialogHeader className="flex flex-row justify-between mx-3">
           <div className="flex justify-center items-center space-x-4">
             <Image src={storeIcon} alt="sotre image" />
