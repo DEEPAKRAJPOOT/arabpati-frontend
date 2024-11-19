@@ -8,8 +8,6 @@ import Redeem from '../redeem';
 
 const Tab = ({ buttonType }) => {
   const [active, setActive] = useState('buy');
-  console.log('buttonType',buttonType);
-  
   useEffect(() => {
     if (buttonType) {
       setActive(buttonType);
