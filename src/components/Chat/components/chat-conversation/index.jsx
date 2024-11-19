@@ -28,7 +28,7 @@ const ChatConversation = () => {
             <div className="relative">
               <Button className="bg-transparent shadow-none p-0 h-auto hover:bg-transparent">
                 <Avatar className="w-11 h-11">
-                  <AvatarImage src={avatar} alt={username} />
+                  <AvatarImage src={avatar.src} alt={username} />
                   <AvatarFallback>{username}</AvatarFallback>
                 </Avatar>
 
