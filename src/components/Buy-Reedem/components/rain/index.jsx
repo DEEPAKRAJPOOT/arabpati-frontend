@@ -11,8 +11,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import Image from 'next/image';
 import React from 'react';
+import useRain from '../../hooks/useRain';
+import { Msg } from '../../constants';
 
 const Rain = () => {
+  const {currency,message,playerType,rainCurrencyList,setMessage,setPlayerType,handleSelect}=useRain();
   return (
     <div className="text-white my-2 w-full">
       <div className="my-2 ">
@@ -20,35 +23,34 @@ const Rain = () => {
           <Label>Rain Amount</Label>
 
           <span className="text-gray-400 font-semibold text-sm">
-            0.1 SC - 100 SC
+            {currency.range}
           </span>
         </div>
         <div className="flex items-center border-2 border-[rgb(var(--lb-blue-400))]  bg-[rgb(var(--lb-blue-400))] rounded-md">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button className="bg-[rgb(var(--lb-blue-400))]  hover:bg-[rgb(var(--lb-blue-400))]  text-white w-[120px]">
-                <Image src={usd} alt="usd" className="h-5 w-5" />
-                SC
+                <Image src={currency?.icon} alt="usd" className="h-5 w-5" />
+                {currency?.name}
                 <Image src={chevronDown} alt="drop down icon" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none">
               <DropdownMenuGroup>
-                <DropdownMenuItem>
-                  <Image src={usd} alt="usd" className="h-4 w-4" />
-                  <span>SC</span>
+                {rainCurrencyList.map(item=>(
+                  <DropdownMenuItem key={item.id} onClick={() => handleSelect(item)}>
+                  <Image src={item.icon} alt={item.name} className="h-4 w-4" />
+                  <span>{item.name}</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Image src={coins} alt="coins" className="h-4 w-4" />
-                  <span>GC</span>
-                </DropdownMenuItem>
+                ))}
+                
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
 
           <Input
             type="text"
-            placeholder="1"
+            placeholder={currency.placeholder}
             className="text-white text-end rounded-md border-none bg-[rgb(var(--lb-blue-900))] p-5"
           />
         </div>
@@ -57,22 +59,24 @@ const Rain = () => {
         <div className="flex justify-between">
           <Label>Player Number</Label>
 
-          <span className="text-gray-400 font-semibold text-sm">5-30</span>
+          <span className="text-gray-400 font-semibold text-sm">
+            {playerType==='All'?'5-50':'5-10'}
+          </span>
         </div>
         <div className="flex items-center border-2 border-[rgb(var(--lb-blue-400))]  bg-[rgb(var(--lb-blue-400))] rounded-md">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button className="bg-[rgb(var(--lb-blue-400))]  hover:bg-[rgb(var(--lb-blue-400))] text-white w-[120px]">
-                All
+                {playerType}
                 <Image src={chevronDown} alt="drop down icon" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none">
               <DropdownMenuGroup>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={()=>setPlayerType('All')} >
                   <span>All</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={()=>setPlayerType('VIP ONLY')}>
                   <span>VIP ONLY</span>
                 </DropdownMenuItem>
               </DropdownMenuGroup>
@@ -94,7 +98,7 @@ const Rain = () => {
             <div className="relative">
               <Input
                 type="text"
-                placeholder="Good luck everyone!"
+                placeholder={message?.msg}
                 className="text-white bg-[rgb(var(--lb-blue-900))] border-2 border-[rgb(var(--lb-blue-400))] rounded-md p-5"
               />
               <Image
@@ -106,21 +110,12 @@ const Rain = () => {
           </DropdownMenuTrigger>
           <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none">
             <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <span>Good luck everyone!</span>
+              {Msg.map(msg=>(
+                <DropdownMenuItem key={msg.id} onClick={() => setMessage(msg)}>
+                <span>{msg.msg}</span>
               </DropdownMenuItem>
-              <DropdownMenuItem>
-                <span>This site is amazing</span>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <span>Love you so much</span>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <span>What a day of luck</span>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <span>Winner winner bird dinner</span>
-              </DropdownMenuItem>
+              ))}
+              
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

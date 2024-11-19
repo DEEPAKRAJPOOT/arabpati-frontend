@@ -1,4 +1,5 @@
 import { bchIcon, btcIcon, dogeIcon, ethIcon, ltcIcon, solIcon, trxIcon, usdtIcon, xlmIcon, xrpIcon } from '@/assets/png';
+import { coins, usd } from '@/assets/svg';
 
 export const options = [
     {
@@ -96,5 +97,58 @@ export const REEDEM_DROPDOWN_LIST = [
         id: 10,
         icon: solIcon,
         name: 'sol',
+    },
+];
+
+export const RainCurrencyList = [
+    {
+        id: 1,
+        icon: coins,
+        name: 'GC',
+        placeholder: '50000',
+        range: '50000GC - 5000000GC'
+    },
+    {
+        id: 2,
+        icon: usd,
+        name: 'SC',
+        placeholder: '1',
+        range: '0.1SC - 100SC'
+    },
+];
+
+export const Msg=[
+    {
+        id:1 ,
+        msg:'Good luck everyone!'
+    },
+    {
+        id:2 ,
+        msg:'This site is amazing'
+    },
+    {
+        id:3 ,
+        msg:'Love you so much'
+    },
+    {
+        id:4 ,
+        msg:'What a day of luck'
+    },
+    {
+        id:5 ,
+        msg:'Winner winner bird dinner'
+    },
+];
+
+export const TipCurrencyList = [
+    {
+        id: 1,
+        icon: coins,
+        name: 'GC',
+    },
+    {
+        id: 2,
+        icon: usd,
+        name: 'SC',
     },
 ];

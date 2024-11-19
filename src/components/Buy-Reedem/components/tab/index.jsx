@@ -6,13 +6,19 @@ import Rain from '../rain';
 import Tips from '../tips';
 import Redeem from '../redeem';
 
-const Tab = ({ buttonType }) => {
+const Tab = ({ buttonType,onTabChange }) => {
   const [active, setActive] = useState('buy');
   useEffect(() => {
     if (buttonType) {
       setActive(buttonType);
     }
   }, [buttonType]);
+
+  useEffect(() => {
+    if (onTabChange) {
+      onTabChange(active);
+    }
+  }, [active, onTabChange]);
   return (
     <div className="flex justify-center items-center flex-col w-full">
       <Tabs options={options} active={active} setActive={setActive} />

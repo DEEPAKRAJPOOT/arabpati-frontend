@@ -6,26 +6,34 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import Image from 'next/image';
-import React from 'react';
+import React, { useState } from 'react';
 import Tab from './tab';
 
-const BuyReedem = ({ isOpen, handleClick, buttonType}) => {
+const BuyReedem = ({ isOpen, handleClick, buttonType }) => {
+  const [currentTab, setCurrentTab] = useState(buttonType || 'buy');
+  const tabLabels = {
+    buy: 'Buy Transaction',
+    redeem: 'Redeem Transaction',
+    rain: 'Rain Transaction',
+    tips: 'Tips Transaction',
+  };
   return (
     <Dialog open={isOpen} onOpenChange={handleClick} className="">
       <DialogContent className="max-w-lg  mx-auto mb-6 rounded-lg shadow-lg border-none">
-        <DialogHeader className="flex flex-row justify-between mx-3">
-          <div className="flex justify-center items-center space-x-4">
+        <DialogHeader className="flex flex-row justify-between">
+          <div className="flex justify-center items-center space-x-2">
             <Image src={storeIcon} alt="sotre image" />
             <DialogTitle className="text-white">Store</DialogTitle>
           </div>
-          <p className="text-green-400"><a href="#">Buy Transaction</a></p>
-          <button onClick={handleClick} className="">
+          <div className="flex">
+            <p className="text-green-400 mr-3 font-semibold underline text-sm"><a href="#">{tabLabels[currentTab]}</a></p>
             <Image
               src={cross}
               alt="close icon"
-              style={{ filter: 'invert(1)' }}
+              onClick={handleClick}
+              className="invert hover:bg-gray-500 rounded-xl"
             />
-          </button>
+          </div>
         </DialogHeader>
         <div style={{
           maxHeight: '24rem',
@@ -33,7 +41,7 @@ const BuyReedem = ({ isOpen, handleClick, buttonType}) => {
           scrollbarWidth: 'none',
           msOverflowStyle: 'none',
         }}>
-          <Tab buttonType={buttonType} />
+          <Tab buttonType={buttonType} onTabChange={setCurrentTab} />
         </div>
       </DialogContent>
     </Dialog>

@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Form } from '@/components/ui/form';
 import { btcIcon } from '@/assets/png';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const Redeem = () => {
   const { isOpen, handleClick, handleSelect, selectedCrypto, cryptoCurency } =
@@ -43,22 +44,24 @@ const Redeem = () => {
               <Image src={chevronDown} alt="drop down icon" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none h-56 overflow-y-auto">
-            <DropdownMenuGroup>
-              {cryptoCurency?.map((crypto) => (
-                <DropdownMenuItem
-                  key={crypto.id}
-                  onClick={() => handleSelect(crypto)}
-                >
-                  <Image
-                    src={crypto.icon}
-                    alt={crypto.name}
-                    className="h-4 w-4"
-                  />
-                  <span>{crypto.name}</span>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuGroup>
+          <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none">
+            <ScrollArea className='h-56'>
+              <DropdownMenuGroup>
+                {cryptoCurency?.map((crypto) => (
+                  <DropdownMenuItem
+                    key={crypto.id}
+                    onClick={() => handleSelect(crypto)}
+                  >
+                    <Image
+                      src={crypto.icon}
+                      alt={crypto.name}
+                      className="h-4 w-4"
+                    />
+                    <span>{crypto.name}</span>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuGroup>
+            </ScrollArea>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -128,7 +131,7 @@ const Redeem = () => {
           <div className="space-y-2">
             <div className="flex justify-between">
               <span className="text-sm font-bold">Transaction Fee:</span>
-              <span className="text-green-400 font-semibold">0.05 BTC</span>
+              <span className="text-green-400 font-semibold">0.05 {selectedCrypto?.name?.toUpperCase()}</span>
             </div>
           </div>
           <div>
@@ -172,4 +175,4 @@ const Redeem = () => {
   );
 };
 
-export default Redeem
+export default Redeem;
