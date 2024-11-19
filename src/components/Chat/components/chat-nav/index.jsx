@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import React from 'react';
-import { chatNavBtnData } from './constant';
 import {
   Tooltip,
   TooltipContent,
@@ -8,6 +7,7 @@ import {
 } from '@/components/ui/tooltip';
 // import { Button } from '@/components/ui/button';
 import { enFlag } from '@/assets/svg';
+import { chatNavBtnData } from '../../constants';
 
 const ChatNav = () => {
   return (
