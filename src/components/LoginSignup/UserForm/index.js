@@ -13,7 +13,7 @@ const UserForm = ({ controls, isSignUp = false, setOpen }) => {
             onSubmit={handleSubmit(onSubmit)}
             className="space-y-5 h-full flex flex-col pr-4"
         >
-            {controls.map((item) => {
+            {controls?.map((item) => {
                 const Component = ELEMENT[item.type];
                 const isCheckbox = item.type === 'checkbox';
 
