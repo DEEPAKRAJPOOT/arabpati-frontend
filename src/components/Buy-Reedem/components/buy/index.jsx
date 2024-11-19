@@ -1,0 +1,58 @@
+import { storeBanner } from '@/assets/png';
+import { coins, usd } from '@/assets/svg';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from '@/components/ui/card';
+import Image from 'next/image';
+import React from 'react';
+import { BuyList } from '../../constants';
+
+const Buy = () => {
+  return (
+    <div className=''>
+      <Image src={storeBanner} alt="store banner image"  className='my-4 w-[95%] mx-auto ' />
+      <p className="text-green-300 ml-3">
+        Get 1 treasure chest for every purchase of 10$
+      </p>
+
+      <div className="grid grid-cols-2">
+        {BuyList.map((item) => (
+          <Card
+            key={item.id}
+            className="w-auto max-w-52 m-2 bg-[rgb(var(--lb-blue-900))] text-white border-none"
+          >
+            <CardHeader className="flex flex-row items-center m-0 p-0 bg-blue-950 rounded-t-lg">
+              <Image src={usd} alt="usd image" className="w-5 h-5 m-2" />
+              <p className="text-sm"> {`${item.amount} Free ss Cash`}</p>
+            </CardHeader>
+            <CardContent className="m-0 p-0">
+              <Image
+                src={coins}
+                alt="glod coin image"
+                className="my-1 mx-auto h-14 w-14"
+              />
+              <p className="text-white font-bold text-center text-sm">
+                {item.coins}
+              </p>
+              <p className="text-white font-bold text-center text-sm">
+                Gold Coins
+              </p>
+            </CardContent>
+            <CardFooter className="m-0 p-0">
+              <Button className="bg-green-300 hover:bg-green-400 w-screen m-3">
+                <span className="text-black font-bold">{`$${item.amount}`}</span>
+              </Button>
+            </CardFooter>
+          </Card>
+        ))}
+      </div>
+      <p className='text-gray-400 text-center'>Maximum puchase of $9000 USD per day</p>
+    </div>
+  );
+};
+
+export default Buy;

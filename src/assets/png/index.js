@@ -3,5 +3,18 @@ import banner1 from './banner-01.png';
 import banner2 from './banner-02.png';
 import banner3 from './banner-03.png';
 import defaultGameImage from './gameimage.png';
+import storeBanner from './storebanner.png';
+import btcIcon from './btcicon.png';
+import ethIcon from './ethiconicon.png';
+import dogeIcon from './dogeicon.png';
+import ltcIcon from './ltcicon.png';
+import bchIcon from './bchicon.png';
+import usdtIcon from './usdticon.png';
+import trxIcon from './trxicon.png';
+import xrpIcon from './xrpicon.png';
+import xlmIcon from './xlmicon.png';
+import solIcon from './solicon.png';
 
-export { banner1, banner2, banner3,defaultGameImage };
+
+
+export { banner1, banner2, banner3, defaultGameImage, storeBanner, bchIcon, btcIcon, dogeIcon, ethIcon, ltcIcon, solIcon, trxIcon, usdtIcon, xlmIcon, xrpIcon, };

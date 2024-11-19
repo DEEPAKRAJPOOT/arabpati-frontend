@@ -1,0 +1,100 @@
+import { bchIcon, btcIcon, dogeIcon, ethIcon, ltcIcon, solIcon, trxIcon, usdtIcon, xlmIcon, xrpIcon } from '@/assets/png';
+
+export const options = [
+    {
+        label: 'Buy',
+        value: 'buy'
+    },
+    {
+        label: 'Redeem',
+        value: 'redeem'
+    }, {
+        label: 'Rain',
+        value: 'rain'
+    }, {
+        label: 'Tips',
+        value: 'tips'
+    },
+];
+
+export const BuyList = [
+    {
+        id: 1,
+        amount: 10,
+        coins: 100000
+    },
+    {
+        id: 2,
+        amount: 20,
+        coins: 200000
+    },
+    {
+        id: 3,
+        amount: 30,
+        coins: 300000
+    },
+    {
+        id: 4,
+        amount: 40,
+        coins: 400000
+    },
+    {
+        id: 5,
+        amount: 50,
+        coins: 500000
+    },
+
+];
+
+export const REEDEM_DROPDOWN_LIST = [
+    {
+        id: 1,
+        icon: btcIcon,
+        name: 'btc',
+    },
+    {
+        id: 2,
+        icon: ethIcon,
+        name: 'eth',
+    },
+    {
+        id: 3,
+        icon: dogeIcon,
+        name: 'doge',
+    },
+    {
+        id: 4,
+        icon: ltcIcon,
+        name: 'ltc',
+    },
+    {
+        id: 5,
+        icon: bchIcon,
+        name: 'bch',
+    },
+    {
+        id: 6,
+        icon: usdtIcon,
+        name: 'usdt',
+    },
+    {
+        id: 7,
+        icon: trxIcon,
+        name: 'trx',
+    },
+    {
+        id: 8,
+        icon: xrpIcon,
+        name: 'xrp',
+    },
+    {
+        id: 9,
+        icon: xlmIcon,
+        name: 'xlm',
+    },
+    {
+        id: 10,
+        icon: solIcon,
+        name: 'sol',
+    },
+];

@@ -1,0 +1,175 @@
+'use client';
+import {
+  chevronDown,
+  circleHelp,
+  equalApprox,
+  usd,
+  warningIcon,
+} from '@/assets/svg';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import Image from 'next/image';
+import React from 'react';
+import useReedem from '../../hooks/useReedem';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Form } from '@/components/ui/form';
+import { btcIcon } from '@/assets/png';
+
+const Redeem = () => {
+  const { isOpen, handleClick, handleSelect, selectedCrypto, cryptoCurency } =
+    useReedem();
+  return (
+    <div>
+      <div className="flex justify-center my-4">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              onClick={handleClick}
+              className="bg-[rgb(var(--lb-blue-900))] text-white"
+            >
+              <Image
+                src={selectedCrypto?.icon}
+                alt={selectedCrypto?.name}
+                className="h-5 w-5"
+              />
+              {selectedCrypto?.name?.toUpperCase()}
+              <Image src={chevronDown} alt="drop down icon" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none h-56 overflow-y-auto">
+            <DropdownMenuGroup>
+              {cryptoCurency?.map((crypto) => (
+                <DropdownMenuItem
+                  key={crypto.id}
+                  onClick={() => handleSelect(crypto)}
+                >
+                  <Image
+                    src={crypto.icon}
+                    alt={crypto.name}
+                    className="h-4 w-4"
+                  />
+                  <span>{crypto.name}</span>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+
+      <div className="border border-red-500 bg-[rgb(var(--lb-blue-900))] text-white text-center p-3 font-semibold">
+        <p className="text-2xl flex justify-center items-center">
+          <Image src={warningIcon} alt="warning icon " className="mx-2" />
+          Warning:
+        </p>
+        <p>
+          You Can reedem after{' '}
+          <span className="underline cursor-pointer">seeting email</span>.
+        </p>
+      </div>
+      <div className="space-y-3 text-white my-3">
+        <Form>
+          <div>
+            <div className="flex justify-between mb-1">
+              <Label className="flex flex-col">
+                Amount To Redeem
+                <span className="text-gray-500 text-xs">(Min 30SC)</span>
+              </Label>
+              <div>
+                <Label className="flex flex-col">
+                  <p className="flex items-center">
+                    Redeemable{' '}
+                    <Image
+                      src={circleHelp}
+                      alt="circle help icon"
+                      className="h-5 w-5 mx-1"
+                    />
+                  </p>
+                  <div className="flex items-center">
+                    <span className="text-green-400 text-xs underline">
+                      0.0000 SC
+                    </span>
+                    <Image
+                      src={equalApprox}
+                      alt="equal approx"
+                      className="h-3 w-3"
+                    />
+                  </div>
+                </Label>
+              </div>
+            </div>
+
+            <div className="relative">
+              <Input
+                type="text"
+                className="text-white rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-gray-500"
+              />
+              <Image
+                src={usd}
+                alt="usd"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5"
+              />
+            </div>
+          </div>
+
+          <div>
+            <Label>Bitcoin(BTC) Address</Label>
+            <Input
+              type="text"
+              className="text-white rounded-md bg-[rgb(var(--lb-blue-900))]  border-gray-500 p-5"
+            />
+          </div>
+          <div className="space-y-2">
+            <div className="flex justify-between">
+              <span className="text-sm font-bold">Transaction Fee:</span>
+              <span className="text-green-400 font-semibold">0.05 BTC</span>
+            </div>
+          </div>
+          <div>
+            <div className="flex justify-between ">
+              <p className="flex items-center">
+                <span className="text-sm font-bold">Estimate Receive:</span>
+                <Image
+                  src={circleHelp}
+                  alt="circle help icon"
+                  className="h-5 w-5 mx-1"
+                />
+              </p>
+              <span className="text-green-400 font-semibold">0 USDT</span>
+            </div>
+            <div className="relative">
+              <Input
+                type="text"
+                placeholder="0.000"
+                className="text-white bg-[rgb(var(--lb-blue-900))]  border-gray-500 rounded-md p-5"
+              />
+              <Image
+                src={selectedCrypto.icon}
+                alt="usd"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5"
+              />
+            </div>
+          </div>
+          <div className="bg-[rgb(var(--lb-blue-900))] p-3 rounded-md">
+            <p className="text-gray-400">
+              Note: Most redemptions are completed instantly. However, in rare
+              cases, large or suspicious redemptions may require a 1-24 hours
+              review process. Thank you for your patience.
+            </p>
+          </div>
+          <Button className="w-full bg-green-400 hover:bg-green-300 cursor-pointer text-black">
+            Reedem
+          </Button>
+        </Form>
+      </div>
+    </div>
+  );
+};
+
+export default Redeem
