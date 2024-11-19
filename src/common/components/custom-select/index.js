@@ -7,7 +7,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 
-function CustomSelect({ options, selectedValue, onValueChange, placeholder = 'Select a value', className }) {
+function CustomSelect({ options = [], selectedValue, onValueChange, placeholder = 'Select a value', className }) {
     return (
         <Select value={selectedValue} onValueChange={onValueChange} >
             <SelectTrigger className={`w-[180px] bg-[rgb(var(--lb-blue-900))] text-white border-[rgb(var(--lb-blue-900))] ${className}`}>
