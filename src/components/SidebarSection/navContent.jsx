@@ -56,7 +56,7 @@ const NavContent = () => {
                 </SidebarGroupLabel>
                 <CollapsibleContent className="group-data-[collapsible=icon]:fixed group-data-[collapsible=icon]:left-[5rem] group-data-[collapsible=icon]:top-[7rem] group-data-[collapsible=icon]:bg-[hsl(var(--header))]">
                   {options?.map((opt) => (
-                    <Link href={`/${opt?.url}`} key={`${id}-${opt?.url}`}>
+                    <Link href={`${opt?.url}`} key={`${id}-${opt?.url}`}>
                       <SidebarMenuButton className="flex px-3 py-[23px] hover:bg-blue-900 group-data-[collapsible=icon]:!w-[10rem]">
                         <Image
                           className="mr-2"
