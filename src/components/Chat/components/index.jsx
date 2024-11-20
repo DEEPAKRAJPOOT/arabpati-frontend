@@ -21,6 +21,7 @@ export default function ChatModule({ props }) {
       side="right"
       open={state.rightPanel}
       width="22rem"
+      className="bg-[hsl(var(--background))]"
       {...props}
     >
       <SidebarHeader className="shadow-xl p-3">

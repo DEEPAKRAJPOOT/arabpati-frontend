@@ -141,7 +141,11 @@ import { ScrollArea } from '../ui/scroll-area';
 // };
 export default function SidebarSection({ props }) {
   return (
-    <Sidebar collapsible="icon" {...props}>
+    <Sidebar
+      collapsible="icon"
+      {...props}
+      className="bg-[hsl(var(--background))]"
+    >
       <SidebarHeader className="shadow-xl">
         <SidebarTrigger
           className="ml-1 hover:bg-blue-900 group-data-[collapsible=icon]:ml-0"
@@ -151,14 +155,14 @@ export default function SidebarSection({ props }) {
               className="group-data-[collapsible=icon]:rotate-180 transition"
               src={toggleLogo}
               alt="logo"
-              width={20}
-              height={20}
+              width={23}
+              height={23}
             />
           }
         />
       </SidebarHeader>
       <ScrollArea>
-        <SidebarContent className="py-2 px-4">
+        <SidebarContent className="py-2 px-4 group-data-[collapsible=icon]:px-2">
           {/* <NavMain items={data.navMain} /> */}
           {/* <NavProjects projects={data.projects} /> */}
           <NavContent />
