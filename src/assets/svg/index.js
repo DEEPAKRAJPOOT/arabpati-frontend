@@ -71,6 +71,32 @@ import storeIcon from './store.svg';
 import warningIcon from './warningIcon.svg';
 import circleHelp from './circle-help.svg';
 import equalApprox from './equal-approx.svg';
+import vip from './vip.svg';
+import share from './share.svg';
+import affiliate from './affiliate.svg';
+import logout from './logout.svg';
+import transactions from './transactions.svg';
+import faq from './faq.svg';
+import favourite from './favourite.svg';
+import promotions from './promotions.svg';
+import provablyfair from './provably-fair.svg';
+import seed from './seed.svg';
+import poker from './poker.svg';
+import dice from './dice.svg';
+import limbo from './limbo.svg';
+import crash from './crash.svg';
+import plinko from './plinko.svg';
+import tower from './tower.svg';
+import keno from './keno.svg';
+import mines from './mines.svg';
+import gems from './gems.svg';
+import hilo from './hilo.svg';
+import coinflip from './coinflip.svg';
+import wheel from './wheel.svg';
+import roulette from './roulette.svg';
+import slots from './slots.svg';
+import livesupport from './livesupport.svg';
+import tickets from './tickets.svg';
 
 export {
   toggleLogo,
@@ -145,5 +171,31 @@ export {
   storeIcon,
   warningIcon,
   circleHelp,
-  equalApprox
+  equalApprox,
+  vip,
+  share,
+  affiliate,
+  transactions,
+  logout,
+  faq,
+  promotions,
+  provablyfair,
+  favourite,
+  seed,
+  poker,
+  dice,
+  limbo,
+  crash,
+  plinko,
+  tower,
+  keno,
+  mines,
+  gems,
+  hilo,
+  coinflip,
+  wheel,
+  roulette,
+  slots,
+  livesupport,
+  tickets,
 };

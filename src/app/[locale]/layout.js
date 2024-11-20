@@ -1,7 +1,7 @@
 import localFont from 'next/font/local';
 import { StateProvider } from '@/store';
 import Header from '../../components/Header/components';
-import LoginSignup from '@/components/LoginSignup';
+import LoginSignup from './@login/page';
 import './global.scss';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import SidebarSection from '../../components/SidebarSection';
@@ -13,6 +13,7 @@ import { dir } from 'i18next';
 import initTranslations from '../i18n';
 import Footer from '@/components/footer/components';
 import FloatElements from '@/components/FloatElements';
+
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',
   variable: '--font-geist-sans',

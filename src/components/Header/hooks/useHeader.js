@@ -10,10 +10,18 @@ function useHeader() {
     setIsOpen(prevState => !prevState);
   };
 
+  const [clickedButton, setClickedButton] = useState('');
+  const handleButtonClick = (buttonType) => {
+    setClickedButton(buttonType);
+    handleClick(); 
+  };
+
   return {
     isOpen,
-    handleClick,
-    t
+    t,
+    clickedButton,
+    handleButtonClick,
+    handleClick
   };
 }
 

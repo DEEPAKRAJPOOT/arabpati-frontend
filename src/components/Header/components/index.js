@@ -1,5 +1,4 @@
 'use client';
-import { useState } from 'react';
 import { Button } from '../../ui/button';
 import useHeader from '../hooks/useHeader';
 import CoinToggler from './CoinToggler';
@@ -8,12 +7,7 @@ import ProfileSection from './ProfileSection';
 import BuyReedem from '@/components/Buy-Reedem/components';
 
 export default function Header() {
-  const { t, handleClick, isOpen } = useHeader();
-  const [clickedButton, setClickedButton] = useState('');
-  const handleButtonClick = (buttonType) => {
-    setClickedButton(buttonType); // Set the clicked button value ('buy' or 'redeem')
-    handleClick(); // Open the modal
-  };
+  const { t, handleClick, isOpen,clickedButton,handleButtonClick } = useHeader();
   return (
     <header className="flex items-center justify-between bg-[hsl(var(--header))] p-3 shadow-md sticky top-0 z-[9]">
       <Logo />

@@ -1,5 +1,4 @@
 'use client';
-
 import UserForm from './UserForm';
 import {
     Dialog,
@@ -10,9 +9,15 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import { useState } from 'react';
 import { SIGNIN, SIGNUP } from './constant';
+import { getAccessToken } from '@/services/storageUtils';
+import { isEmpty } from '@/lib/utils';
 
 const LoginSignup = () => {
-    const [open, setOpen] = useState(true);
+
+    const isToken = getAccessToken();
+
+    const [open, setOpen] = useState(isEmpty(isToken));
+
     const handleOpenChange = (isOpen) => {
         setOpen(isOpen);
     };
@@ -44,7 +49,7 @@ const LoginSignup = () => {
                                 </TabsTrigger>
                             </TabsList>
                             <TabsContent value="siguUp" className="h-full mt-6">
-                                <UserForm controls={SIGNIN} isSignUp setOpen={setOpen} />
+                                <UserForm controls={SIGNIN} isSignUp={true} setOpen={setOpen} />
                             </TabsContent>
                             <TabsContent value="signIn" className="h-full mt-6">
                                 <UserForm controls={SIGNUP} setOpen={setOpen} />

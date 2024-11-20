@@ -6,14 +6,14 @@ import { Controller } from 'react-hook-form';
 import useUserAuth from '../hooks/useUserAuth';
 const UserForm = ({ controls, isSignUp = false, setOpen }) => {
 
-    const { control, handleSubmit, onSubmit } = useUserAuth({ setOpen, isSignUp });
+    const { control, handleSubmit, onSubmit, loading = false } = useUserAuth({ setOpen, isSignUp });
 
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
             className="space-y-5 h-full flex flex-col pr-4"
         >
-            {controls.map((item) => {
+            {controls?.map((item) => {
                 const Component = ELEMENT[item.type];
                 const isCheckbox = item.type === 'checkbox';
 
@@ -59,9 +59,12 @@ const UserForm = ({ controls, isSignUp = false, setOpen }) => {
             <Button
                 type="submit"
                 className="w-full bg-green-500 py-2 mt-4 text-white rounded hover:bg-green-600"
+                loading={loading}
+                disabled={loading}
             >
                 {isSignUp ? 'Sign Up' : 'Sign In'}
             </Button>
+
         </form>
     );
 };

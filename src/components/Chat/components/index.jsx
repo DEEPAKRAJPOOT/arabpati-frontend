@@ -7,10 +7,10 @@ import {
   SidebarRail,
 } from '@/components/ui/sidebar';
 import { useStateContext } from '@/store';
-import ChatNav from './chatNav';
-import ChatConversation from './chatConversation';
+import ChatNav from './chat-nav';
+import ChatConversation from './chat-conversation';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import ChatFooter from './chatFooter';
+import ChatFooter from './chat-footer';
 
 export default function ChatModule({ props }) {
   const { state } = useStateContext();
