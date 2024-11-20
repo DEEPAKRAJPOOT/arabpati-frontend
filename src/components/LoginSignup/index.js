@@ -13,9 +13,10 @@ import { getAccessToken } from '@/services/storageUtils';
 import { isEmpty } from '@/lib/utils';
 
 const LoginSignup = () => {
+
     const isToken = getAccessToken();
 
-    const [open, setOpen] = useState(isEmpty(isToken) || true);
+    const [open, setOpen] = useState(isEmpty(isToken));
 
     const handleOpenChange = (isOpen) => {
         setOpen(isOpen);
