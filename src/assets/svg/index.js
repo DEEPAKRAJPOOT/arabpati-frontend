@@ -67,6 +67,10 @@ import heart from './heart.svg';
 import heartLike from './heart-like.svg';
 import play from './play.svg';
 import gameIcon from './gameicon.svg';
+import storeIcon from './store.svg';
+import warningIcon from './warningIcon.svg';
+import circleHelp from './circle-help.svg';
+import equalApprox from './equal-approx.svg';
 import vip from './vip.svg';
 import share from './share.svg';
 import affiliate from './affiliate.svg';
@@ -164,6 +168,10 @@ export {
   heartLike,
   play,
   gameIcon,
+  storeIcon,
+  warningIcon,
+  circleHelp,
+  equalApprox,
   vip,
   share,
   affiliate,

@@ -7,7 +7,7 @@ const PaginationDots = ({ selectedIndex, slideCount, onDotClick }) =>
           key={index}
           onClick={() => onDotClick(index)}
           className={`h-2 w-2 rounded-full ${
-            index === selectedIndex ? 'bg-white' : 'bg-gray-500'
+            index === selectedIndex ? 'bg-white' : 'bg-slate-300 opacity-70'
           }`}
           aria-label={`Go to slide ${index + 1}`}
         />

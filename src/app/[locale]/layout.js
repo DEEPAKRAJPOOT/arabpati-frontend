@@ -36,7 +36,7 @@ export function generateStaticParams() {
 }
 
 export default async function RootLayout({ children, params: { locale } }) {
-  const { resources, t } = await initTranslations(locale, i18nNamespaces);
+  const { resources} = await initTranslations(locale, i18nNamespaces);
 
   return (
     <html lang={locale} dir={dir(locale)} className={`${geistSans.variable} ${geistMono.variable} `}>
@@ -55,7 +55,7 @@ export default async function RootLayout({ children, params: { locale } }) {
                 <SidebarProvider>
                   <SidebarSection />
                   <SidebarInset>
-                    <Header t={t} />
+                    <Header />
                     {children}
                     <FloatElements />
                     <Footer />

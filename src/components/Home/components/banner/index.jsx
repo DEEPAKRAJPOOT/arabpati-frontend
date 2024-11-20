@@ -20,7 +20,7 @@ const Banner = () => {
   } = useBanner();
   return (
     <Carousel className="relative w-full" setApi={setApi}>
-      <CarouselContent className="mx-6 mt-2">
+      <CarouselContent className="mx-1 mt-2">
         {banners.map((banner) => (
           <CarouselItem
             key={banner.id}
@@ -38,11 +38,13 @@ const Banner = () => {
 
       <CarouselNext className="absolute -right-8 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
 
-      <PaginationDots
-        selectedIndex={selectedIndex}
-        slideCount={banners.length}
-        onDotClick={(index) => api && api.scrollTo(index)}
-      />
+      <div className="absolute -mt-6 left-1/2 transform -translate-x-1/2 z-10">
+        <PaginationDots
+          selectedIndex={selectedIndex}
+          slideCount={banners.length}
+          onDotClick={(index) => api && api.scrollTo(index)}
+        />
+      </div>
     </Carousel>
   );
 };
