@@ -97,6 +97,7 @@ import roulette from './roulette.svg';
 import slots from './slots.svg';
 import livesupport from './livesupport.svg';
 import tickets from './tickets.svg';
+import doubleLeft from './double-left.svg';
 
 export {
   toggleLogo,
@@ -198,4 +199,5 @@ export {
   slots,
   livesupport,
   tickets,
+  doubleLeft,
 };
