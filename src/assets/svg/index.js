@@ -98,6 +98,8 @@ import slots from './slots.svg';
 import livesupport from './livesupport.svg';
 import tickets from './tickets.svg';
 import doubleLeft from './double-left.svg';
+import penLine from './pen-line.svg';
+import redHeart from './red-heart.svg';
 
 export {
   toggleLogo,
@@ -200,4 +202,6 @@ export {
   livesupport,
   tickets,
   doubleLeft,
+  penLine,
+  redHeart
 };

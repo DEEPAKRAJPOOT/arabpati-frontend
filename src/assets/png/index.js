@@ -17,7 +17,9 @@ import solIcon from './solicon.png';
 import avatar1 from './avatar-1.png';
 import avatar2 from './avatar-2.png';
 import avatar3 from './avatar-3.png';
+import headPortrait from './headPortrait.png';
+import favouriteImg from './favourite.png';
 
 
 
-export { banner1, banner2, banner3, defaultGameImage, storeBanner, bchIcon, btcIcon, dogeIcon, ethIcon, ltcIcon, solIcon, trxIcon, usdtIcon, xlmIcon, xrpIcon, avatar1, avatar2, avatar3 };
+export { banner1, banner2, banner3, defaultGameImage, storeBanner, bchIcon, btcIcon, dogeIcon, ethIcon, ltcIcon, solIcon, trxIcon, usdtIcon, xlmIcon, xrpIcon, avatar1, avatar2, avatar3, headPortrait,favouriteImg };

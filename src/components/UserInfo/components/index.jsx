@@ -1,0 +1,94 @@
+'use client';
+import { headPortrait } from '@/assets/png';
+import {
+  cross,
+  penLine,
+  profile,
+  redHeart,
+} from '@/assets/svg';
+import CoinToggler from '@/components/Header/components/CoinToggler';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import Image from 'next/image';
+import React from 'react';
+import useUserInfo from '../hooks/useUserInfo';
+
+const UserInfo = () => {
+  const { handleClose, isOpen } = useUserInfo();
+  return (
+    <Dialog open={isOpen} onOpenChange={handleClose}>
+      <DialogContent className="w-full max-w-lg p-6 rounded-md border-none">
+        <DialogHeader className="flex flex-row justify-between">
+          <div className="flex justify-center items-center space-x-2">
+            <Image src={profile} alt="sotre image" />
+            <DialogTitle className="text-white">User Info</DialogTitle>
+          </div>
+
+          <Image
+            src={cross}
+            alt="close icon"
+            onClick={handleClose}
+            className="invert hover:bg-gray-500 rounded-xl"
+          />
+        </DialogHeader>
+
+        <div className="flex  items-center space-x-2 mt-2">
+          <div className="w-24 h-2w-24 rounded-full overflow-hidden">
+            <Image
+              src={headPortrait}
+              alt="User Avatar"
+              className="object-cover w-full h-full"
+            />
+          </div>
+          <div className="flex  justify-between flex-wrap space-x-4 items-center">
+            <div className="flex space-x-4 items-center ">
+              <h2 className="text-white text-lg font-bold">User_Name</h2>
+              <p className="text-sm text-white text-center bg-[rgb(var(--lb-blue-900))] py-1 px-2 rounded-2xl font-bold">
+                Level: <span className="text-white">2</span>
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Button className="p-2 bg-background">
+                <Image src={penLine} alt="edit icon" />
+              </Button>
+              <Button className="py-2 px-3 bg-[rgb(var(--lb-blue-900))]">
+                <Image src={redHeart} alt="like icon" />
+                <span className="text-lg">0</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+        <div className="place-items-end">
+          <CoinToggler />
+        </div>
+      
+        <div className="grid grid-cols-2 gap-4 mt-6 p-2">
+
+          <div className="text-center bg-[rgb(var(--lb-blue-900))] rounded-md">
+            <p className="text-white text-lg font-bold">0</p>
+            <p className="text-gray-400 text-sm">WINS</p>
+          </div>
+          <div className="text-center bg-[rgb(var(--lb-blue-900))] rounded-md">
+            <p className="text-white text-lg font-bold">0</p>
+            <p className="text-gray-400 text-sm">LOSSES</p>
+          </div>
+          <div className="text-center bg-[rgb(var(--lb-blue-900))] rounded-md">
+            <p className="text-white text-lg font-bold">0.00000000</p>
+            <p className="text-gray-400 text-sm">Bets</p>
+          </div>
+          <div className="text-center bg-[rgb(var(--lb-blue-900))] rounded-md">
+            <p className="text-white text-lg font-bold">0.00000000</p>
+            <p className="text-gray-400 text-sm">Wagered</p>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default UserInfo;
