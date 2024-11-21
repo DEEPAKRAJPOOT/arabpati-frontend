@@ -98,6 +98,12 @@ import slots from './slots.svg';
 import livesupport from './livesupport.svg';
 import tickets from './tickets.svg';
 import doubleLeft from './double-left.svg';
+import chatIcon from './chat.svg';
+import bets from './bets.svg';
+import walletIcon from './wallet.svg';
+import faucetIcon from './faucet.svg';
+import toggleMenuRight from './toggle-right.svg';
+import closeIconWhite from './close-white.svg';
 
 export {
   toggleLogo,
@@ -200,4 +206,10 @@ export {
   livesupport,
   tickets,
   doubleLeft,
+  chatIcon,
+  bets,
+  walletIcon,
+  faucetIcon,
+  toggleMenuRight,
+  closeIconWhite,
 };
