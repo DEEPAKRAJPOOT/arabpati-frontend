@@ -19,7 +19,8 @@ import React from 'react';
 import useUserInfo from '../hooks/useUserInfo';
 
 const UserInfo = () => {
-  const { handleClose, isOpen } = useUserInfo();
+  const { handleClose, isOpen,userData,handleClick } = useUserInfo();
+  const {userId,username}=userData;
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="w-full max-w-lg p-6 rounded-md border-none">
@@ -47,14 +48,14 @@ const UserInfo = () => {
           </div>
           <div className="flex  justify-between flex-wrap space-x-4 items-center">
             <div className="flex space-x-4 items-center ">
-              <h2 className="text-white text-lg font-bold">User_Name</h2>
+              <h2 className="text-white text-lg font-bold">{username}</h2>
               <p className="text-sm text-white text-center bg-[rgb(var(--lb-blue-900))] py-1 px-2 rounded-2xl font-bold">
-                Level: <span className="text-white">2</span>
+                Level: <span className="text-white">{userId}</span>
               </p>
             </div>
             <div className="flex gap-2">
               <Button className="p-2 bg-background">
-                <Image src={penLine} alt="edit icon" />
+                <Image src={penLine} alt="edit icon" onClick={handleClick} />
               </Button>
               <Button className="py-2 px-3 bg-[rgb(var(--lb-blue-900))]">
                 <Image src={redHeart} alt="like icon" />

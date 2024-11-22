@@ -1,21 +1,40 @@
+
 import { gamesByCategory } from '@/services/getRequests';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 const useSlots = () => {
-    const handleFavoriteGame = () => {
+    const [gameData, setGameData] = useState([]);
+    const [gameLoading, setGameLoading] = useState(false);
+    const [gameError, setGameError] = useState(null);
+    const [pageNo, setPageNo] = useState(1);
+    const [limit, setLimit] = useState(10);
 
-    };
     const getGames = async () => {
+        setGameLoading(true);
+        setGameError(null);
         try {
-            const response = gamesByCategory();
-            console.log(response, 'response');
-        } catch (error) {
-            console.log(error);
+            const response = await gamesByCategory({limit:limit,pageNo:pageNo});
+            setGameData(response?.data?.data?.casinoGames?.rows); 
+        } catch (err) {
+            setGameError(err.message);
+        } finally {
+            setGameLoading(false); 
         }
     };
 
-    useEffect(() => { getGames(); }, []);
+    
+    useEffect(() => {
+        getGames();
+    }, [pageNo,limit]);
 
-    return { handleFavoriteGame };
+    
+    return {
+        gameLoading,
+        gameError,
+        gameData,
+        setPageNo,
+        setLimit
+    };
 };
+
 export default useSlots;

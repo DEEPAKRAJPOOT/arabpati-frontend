@@ -28,11 +28,12 @@ export const getAllTransaction = (payload) =>
 export const getAllCasinoTransaction = (payload) =>
   getRequest(`${API_URL}/casino/transactions`, payload);
 
-export const getUserDetailsService = (payload) =>
-  getRequest(`${API_URL}/user`, payload);
 export const getBonusService = (payload) =>
   getRequest(`${API_URL}/user/get-all-bonus`, payload);
 export const getBonusHistoryService = (payload) =>
   getRequest(`${API_URL}/user/user-bonus`, payload);
 export const getGamePlay = (payload) =>
   getRequest(`${API_URL}/casino/play-game?`, payload);
+
+export const getUserDetails=(payload)=>
+  getRequest(`${API_URL}/user`,payload);
