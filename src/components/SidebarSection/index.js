@@ -10,9 +10,14 @@ import {
 import NavContent from './navContent';
 import { ScrollArea } from '../ui/scroll-area';
 import { useStateContext } from '@/store';
+import { useState } from 'react';
 
 export default function SidebarSection({ props }) {
   const { state } = useStateContext();
+  const [isOpen, setIsOpen] = useState(false);
+  const toggleSidebar = () => {
+    setIsOpen((prev) => !prev);
+  };
   return (
     <Sidebar
       collapsible="icon"
@@ -33,11 +38,12 @@ export default function SidebarSection({ props }) {
               height={23}
             />
           }
+          onClick={toggleSidebar}
         />
       </SidebarHeader>
       <ScrollArea>
         <SidebarContent className="py-2 px-4 group-data-[collapsible=icon]:px-2">
-          <NavContent />
+          <NavContent isSidebarOpen={isOpen} />
         </SidebarContent>
       </ScrollArea>
     </Sidebar>
