@@ -1,4 +1,5 @@
 'use client';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { Button } from '../../ui/button';
 import useHeader from '../hooks/useHeader';
 import CoinToggler from './CoinToggler';
@@ -7,23 +8,41 @@ import ProfileSection from './ProfileSection';
 import BuyReedem from '@/components/Buy-Reedem/components';
 
 export default function Header() {
-  const { t, handleClick, isOpen,clickedButton,handleButtonClick } = useHeader();
+  const { t, handleClick, isOpen, clickedButton, handleButtonClick } =
+    useHeader();
+  const isMobile = useIsMobile();
   return (
-    <header className="flex items-center justify-between bg-[hsl(var(--header))] p-3 shadow-md sticky top-0 z-[9]">
+    <header className="flex items-center justify-between bg-[hsl(var(--header))] p-3 shadow-md sticky top-0 z-[11]">
       <Logo />
-      <CoinToggler />
-      <div className="flex space-x-4">
-        <Button className="bg-green-400 w-[67px] h-[42px] leading-[42px] cursor-pointer text-center text-black rounded-[30px]" onClick={() => handleButtonClick('buy')} >
-          {t('buy')}
-        </Button>
-        <Button className="bg-[#24386d] w-[67px] h-[42px] leading-[42px] cursor-pointer text-center rounded-[30px]" onClick={() => handleButtonClick('redeem')}>
-          {t('redeem')}
-        </Button>
+      <div className="flex items-center gap-4">
+        <CoinToggler />
+        {!isMobile && (
+          <div className="flex space-x-4">
+            <Button
+              className="bg-green-400 w-[67px] h-[42px] leading-[42px] cursor-pointer text-center text-black rounded-[30px]"
+              onClick={() => handleButtonClick('buy')}
+            >
+              {t('buy')}
+            </Button>
+            <Button
+              className="bg-[#24386d] w-[67px] h-[42px] leading-[42px] cursor-pointer text-center rounded-[30px]"
+              onClick={() => handleButtonClick('redeem')}
+            >
+              {t('redeem')}
+            </Button>
+          </div>
+        )}
       </div>
       <div>
         <ProfileSection />
       </div>
-      {isOpen && <BuyReedem isOpen={isOpen} handleClick={handleClick} buttonType={clickedButton}/>}
+      {isOpen && (
+        <BuyReedem
+          isOpen={isOpen}
+          handleClick={handleClick}
+          buttonType={clickedButton}
+        />
+      )}
     </header>
   );
 }

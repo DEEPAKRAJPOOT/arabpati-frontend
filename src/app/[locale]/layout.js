@@ -13,6 +13,7 @@ import { dir } from 'i18next';
 import initTranslations from '../i18n';
 import Footer from '@/components/footer/components';
 import FloatElements from '@/components/FloatElements';
+import NavMobile from '@/components/NavMobile/components';
 
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',
@@ -36,13 +37,15 @@ export function generateStaticParams() {
 }
 
 export default async function RootLayout({ children, params: { locale } }) {
-  const { resources} = await initTranslations(locale, i18nNamespaces);
+  const { resources } = await initTranslations(locale, i18nNamespaces);
 
   return (
-    <html lang={locale} dir={dir(locale)} className={`${geistSans.variable} ${geistMono.variable} `}>
-
-      <body
-        className="antialiased" suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir={dir(locale)}
+      className={`${geistSans.variable} ${geistMono.variable} `}
+    >
+      <body className="antialiased" suppressHydrationWarning>
         <main>
           <Suspense fallback={<div>Loading...</div>}>
             <StateProvider>
@@ -59,6 +62,7 @@ export default async function RootLayout({ children, params: { locale } }) {
                     {children}
                     <FloatElements />
                     <Footer />
+                    <NavMobile />
                   </SidebarInset>
                   <ChatModule />
                 </SidebarProvider>
