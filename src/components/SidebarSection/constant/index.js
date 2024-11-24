@@ -41,7 +41,8 @@ export const sidebarData = [
       {
         icon: profile,
         title: 'My Info',
-        url: '/my-account',
+        url: 'my-account',
+        button: true,
       },
       {
         icon: setting,
@@ -49,9 +50,10 @@ export const sidebarData = [
         url: '/setting',
       },
       {
-        icon: notice,
         title: 'Notice',
-        url: '/notice',
+        icon: notice,
+        url: 'notice',
+        button: true,
       },
       {
         icon: vip,
@@ -71,7 +73,8 @@ export const sidebarData = [
       {
         icon: logout,
         title: 'Logout',
-        url: '/logout',
+        url: 'logout',
+        button: true,
       },
     ],
   },

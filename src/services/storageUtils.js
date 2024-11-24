@@ -29,7 +29,8 @@ export const getAccessToken = () => {
 };
 
 export const removeLoginToken = () => {
-  window.sessionStorage.removeItem('access-token');
+  localStorage.removeItem('access-token');
+  window.location.reload();
 };
 
 export const addLoginToken = (value) => {

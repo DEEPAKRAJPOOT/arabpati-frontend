@@ -9,7 +9,7 @@ function FloatElements() {
   return (
     <div className="relative hidden sm:block">
       <SidebarTrigger
-        className={`-ml-1 button-floating ${state.rightPanel ? 'right-[25%]' : 'right-[4rem]'}`}
+        className={`-ml-1 button-floating ${!state.rightPanel ? 'right-[25%]' : 'right-[4rem]'}`}
         side="right"
         onClick={() =>
           dispatch({ type: 'SET_RIGHT_PANEL', payload: !state.rightPanel })

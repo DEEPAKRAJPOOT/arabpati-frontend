@@ -40,7 +40,7 @@ const Password = () => {
                                         <div className="flex items-center space-x-2 w-[50%] relative">
                                             <Input
                                                 type={showPassword.currentPassword ? 'text' : 'password'}
-                                                className={`border border-[rgb(var(--lb-blue-200))] w-[368px] ${error ? 'border-red-500' : ''}`}
+                                                className={`border border-[rgb(var(--lb-blue-200))] w-[100%] ${error ? 'border-red-500' : ''}`}
                                                 {...field}
                                             />
                                             <div
@@ -79,7 +79,7 @@ const Password = () => {
                                         <div className="flex items-center space-x-2 w-[50%] relative">
                                             <Input
                                                 type={showPassword.newPassword ? 'text' : 'password'}
-                                                className={`border border-[rgb(var(--lb-blue-200))] w-[368px] ${error ? 'border-red-500' : ''}`}
+                                                className={`border border-[rgb(var(--lb-blue-200))] w-[100%]  ${error ? 'border-red-500' : ''}`}
                                                 {...field}
                                             />
                                             <div
@@ -116,7 +116,7 @@ const Password = () => {
                                         <div className="flex items-center space-x-2 w-[50%] relative">
                                             <Input
                                                 type={showPassword.confirmNewPassword ? 'text' : 'password'}
-                                                className={`border border-[rgb(var(--lb-blue-200))] w-[368px] ${error ? 'border-red-500' : ''}`}
+                                                className={`border border-[rgb(var(--lb-blue-200))] w-[100%] ${error ? 'border-red-500' : ''}`}
                                                 {...field}
                                             />
                                             <div

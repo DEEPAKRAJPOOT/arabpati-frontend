@@ -3,11 +3,22 @@ const { useState } = require('react');
 
 const useSidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
-
-  const handleClick = () => {
+  const [activeUrl, setActiveUrl] = useState('');
+  const [openDropdown, setOpendropdown] = useState(false);
+  const handleClick = (value) => {
     setIsOpen(!isOpen);
+    setActiveUrl(value);
   };
 
-  return { isOpen, handleClick };
+  const toggleDropdown = (id) => {
+    if (id === openDropdown) {
+      setOpendropdown(false);
+      return;
+    }
+
+    setOpendropdown(id);
+  };
+
+  return { isOpen, handleClick, activeUrl, openDropdown, setOpendropdown, toggleDropdown };
 };
 export default useSidebar;

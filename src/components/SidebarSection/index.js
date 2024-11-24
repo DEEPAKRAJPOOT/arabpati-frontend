@@ -7,7 +7,7 @@ import {
   SidebarHeader,
   SidebarTrigger,
 } from '../ui/sidebar';
-import NavContent from './navContent';
+import NavContent from './components/nev-contwent';
 import { ScrollArea } from '../ui/scroll-area';
 import { useStateContext } from '@/store';
 import { useState } from 'react';

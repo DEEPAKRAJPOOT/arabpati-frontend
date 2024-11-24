@@ -57,7 +57,7 @@ export const SIGNUP = [
         required: 'Please enter a password',
         pattern: {
             value: /^(?=.*[A-Za-z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{6,}$/,
-            message: 'Password must be at least 6 characters long'
+            message: '6+ chars, Big letter, & a special (!@#$%^&*).'
         }
     },
 ];

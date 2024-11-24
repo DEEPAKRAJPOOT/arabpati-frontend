@@ -3,10 +3,15 @@ import { useForm } from 'react-hook-form';
 import { userSignUp, userLogin } from '@/services/postRequest';
 import { addLoginToken } from '@/services/storageUtils';
 import { useState } from 'react';
+
 const useUserAuth = ({ setOpen = () => { }, isSignUp = false }) => {
     const [loading, setLoading] = useState(false);
     const { control, handleSubmit, setError } = useForm({
         mode: 'onBlur',
+        defaultValues: {
+            username: '',
+            password: ''
+        }
     });
 
     const onSubmit = async (value) => {

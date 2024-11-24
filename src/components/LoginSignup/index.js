@@ -23,10 +23,10 @@ const LoginSignup = () => {
     };
 
     return (
-        <Dialog open={open} onOpenChange={handleOpenChange} modal>
+        <Dialog open={open} onOpenChange={handleOpenChange} modal className="w-full">
             <DialogContent
                 onPointerDownOutside={(e) => e.preventDefault()}
-                className="p-2 border-radius-0 gap-0 w-full sm:w-[680px]  flex border-none"
+                className="p-2 border-radius-0 gap-0 w-full sm:w-[680px] flex border-none"
             >
                 <DialogTitle />
                 <DialogHeader>
