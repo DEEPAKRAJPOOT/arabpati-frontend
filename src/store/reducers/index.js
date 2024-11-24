@@ -1,7 +1,7 @@
 // Define the initial state
 export const initialState = {
   leftPanel: false,
-  rightPanel: true,
+  rightPanel: false,
   // Add other initial state properties as needed
 };
 

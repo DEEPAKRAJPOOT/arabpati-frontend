@@ -96,6 +96,7 @@ export const sidebarData = [
         title: 'Task List',
         icon: task,
         url: 'tasklist',
+        button: true,
       },
       {
         title: 'Fauset',

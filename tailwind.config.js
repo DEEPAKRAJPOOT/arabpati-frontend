@@ -14,6 +14,10 @@ module.exports = {
         'sm': '533px',
         'md': '700px',
       },
+      transitionProperty: {
+        height: 'height',
+        opacity: 'opacity',
+      },
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',

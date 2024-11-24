@@ -11,13 +11,12 @@ import Image from 'next/image';
 import PaginationDots from '@/components/ui/pagination-dots';
 import { banners } from '../../constants';
 import useBanner from '../../hooks/useBanner';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const Banner = () => {
-  const {
-    selectedIndex,
-    setApi,
-    api
-  } = useBanner();
+  const { selectedIndex, setApi, api } = useBanner();
+  const isMobile = useIsMobile();
+
   return (
     <Carousel className="relative w-full" setApi={setApi}>
       <CarouselContent className="mx-1 mt-2">
@@ -34,10 +33,12 @@ const Banner = () => {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="absolute -left-8 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
-
-      <CarouselNext className="absolute -right-8 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
-
+      {!isMobile && (
+        <>
+          <CarouselPrevious className="absolute -left-8 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
+          <CarouselNext className="absolute -right-8 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
+        </>
+      )}
       <div className="absolute -mt-6 left-1/2 transform -translate-x-1/2 z-10">
         <PaginationDots
           selectedIndex={selectedIndex}

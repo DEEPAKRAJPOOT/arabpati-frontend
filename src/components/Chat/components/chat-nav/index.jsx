@@ -1,3 +1,4 @@
+'use client';
 import Image from 'next/image';
 import React from 'react';
 import {
@@ -6,10 +7,14 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 // import { Button } from '@/components/ui/button';
-import { enFlag } from '@/assets/svg';
+import { closeIconWhite, enFlag } from '@/assets/svg';
 import { chatNavBtnData } from '../../constants';
+import { useStateContext } from '@/store';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const ChatNav = () => {
+  const { state, dispatch } = useStateContext();
+  const isMobile = useIsMobile();
   return (
     <div className="flex justify-between">
       <div className="flex gap-4 items-center">
@@ -40,6 +45,33 @@ const ChatNav = () => {
               <TooltipContent sideOffset={8}>{tooltip}</TooltipContent>
             </Tooltip>
           )
+        )}
+        {isMobile && (
+          <Tooltip>
+            <TooltipTrigger className="hover:bg-transparent">
+              <div
+                className="relative bg-transparent shadow-none text-white p-2 hover:bg-transparent"
+                onClick={() =>
+                  dispatch({
+                    type: 'SET_RIGHT_PANEL',
+                    payload: !state.rightPanel,
+                  })
+                }
+              >
+                {
+                  <>
+                    <Image
+                      width={20}
+                      height={20}
+                      src={closeIconWhite}
+                      alt="close-icon"
+                    />
+                  </>
+                }
+              </div>
+            </TooltipTrigger>
+            <TooltipContent sideOffset={8}>Close</TooltipContent>
+          </Tooltip>
         )}
       </div>
     </div>

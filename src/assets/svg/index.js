@@ -100,6 +100,13 @@ import tickets from './tickets.svg';
 import doubleLeft from './double-left.svg';
 import penLine from './pen-line.svg';
 import redHeart from './red-heart.svg';
+import chatIcon from './chat.svg';
+import bets from './bets.svg';
+import walletIcon from './wallet.svg';
+import faucetIcon from './faucet.svg';
+import toggleMenuRight from './toggle-right.svg';
+import closeIconWhite from './close-white.svg';
+import helpFill from './help-fill.svg';
 
 export {
   toggleLogo,
@@ -203,5 +210,12 @@ export {
   tickets,
   doubleLeft,
   penLine,
-  redHeart
+  redHeart,
+  chatIcon,
+  bets,
+  walletIcon,
+  faucetIcon,
+  toggleMenuRight,
+  closeIconWhite,
+  helpFill
 };
