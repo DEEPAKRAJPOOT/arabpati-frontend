@@ -98,6 +98,8 @@ import slots from './slots.svg';
 import livesupport from './livesupport.svg';
 import tickets from './tickets.svg';
 import doubleLeft from './double-left.svg';
+import penLine from './pen-line.svg';
+import redHeart from './red-heart.svg';
 import chatIcon from './chat.svg';
 import bets from './bets.svg';
 import walletIcon from './wallet.svg';
@@ -207,6 +209,8 @@ export {
   livesupport,
   tickets,
   doubleLeft,
+  penLine,
+  redHeart,
   chatIcon,
   bets,
   walletIcon,
