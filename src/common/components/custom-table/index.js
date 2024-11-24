@@ -8,9 +8,11 @@ const CustomTableCard = ({ controls = [], data = [] }) => {
         </div>
         <div>
             {data.map((valueItem, index) => {
-                return <div key={index} className={`flex space-x-${itemCount}`}>
+                return <div key={index} className={`flex space-x-${itemCount} odd:bg-[rgb(var(--lb-blue-400))]`}>
                     {controls.map((item) =>
-                        <div key={item.label} className="flex-1 p-3 text-[rgb(var(--lb-blue-300))]">{valueItem?.[item?.value]}</div>
+                        <div key={item.label} className="flex-1 p-3 text-slate-50 text-sm">
+                            {valueItem?.[item?.value]}
+                        </div>
                     )}
                 </div>;
             })}
