@@ -10,7 +10,6 @@ import React from 'react';
 import Tab from './tab';
 
 const TaskList = ({ isOpen, handleClick }) => {
-  //   const [currentTab, setCurrentTab] = useState('active');
   return (
     <Dialog open={isOpen} onOpenChange={handleClick} className="">
       <DialogContent className="max-w-lg  mx-auto mb-6 rounded-lg shadow-lg border-none">

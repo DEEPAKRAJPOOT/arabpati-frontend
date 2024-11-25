@@ -7,7 +7,7 @@ function FloatElements() {
   const { state, dispatch } = useStateContext();
 
   return (
-    <div className="relative hidden sm:block">
+    <div className="relative hidden md:block">
       <SidebarTrigger
         className={`-ml-1 button-floating ${!state.rightPanel ? 'right-[25%]' : 'right-[4rem]'}`}
         side="right"

@@ -68,7 +68,8 @@ export const sidebarData = [
       {
         icon: transactions,
         title: 'Transactions',
-        url: '/transactions',
+        url: 'transactions',
+        button: true,
       },
       {
         icon: logout,

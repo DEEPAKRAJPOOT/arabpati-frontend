@@ -13,7 +13,7 @@ import { dir } from 'i18next';
 import initTranslations from '../i18n';
 import Footer from '@/components/footer/components';
 import FloatElements from '@/components/FloatElements';
-import NavMobile from '@/components/NavMobile/components';
+import NavMobile from '@/components/nav-mobile/components';
 
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',

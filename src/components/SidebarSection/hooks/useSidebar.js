@@ -1,5 +1,5 @@
 'use client';
-const { useState } = require('react');
+import { useState } from 'react';
 
 const useSidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,6 +19,13 @@ const useSidebar = () => {
     setOpendropdown(id);
   };
 
-  return { isOpen, handleClick, activeUrl, openDropdown, setOpendropdown, toggleDropdown };
+  return {
+    isOpen,
+    handleClick,
+    activeUrl,
+    openDropdown,
+    setOpendropdown,
+    toggleDropdown,
+  };
 };
 export default useSidebar;

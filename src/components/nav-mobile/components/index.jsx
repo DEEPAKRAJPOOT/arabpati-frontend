@@ -16,7 +16,7 @@ const NavMobile = () => {
   const { t, handleButtonClick } = useHeader();
 
   return (
-    <div className="flex sm:hidden items-center justify-between bg-[hsl(var(--header))] box-border px-[1.3rem] py-2 sticky bottom-0 z-[11]">
+    <div className="flex md:hidden items-center justify-between bg-[hsl(var(--header))] box-border px-[1.3rem] py-2 sticky bottom-0 z-[11]">
       <button
         className="opacity-60 hover:opacity-100 hover:bg-transparent flex flex-col items-center"
         onClick={() =>
