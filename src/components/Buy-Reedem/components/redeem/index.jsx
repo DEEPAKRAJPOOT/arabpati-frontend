@@ -22,10 +22,24 @@ import {
 import { Form } from '@/components/ui/form';
 import { btcIcon } from '@/assets/png';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Controller } from 'react-hook-form';
+import { Toast } from '@/components/ui/toast';
+import { ToastDescription, ToastProvider } from '@radix-ui/react-toast';
 
 const Redeem = () => {
-  const { isOpen, handleClick, handleSelect, selectedCrypto, cryptoCurency } =
-    useReedem();
+  const {
+    isOpen,
+    handleClick,
+    handleSelect,
+    selectedCrypto,
+    cryptoCurency,
+    control,
+    handleSubmit,
+    onSubmit,
+    res,
+    setShowToast,
+    showToast,
+  } = useReedem();
   return (
     <div>
       <div className="flex justify-center my-4">
@@ -45,7 +59,7 @@ const Redeem = () => {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none">
-            <ScrollArea className='h-56'>
+            <ScrollArea className="h-56">
               <DropdownMenuGroup>
                 {cryptoCurency?.map((crypto) => (
                   <DropdownMenuItem
@@ -77,7 +91,7 @@ const Redeem = () => {
         </p>
       </div>
       <div className="space-y-3 text-white my-3">
-        <Form>
+        <form onSubmit={handleSubmit(onSubmit)}>
           <div>
             <div className="flex justify-between mb-1">
               <Label className="flex flex-col">
@@ -109,14 +123,35 @@ const Redeem = () => {
             </div>
 
             <div className="relative">
-              <Input
-                type="text"
-                className="text-white rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-2 border-[rgb(var(--lb-blue-400))]"
-              />
-              <Image
-                src={usd}
-                alt="usd"
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5"
+              <Controller
+                control={control}
+                name="amount"
+                rules={{
+                  required: 'Amount is required',
+                  min: {
+                    value: 30,
+                    message: 'Minimum redeemable amount is 30SC',
+                  },
+                }}
+                render={({ field, fieldState }) => (
+                  <>
+                    <Input
+                      type="number"
+                      {...field}
+                      className="text-white rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-2 border-[rgb(var(--lb-blue-400))]"
+                    />
+                    <Image
+                      src={usd}
+                      alt="usd"
+                      className="absolute right-1 top-1/2 transform -translate-y-1/2 h-5 w-5"
+                    />
+                    {fieldState.error && (
+                      <span className="text-red-500 text-sm">
+                        {fieldState.error.message}
+                      </span>
+                    )}
+                  </>
+                )}
               />
             </div>
           </div>
@@ -131,7 +166,9 @@ const Redeem = () => {
           <div className="space-y-2">
             <div className="flex justify-between">
               <span className="text-sm font-bold">Transaction Fee:</span>
-              <span className="text-green-400 font-semibold">0.05 {selectedCrypto?.name?.toUpperCase()}</span>
+              <span className="text-green-400 font-semibold">
+                0.05 {selectedCrypto?.name?.toUpperCase()}
+              </span>
             </div>
           </div>
           <div>
@@ -166,10 +203,22 @@ const Redeem = () => {
               review process. Thank you for your patience.
             </p>
           </div>
-          <Button className="w-full bg-green-400 hover:bg-green-300 cursor-pointer text-black">
+          <Button
+            type="submit"
+            className="w-full bg-green-400 hover:bg-green-300 cursor-pointer text-black"
+          >
             Reedem
           </Button>
-        </Form>
+          {showToast && (
+            <ToastProvider>
+              <Toast variant="default">
+                <ToastDescription>
+                  " withdrwal request send suceesfully"
+                </ToastDescription>
+              </Toast>
+            </ToastProvider>
+          )}
+        </form>
       </div>
     </div>
   );

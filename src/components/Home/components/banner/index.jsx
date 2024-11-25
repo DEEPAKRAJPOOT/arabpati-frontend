@@ -14,39 +14,45 @@ import useBanner from '../../hooks/useBanner';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 const Banner = () => {
-  const { selectedIndex, setApi, api } = useBanner();
+  const { selectedIndex, setApi, api, bannerData, bannerError, bannerLoading } =
+    useBanner();
   const isMobile = useIsMobile();
+  const bannerList = bannerData?.length > 0 ? bannerData : banners;
 
   return (
-    <Carousel className="relative w-full" setApi={setApi}>
-      <CarouselContent className="mx-1 mt-2">
-        {banners.map((banner) => (
-          <CarouselItem
-            key={banner.id}
-            className="sm:basis-1/2 md:basis-1/3 p-2 overflow-hidden"
-          >
-            <Image
-              src={banner.image}
-              alt={banner.alt}
-              className="object-cover w-full h-auto rounded-lg"
+    <>
+      {bannerList.length > 0 && (
+        <Carousel className="relative w-full" setApi={setApi}>
+          <CarouselContent className="mx-1 mt-2">
+            {bannerList.map((banner) => (
+              <CarouselItem
+                key={banner.id}
+                className="sm:basis-1/2 md:basis-1/3 p-2 overflow-hidden"
+              >
+                <Image
+                  src={banner.imageUrl}
+                  alt="banner"
+                  className="object-cover w-full h-auto rounded-lg"
+                />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          {!isMobile && (
+            <>
+              <CarouselPrevious className="absolute -left-8 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
+              <CarouselNext className="absolute -right-8 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
+            </>
+          )}
+          <div className="absolute -mt-6 left-1/2 transform -translate-x-1/2 z-10">
+            <PaginationDots
+              selectedIndex={selectedIndex}
+              slideCount={bannerList.length}
+              onDotClick={(index) => api && api.scrollTo(index)}
             />
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      {!isMobile && (
-        <>
-          <CarouselPrevious className="absolute -left-8 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
-          <CarouselNext className="absolute -right-8 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
-        </>
+          </div>
+        </Carousel>
       )}
-      <div className="absolute -mt-6 left-1/2 transform -translate-x-1/2 z-10">
-        <PaginationDots
-          selectedIndex={selectedIndex}
-          slideCount={banners.length}
-          onDotClick={(index) => api && api.scrollTo(index)}
-        />
-      </div>
-    </Carousel>
+    </>
   );
 };
 

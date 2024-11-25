@@ -3,32 +3,32 @@ import { banner1, banner2, banner3 } from '@/assets/png';
 export const banners = [
   {
     id: 1,
-    image: banner1,
+    imageUrl: banner1,
     alt: 'image-1',
   },
   {
     id: 2,
-    image: banner2,
+    imageUrl: banner2,
     alt: 'image-2',
   },
   {
     id: 3,
-    image: banner3,
+    imageUrl: banner3,
     alt: 'image-3',
   },
   {
     id: 4,
-    image: banner1,
+    imageUrl: banner1,
     alt: 'image-4',
   },
   {
     id: 5,
-    image: banner2,
+    imageUrl: banner2,
     alt: 'image-5',
   },
   {
     id: 6,
-    image: banner3,
+    imageUrl: banner3,
     alt: 'image-6',
   },
 ];
