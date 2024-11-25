@@ -3,16 +3,15 @@ import { chevronLeft, chevronRight, gameIcon } from '@/assets/svg';
 import Card from '@/common/components/custom-card/component';
 import Image from 'next/image';
 import useCasinoSection from '../../hooks/useCasinoSection';
-import { CASINO_TEMP_IMAGES } from '../../constants';
+// import { CASINO_TEMP_IMAGES } from '../../constants';
 
-export default function CasinoSection({ categoryName }) {
+export default function CasinoSection({ categoryName, casinoGames }) {
   const { emblaRef, scrollNext, scrollPrev, handleFavoriteGame } =
     useCasinoSection();
   return (
     <div className="relative w-full  mx-auto mt-2">
       <div className="flex justify-between items-center">
         <h2 className="flex text-white justify-start items-center  bg-[rgb(var(--lb-blue-800))] p-3 md:px-3 rounded-[50] m-2 relative font-extrabold">
-          {' '}
           <Image src={gameIcon} alt="category" className="mx-2" />
           {categoryName}
         </h2>
@@ -39,13 +38,13 @@ export default function CasinoSection({ categoryName }) {
       {/* Embla Carousel Wrapper */}
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex space-x-2 w-[352px]">
-          {CASINO_TEMP_IMAGES.map((url, index) => (
+          {casinoGames.length > 0 ? casinoGames?.map((game) => (
             <Card
-              iconUrl={url}
-              key={index}
+              iconUrl={game?.thumbnailUrl}
+              key={game?.id}
               handleFavoriteGame={handleFavoriteGame}
             />
-          ))}
+          )) : <p className="text-green-400 text-sm text-center">No data to display</p>}
         </div>
       </div>
     </div>
