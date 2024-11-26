@@ -52,33 +52,33 @@ const Card = () => {
             <div className=" rounded-lg p-6 border border-dotted border-white text-[rgb(var(--lb-blue-200))]  text-xs shadow-lg">
                 <h2 className="text-base font-bold mb-1">Game Rule:</h2>
 
-                <ol class="text-sm">
+                <ol className="text-sm">
                     <li>
-                        <p class="font-">1. What are the benefits of collecting the letter cards</p>
-                        <ul class="list-disc list-inside pl-4">
+                        <p className="font-">1. What are the benefits of collecting the letter cards</p>
+                        <ul className="list-disc list-inside pl-4">
                             <li>Once the word "LUCKY" is spelled, you will get a share of the bonus pool!</li>
                             <li>
                                 VIP has the privilege of tripling the bonus again.
-                                <span class="italic">(Privilege factor may change)</span>
+                                <span className="italic">(Privilege factor may change)</span>
                             </li>
                         </ul>
-                        <p class="ml-4">
+                        <p className="ml-4">
                             Eg: You spell out 3 words, the total number of words spelled out in this period is 3000 words, and the bonus pool is 2000 SC. You will get:
                         </p>
-                        <p class="ml-4 rounded ">
+                        <p className="ml-4 rounded ">
                             2000SC × (3/3000) = 2SC
                             If you are VIP, stacking privileges, you can get: 2SC × 3 = 6SC
                         </p>
                     </li>
                     <li>
-                        <p class="font-semibold">2. Where to get letter cards</p>
-                        <p class="ml-4">
+                        <p className="font-semibold">2. Where to get letter cards</p>
+                        <p className="ml-4">
                             Letter cards come from chest. You can get treasure chests by purchasing GC in the store, logging in daily, or being active in the chatroom.
                         </p>
                     </li>
                     <li>
-                        <p class="font-semibold">3. Card Collecting Activity Period</p>
-                        <ul class="list-disc list-inside pl-4 ">
+                        <p className="font-semibold">3. Card Collecting Activity Period</p>
+                        <ul className="list-disc list-inside pl-4 ">
                             <li>Each activity lasts for 1 week, from Monday to Sunday</li>
                             <li>The rewards are settled on Monday morning</li>
                             <li>Letter cards are cleared, then start the next round of activity</li>
