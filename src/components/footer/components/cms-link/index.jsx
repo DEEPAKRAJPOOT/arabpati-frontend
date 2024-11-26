@@ -2,9 +2,10 @@
 import React from 'react';
 import useCms from '../../hooks/useCms';
 import Loading from '../../loading';
+import Link from 'next/link';
 
 const CmsLink = () => {
-  const { cmsData, cmsLoading, moveToSlug } = useCms();
+  const { cmsData, cmsLoading } = useCms();
 
   const DEFAULT_LOCALE = 'EN';
   const cmsContent = [
@@ -26,16 +27,6 @@ const CmsLink = () => {
         'Install App',
       ],
     },
-    // {
-    //   heading: 'Support',
-    //   components: [
-    //     'FAQ',
-    //     'Provably Fair',
-    //     'Vip Rules',
-    //     'Terms of use',
-    //     'Live Support',
-    //   ],
-    // },
     {
       heading: 'Community',
       components: ['twitter', 'Telegram'],
@@ -63,18 +54,21 @@ const CmsLink = () => {
 
         <div className="flex flex-col">
           <h3 className="text-base mb-4">Support</h3>
-          {cmsLoading && <Loading />}
-          <ul>
-            {cmsData?.map(({ cmsPageId, slug, title = {} }) => (
-              <li
-                key={cmsPageId}
-                onClick={() => moveToSlug(slug)}
-                className="mb-2 text-slate-500 text-sm cursor-pointer hover:text-white"
-              >
-                {title[DEFAULT_LOCALE] || title?.EN}
-              </li>
-            ))}
-          </ul>
+          {cmsLoading ? (
+            <Loading />
+          ) : (
+            <div>
+              {cmsData?.map(({ cmsPageId, slug, title = {} }) => (
+                <Link
+                  key={cmsPageId}
+                  href={slug}
+                  className="block mb-2 text-slate-500 text-sm cursor-pointer hover:text-white"
+                >
+                  {title[DEFAULT_LOCALE] || title?.EN}
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

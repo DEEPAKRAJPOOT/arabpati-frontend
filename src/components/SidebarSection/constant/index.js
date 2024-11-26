@@ -116,6 +116,7 @@ export const sidebarData = [
         title: 'Seed',
         icon: seed,
         url: 'seed',
+        button: true,
       },
       {
         title: 'Provably Fair',

@@ -102,7 +102,7 @@ const Active = () => {
                     )}
                   </div>
                 </div>
-                <Button className="bg-green-400 hover:bg-green-300 w-full h-[40px] leading-[42px] cursor-pointer text-center text-blue-950 font-semiBold rounded-[4px] mt-2">
+                <Button className="bg-green-400 hover:bg-green-300 w-full h-[40px] leading-[42px] cursor-pointer text-center text-blue-950 font-semibold rounded-[4px] mt-2">
                   Go Now
                 </Button>
               </AccordionContent>
