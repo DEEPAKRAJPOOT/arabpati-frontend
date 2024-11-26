@@ -22,10 +22,24 @@ import {
 import { Form } from '@/components/ui/form';
 import { btcIcon } from '@/assets/png';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Controller } from 'react-hook-form';
+import { Toast } from '@/components/ui/toast';
+import { ToastDescription, ToastProvider } from '@radix-ui/react-toast';
 
 const Redeem = () => {
-  const { isOpen, handleClick, handleSelect, selectedCrypto, cryptoCurency } =
-    useReedem();
+  const {
+    isOpen,
+    handleClick = () => {},
+    handleSelect = () => {},
+    selectedCrypto,
+    cryptoCurency=[],
+    control = {},
+    handleSubmit = () => {},
+    onSubmit = () => {},
+    res,
+    setShowToast,
+    showToast,
+  } = useReedem();
   return (
     <div>
       <div className="flex justify-center my-4">
@@ -38,14 +52,21 @@ const Redeem = () => {
               <Image
                 src={selectedCrypto?.icon}
                 alt={selectedCrypto?.name}
-                className="h-5 w-5"
+                height={20}
+                width={20}
+                className=""
               />
               {selectedCrypto?.name?.toUpperCase()}
-              <Image src={chevronDown} alt="drop down icon" />
+              <Image
+                src={chevronDown}
+                height={20}
+                width={20}
+                alt="drop down icon"
+              />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none">
-            <ScrollArea className='h-56'>
+            <ScrollArea className="h-56">
               <DropdownMenuGroup>
                 {cryptoCurency?.map((crypto) => (
                   <DropdownMenuItem
@@ -55,7 +76,8 @@ const Redeem = () => {
                     <Image
                       src={crypto.icon}
                       alt={crypto.name}
-                      className="h-4 w-4"
+                      height={16}
+                      width={16}
                     />
                     <span>{crypto.name}</span>
                   </DropdownMenuItem>
@@ -77,7 +99,7 @@ const Redeem = () => {
         </p>
       </div>
       <div className="space-y-3 text-white my-3">
-        <Form>
+        <form onSubmit={handleSubmit(onSubmit)}>
           <div>
             <div className="flex justify-between mb-1">
               <Label className="flex flex-col">
@@ -91,7 +113,9 @@ const Redeem = () => {
                     <Image
                       src={circleHelp}
                       alt="circle help icon"
-                      className="h-5 w-5 mx-1"
+                      height={20}
+                      width={20}
+                      className="m-1"
                     />
                   </p>
                   <div className="flex items-center">
@@ -101,7 +125,8 @@ const Redeem = () => {
                     <Image
                       src={equalApprox}
                       alt="equal approx"
-                      className="h-3 w-3"
+                      height={12}
+                      width={12}
                     />
                   </div>
                 </Label>
@@ -109,14 +134,37 @@ const Redeem = () => {
             </div>
 
             <div className="relative">
-              <Input
-                type="text"
-                className="text-white rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-2 border-[rgb(var(--lb-blue-400))]"
-              />
-              <Image
-                src={usd}
-                alt="usd"
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5"
+              <Controller
+                control={control}
+                name="amount"
+                rules={{
+                  required: 'Amount is required',
+                  min: {
+                    value: 30,
+                    message: 'Minimum redeemable amount is 30SC',
+                  },
+                }}
+                render={({ field, fieldState }) => (
+                  <>
+                    <Input
+                      type="number"
+                      {...field}
+                      className="text-white rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-2 border-[rgb(var(--lb-blue-400))]"
+                    />
+                    <Image
+                      src={usd}
+                      alt="usd"
+                      height={20}
+                      width={20}
+                      className="absolute right-1 top-1/2 transform -translate-y-1/2"
+                    />
+                    {fieldState.error && (
+                      <span className="text-red-500 text-sm">
+                        {fieldState.error.message}
+                      </span>
+                    )}
+                  </>
+                )}
               />
             </div>
           </div>
@@ -131,7 +179,9 @@ const Redeem = () => {
           <div className="space-y-2">
             <div className="flex justify-between">
               <span className="text-sm font-bold">Transaction Fee:</span>
-              <span className="text-green-400 font-semibold">0.05 {selectedCrypto?.name?.toUpperCase()}</span>
+              <span className="text-green-400 font-semibold">
+                0.05 {selectedCrypto?.name?.toUpperCase()}
+              </span>
             </div>
           </div>
           <div>
@@ -141,7 +191,9 @@ const Redeem = () => {
                 <Image
                   src={circleHelp}
                   alt="circle help icon"
-                  className="h-5 w-5 mx-1"
+                  height={20}
+                width={20}
+                  className="mx-1"
                 />
               </p>
               <span className="text-green-400 font-semibold">0 USDT</span>
@@ -155,7 +207,9 @@ const Redeem = () => {
               <Image
                 src={selectedCrypto.icon}
                 alt="usd"
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5"
+                height={20}
+                width={20}
+                className="absolute right-3 top-1/2 transform -translate-y-1/2"
               />
             </div>
           </div>
@@ -166,10 +220,22 @@ const Redeem = () => {
               review process. Thank you for your patience.
             </p>
           </div>
-          <Button className="w-full bg-green-400 hover:bg-green-300 cursor-pointer text-black">
+          <Button
+            type="submit"
+            className="w-full bg-green-400 hover:bg-green-300 cursor-pointer text-black"
+          >
             Reedem
           </Button>
-        </Form>
+          {showToast && (
+            <ToastProvider>
+              <Toast variant="default">
+                <ToastDescription>
+                  " withdrwal request send suceesfully"
+                </ToastDescription>
+              </Toast>
+            </ToastProvider>
+          )}
+        </form>
       </div>
     </div>
   );

@@ -21,7 +21,9 @@ export const getCmsPageList = (payload) =>
   getRequest(`${API_URL}/get-cms-info`, payload);
 export const getCmsPageDetail = (payload) =>
   getRequest(`${API_URL}/cms-page`, payload);
-export const getBannersService = (payload) => getRequest(`${API_URL}/banners`, payload);
+
+export const getBannersService = (payload) => 
+  getRequest(`${API_URL}/banners`, payload);
 
 export const getAllTransaction = (payload) =>
   getRequest(`${API_URL}/user/transactions`, payload);
@@ -37,3 +39,6 @@ export const getGamePlay = (payload) =>
 
 export const getUserDetails=(payload)=>
   getRequest(`${API_URL}/user`,payload);
+
+export const getAllPackage=(payload)=>
+  getRequest(`${API_URL}/package`,payload);

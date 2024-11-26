@@ -14,7 +14,7 @@ export const claimYourBonus = (data) =>
 export const DepositPayment = (data) =>
   postRequest(`${API_URL}/payment/create-payment`, data);
 export const WithdrawPayment = (data) =>
-  postRequest(`${API_URL}/payment/withdraw-amount`, data);
+  postRequest(`${API_URL}/user/withdraw-request`, data);
 
 
 export const userSignUp = (data) =>
