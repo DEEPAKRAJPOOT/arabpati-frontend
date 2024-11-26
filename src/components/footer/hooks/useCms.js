@@ -3,14 +3,12 @@ import {
   // getCmsPageDetail,
   getCmsPageList,
 } from '@/services/getRequests';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 const useCms = () => {
   const [cmsData, setCmsData] = useState([]);
   const [cmsLoading, setCmsLoading] = useState(false);
   const [cmsError, setCmsError] = useState(null);
-  const router = useRouter();
 
   const getCms = async () => {
     setCmsLoading(true);
@@ -28,14 +26,11 @@ const useCms = () => {
   useEffect(() => {
     getCms();
   }, []);
-  const moveToSlug = (slug) => {
-    router.push(slug);
-  };
+
   return {
     cmsData,
     cmsError,
     cmsLoading,
-    moveToSlug,
   };
 };
 
