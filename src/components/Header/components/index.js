@@ -12,7 +12,7 @@ export default function Header() {
     useHeader();
   const isMobile = useIsMobile();
   return (
-    <header className="flex items-center justify-between bg-[hsl(var(--header))] p-3 shadow-md sticky top-0 z-[11]">
+    <header className="flex items-center justify-between bg-[hsl(var(--header))] p-1 shadow-md sticky top-0 z-[11]">
       <Logo />
       <div className="flex items-center gap-4">
         <CoinToggler />

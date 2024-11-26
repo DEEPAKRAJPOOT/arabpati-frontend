@@ -20,7 +20,7 @@ const data = [
 ];
 const Promotions = () => {
     const isMobile = useIsMobile();
-    return <div className={style.wrapCenter}>
+    return <div className={`${style.wrapCenter}  bg-[hsl(var(--main-background))]`}>
         <div className={style.bannerBox}>
             {isMobile ?
                 <img src="https://luckybird.io/img/new_banner7.0e38a284.png" alt="mobile-banner" /> :

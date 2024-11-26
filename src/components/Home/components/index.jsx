@@ -11,7 +11,7 @@ function HomePage() {
       <Banner />
       {gameData.map((game) => (
         <CasinoSection
-        key={game?.id}
+          key={game?.id}
           categoryName={game?.name?.EN}
           casinoGames={game?.CasinoGames}
         />

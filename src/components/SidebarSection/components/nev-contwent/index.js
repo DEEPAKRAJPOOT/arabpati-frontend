@@ -25,7 +25,7 @@ const NavContent = () => {
         return <SidebarMenuItem key={`${id}-${url}`} className="list-none ">
             <SidebarMenuButton
                 onClick={() => handleClick(url)}
-                className=" px-3 py-[23px] hover:bg-blue-900 group-data-[collapsible=icon]:!w-[3rem] group-data-[collapsible=icon]:m-auto group-data-[collapsible=icon]:!h-[3rem] group-data-[collapsible=icon]:!px-[1rem]"
+                className=" px-3 py-[23px] hover:bg-purple-900  group-data-[collapsible=icon]:!w-[3rem] group-data-[collapsible=icon]:m-auto group-data-[collapsible=icon]:!h-[3rem] group-data-[collapsible=icon]:!px-[1rem]"
             >
                 <Image src={icon} alt={title} width={18} height={18} />
                 <span className="text-white text-sm/[17px] font-semibold group-data-[collapsible=icon]:invisible">
@@ -47,7 +47,7 @@ const NavContent = () => {
                                 toggleDropdown(id);
                             }}
                             defaultOpen={false}
-                            className="group/collapsible bg-[hsl(var(--header))] rounded mt-3"
+                            className="group/collapsible bg-[hsl(var(--side-bar-card))] rounded mt-3"
                         >
                             <SidebarGroup className="p-0">
                                 <SidebarGroupLabel
@@ -56,7 +56,7 @@ const NavContent = () => {
                                 >
                                     <CollapsibleTrigger
                                         aria-label={`Toggle ${title}`}
-                                        className="hover:bg-blue-900 group-data-[collapsible=icon]:opacity-100 group-data-[collapsible=icon]:mt-0 group-data-[collapsible=icon]:m-auto"
+                                        className="hover:bg-purple-900 group-data-[collapsible=icon]:opacity-100 group-data-[collapsible=icon]:mt-0 group-data-[collapsible=icon]:m-auto"
                                     >
                                         <Image
                                             className="mr-2 group-data-[collapsible=icon]:mr-0"
@@ -87,7 +87,7 @@ const NavContent = () => {
                                         />
                                     </CollapsibleTrigger>
                                 </SidebarGroupLabel>
-                                <CollapsibleContent className="group-data-[collapsible=icon]:fixed group-data-[collapsible=icon]:left-[5rem] group-data-[collapsible=icon]:top-[7rem] group-data-[collapsible=icon]:bg-[hsl(var(--header))] group-data-[collapsible=icon]:overflow-y-auto group-data-[collapsible=icon]:max-h-[60vh]">
+                                <CollapsibleContent className="group-data-[collapsible=icon]:fixed group-data-[collapsible=icon]:left-[5rem] group-data-[collapsible=icon]:top-[7rem] group-data-[collapsible=icon]:bg-[hsl(var(--side-bar-card))] group-data-[collapsible=icon]:overflow-y-auto group-data-[collapsible=icon]:max-h-[60vh]">
                                     {options?.map(({ url, title, icon, button }) => {
                                         return <Link
                                             onClick={() => {
@@ -97,7 +97,7 @@ const NavContent = () => {
                                             href={`${button ? '' : url}`}
                                             key={`${id}-${url}`}
                                         >
-                                            <SidebarMenuButton className="flex px-3 py-[23px] hover:bg-blue-900 group-data-[collapsible=icon]:!p-[1.4rem] group-data-[collapsible=icon]:!w-[10rem]">
+                                            <SidebarMenuButton className="flex px-3 py-[23px] hover:bg-purple-900 group-data-[collapsible=icon]:!p-[1.4rem] group-data-[collapsible=icon]:!w-[10rem]">
                                                 <Image
                                                     className="mr-2"
                                                     src={icon}
@@ -118,14 +118,14 @@ const NavContent = () => {
                 }
 
                 return (
-                    <div className="bg-[hsl(var(--header))] rounded mt-3">
+                    <div className="bg-[hsl(var(--side-bar-card))] rounded mt-3">
                         {options?.map(({ url, icon, title, button = false }) => {
                             if (button) {
                                 return buttonComponents({ url, id, icon, title });
                             } else {
                                 return (
                                     <SidebarMenuItem key={`${id}-${url}`} className="list-none ">
-                                        <SidebarMenuButton className="px-3 py-[23px] hover:bg-blue-900 group-data-[collapsible=icon]:!w-[3rem] group-data-[collapsible=icon]:m-auto group-data-[collapsible=icon]:!h-[3rem] group-data-[collapsible=icon]:!px-[1rem]">
+                                        <SidebarMenuButton className="px-3 py-[23px] hover:bg-purple-900 group-data-[collapsible=icon]:!w-[3rem] group-data-[collapsible=icon]:m-auto group-data-[collapsible=icon]:!h-[3rem] group-data-[collapsible=icon]:!px-[1rem]">
                                             <Link href={url} className="flex">
                                                 <Image
                                                     className="mr-2 "

@@ -22,14 +22,15 @@ function CoinToggler() {
           type="single"
           value={selectedCoin}
           onValueChange={(value) => setSelectedCoin(value)}
-          className="flex items-center space-x-2 p-2 bg-[rgb(var(--lb-blue-800))] hover:bg-[rgb(var(--lb-blue-800))] rounded-full"
+          className="flex items-center space-x-2 p-2 bg-[rgb(var(--lb-blue-800))] hover:bg-[rgb(var(--lb-blue-800))] rounded-full
+          transition-all duration-300 ease-in-out"
         >
           <ToggleGroupItem
             key={CURRENCY[0].value}
             value={CURRENCY[0].value}
-            className={'flex font-bold items-center px-3 py-1 rounded-full text-white'}
+            className={'flex font-bold items-center px-3 py-1 rounded-full text-white transition-all duration-300 ease-in-out'}
           >{
-              CURRENCY[0]?.value !== selectedCoin && <Image src={CURRENCY[0].icon} width={32} height={32} alt="CURRENCY" className="-ml-3" />
+              CURRENCY[0]?.value !== selectedCoin && <Image src={CURRENCY[0].icon} width={32} height={32} alt="CURRENCY" className="-ml-3 transition-transform duration-300 ease-in-out" />
             }
             <span>
               {
@@ -38,15 +39,15 @@ function CoinToggler() {
               {CURRENCY[0].label}
             </span>
             {
-              CURRENCY[0]?.value === selectedCoin && <Image src={CURRENCY[0].icon} width={32} height={32} alt="CURRENCY" className="-mr-3" />
+              CURRENCY[0]?.value === selectedCoin && <Image src={CURRENCY[0].icon} width={32} height={32} alt="CURRENCY" className="-mr-3 transition-transform duration-300 ease-in-out" />
             }
           </ToggleGroupItem>
           <ToggleGroupItem
             key={CURRENCY[1].value}
             value={CURRENCY[1].value}
-            className={'flex font-bold items-center px-3 py-1 rounded-full text-white'}
+            className={'flex font-bold items-center px-3 py-1 rounded-full text-white transition-all duration-300 ease-in-out'}
           >{
-              CURRENCY[1]?.value !== selectedCoin && <Image src={CURRENCY[1].icon} width={32} height={32} alt="CURRENCY" className="-ml-3" />
+              CURRENCY[1]?.value !== selectedCoin && <Image src={CURRENCY[1].icon} width={32} height={32} alt="CURRENCY" className="-ml-3 transition-transform duration-300 ease-in-out" />
             }
             <span>
               {
@@ -55,7 +56,7 @@ function CoinToggler() {
               {CURRENCY[1].label}
             </span>
             {
-              CURRENCY[1]?.value === selectedCoin && <Image width={32} height={32} src={CURRENCY[1].icon} alt="CURRENCY" className="-mr-3" />
+              CURRENCY[1]?.value === selectedCoin && <Image width={32} height={32} src={CURRENCY[1].icon} alt="CURRENCY" className="-mr-3 transition-transform duration-300 ease-in-outs" />
             }
           </ToggleGroupItem>
         </ToggleGroup>

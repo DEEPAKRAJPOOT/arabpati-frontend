@@ -107,6 +107,7 @@ import faucetIcon from './faucet.svg';
 import toggleMenuRight from './toggle-right.svg';
 import closeIconWhite from './close-white.svg';
 import helpFill from './help-fill.svg';
+import logo from './logo.svg';
 
 export {
   toggleLogo,
@@ -217,5 +218,6 @@ export {
   faucetIcon,
   toggleMenuRight,
   closeIconWhite,
-  helpFill
+  helpFill,
+  logo
 };
