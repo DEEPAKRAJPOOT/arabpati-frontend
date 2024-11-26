@@ -29,13 +29,13 @@ import { ToastDescription, ToastProvider } from '@radix-ui/react-toast';
 const Redeem = () => {
   const {
     isOpen,
-    handleClick,
-    handleSelect,
+    handleClick = () => {},
+    handleSelect = () => {},
     selectedCrypto,
-    cryptoCurency,
-    control,
-    handleSubmit,
-    onSubmit,
+    cryptoCurency=[],
+    control = {},
+    handleSubmit = () => {},
+    onSubmit = () => {},
     res,
     setShowToast,
     showToast,
@@ -52,10 +52,17 @@ const Redeem = () => {
               <Image
                 src={selectedCrypto?.icon}
                 alt={selectedCrypto?.name}
-                className="h-5 w-5"
+                height={20}
+                width={20}
+                className=""
               />
               {selectedCrypto?.name?.toUpperCase()}
-              <Image src={chevronDown} alt="drop down icon" />
+              <Image
+                src={chevronDown}
+                height={20}
+                width={20}
+                alt="drop down icon"
+              />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none">
@@ -69,7 +76,8 @@ const Redeem = () => {
                     <Image
                       src={crypto.icon}
                       alt={crypto.name}
-                      className="h-4 w-4"
+                      height={16}
+                      width={16}
                     />
                     <span>{crypto.name}</span>
                   </DropdownMenuItem>
@@ -105,7 +113,9 @@ const Redeem = () => {
                     <Image
                       src={circleHelp}
                       alt="circle help icon"
-                      className="h-5 w-5 mx-1"
+                      height={20}
+                      width={20}
+                      className="m-1"
                     />
                   </p>
                   <div className="flex items-center">
@@ -115,7 +125,8 @@ const Redeem = () => {
                     <Image
                       src={equalApprox}
                       alt="equal approx"
-                      className="h-3 w-3"
+                      height={12}
+                      width={12}
                     />
                   </div>
                 </Label>
@@ -143,7 +154,9 @@ const Redeem = () => {
                     <Image
                       src={usd}
                       alt="usd"
-                      className="absolute right-1 top-1/2 transform -translate-y-1/2 h-5 w-5"
+                      height={20}
+                      width={20}
+                      className="absolute right-1 top-1/2 transform -translate-y-1/2"
                     />
                     {fieldState.error && (
                       <span className="text-red-500 text-sm">
@@ -178,7 +191,9 @@ const Redeem = () => {
                 <Image
                   src={circleHelp}
                   alt="circle help icon"
-                  className="h-5 w-5 mx-1"
+                  height={20}
+                width={20}
+                  className="mx-1"
                 />
               </p>
               <span className="text-green-400 font-semibold">0 USDT</span>
@@ -192,7 +207,9 @@ const Redeem = () => {
               <Image
                 src={selectedCrypto.icon}
                 alt="usd"
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5"
+                height={20}
+                width={20}
+                className="absolute right-3 top-1/2 transform -translate-y-1/2"
               />
             </div>
           </div>
