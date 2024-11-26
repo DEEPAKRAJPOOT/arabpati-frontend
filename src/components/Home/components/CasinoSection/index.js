@@ -29,7 +29,7 @@ export default function CasinoSection({ categoryName, casinoGames }) {
               onClick={scrollNext}
               className="flex-center w-8 md:w-11 border border-[hsl(var(--lb-blue-400))] p-2 border-l-0 hover:opacity-100 text-blue-200 opacity-30 hover:text-white hover:bg-transparent rounded-r-[50]"
             >
-              <Image src={chevronRight} alt="right" />
+              <Image src={chevronRight}  alt="right" />
             </button>
           </div>
         </div>

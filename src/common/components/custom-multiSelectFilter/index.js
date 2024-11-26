@@ -6,7 +6,7 @@ import React, { useState } from 'react';
 const CustomMultiSelectFilter = ({ options, onSelect, defaultButtonLabel = 'Select option' }) => {
     const [selectedOptions, setSelectedOptions] = useState([]);
     const [isOpen, setIsOpen] = useState(false);
-
+    const optionLength = selectedOptions.length;
     const handleOptionChange = (event) => {
         const { value, checked } = event.target;
 
@@ -23,9 +23,9 @@ const CustomMultiSelectFilter = ({ options, onSelect, defaultButtonLabel = 'Sele
     };
 
     const displaySelectedOptions = () => {
-        if (selectedOptions.length === 0) return defaultButtonLabel;
-        if (selectedOptions.length === 1) return selectedOptions[0];
-        return `${selectedOptions[0]}, ${selectedOptions.length - 1}+`;
+        if (optionLength === 0) return defaultButtonLabel;
+        if (optionLength === 1) return selectedOptions[0];
+        return `${selectedOptions[0]}, ${optionLength - 1}+`;
     };
 
     return (

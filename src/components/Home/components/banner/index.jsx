@@ -12,6 +12,7 @@ import PaginationDots from '@/components/ui/pagination-dots';
 import { banners } from '../../constants';
 import useBanner from '../../hooks/useBanner';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { isEmpty } from '@/lib/utils';
 
 const Banner = () => {
   const { selectedIndex, setApi, api, bannerData, bannerError, bannerLoading } =
@@ -21,7 +22,7 @@ const Banner = () => {
 
   return (
     <>
-      {bannerList.length > 0 && (
+      {isEmpty(!bannerList) && (
         <Carousel className="relative w-full" setApi={setApi}>
           <CarouselContent className="mx-1 mt-2">
             {bannerList.map((banner) => (
