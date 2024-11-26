@@ -21,7 +21,7 @@ const Faq = () => {
   };
 
   return (
-    <div className={style.wrapContainer}>
+    <div className={`${style.wrapContainer} bg-[hsl(var(--main-background))]`}>
       <section>
         <div className="flex justify-between mb-4">
           <div className="text-white box-border font-montserrat text-[20px] font-extrabold flex gap-2">
