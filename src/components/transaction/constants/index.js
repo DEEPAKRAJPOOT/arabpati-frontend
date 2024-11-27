@@ -20,8 +20,8 @@ export const options = [
     value: 'vault',
   },
   {
-    label: 'Rackback',
-    value: 'rackback',
+    label: 'Rakeback',
+    value: 'rakeback',
   },
   {
     label: 'Bonuses',
@@ -34,5 +34,24 @@ export const options = [
   {
     label: 'Others',
     value: 'others',
+  },
+];
+
+export const TABLE_CONFIG = [
+  {
+    label: 'Transaction Date',
+    value: 'transactionDate',
+  },
+  {
+    label: 'Transaction Amount',
+    value: 'transactionAmount',
+  },
+  {
+    label: 'Before Balance',
+    value: 'beforeBalance',
+  },
+  {
+    label: 'Transaction Type',
+    value: 'transactionType',
   },
 ];
