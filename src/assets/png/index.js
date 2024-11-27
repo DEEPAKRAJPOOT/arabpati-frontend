@@ -58,7 +58,7 @@ export {
     cardC,
     cardL,
     cardK,
-    cardU, 
+    cardU,
     cardY,
-    storeBanner, bchIcon, btcIcon, dogeIcon, ethIcon, ltcIcon, solIcon, trxIcon, usdtIcon, xlmIcon, xrpIcon, avatar1, avatar2, avatar3, headPortrait, favouriteImg
+   
 };
