@@ -11,9 +11,8 @@ const useProvider = () => {
         setProviderError(null);
         try {
             const response = await getProviderList();
-            console.log('response',response?.data.data.rows);
 
-            setProviderData(response?.data?.data?.casinoGames.count);
+            setProviderData(response?.data?.casinoGames.count);
         } catch (err) {
             setProviderError(err.message);
         } finally {

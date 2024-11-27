@@ -20,6 +20,7 @@ const useUserAuth = ({ setOpen = () => { }, isSignUp = false }) => {
         try {
             const response = await apiCall(value);
             const { data = {} } = response || {};
+            console.log('data: ', data);
             const { data: userData = {} } = data || {};
             const {
                 accessToken,
@@ -31,7 +32,7 @@ const useUserAuth = ({ setOpen = () => { }, isSignUp = false }) => {
             setLoading(false);
         } catch (error) {
             setLoading(false);
-            const { message = '', error: errorType = '' } = error.response?.data?.errors || {};
+            const { message = '', error: errorType = '' } = error || {};
             if (['UserAlreadyExists', 'UserNotExists'].includes(errorType)) {
                 setError('username', {
                     type: 'manual',

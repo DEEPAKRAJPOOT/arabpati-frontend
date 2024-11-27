@@ -1,61 +1,55 @@
-import axios from 'axios';
-// import { redirect } from 'react-router-dom';
 import { getAccessToken, removeLoginToken } from './storageUtils';
-
-const axiosInstance = axios.create();
-
-export const setupInterceptors = () => {
-  // const role = getItem('role')
-
-  axiosInstance.interceptors.response.use(
-    (res) => res,
-    (error) => {
-      const { status } = error.response;
-      if (status === 401 || status === 403) {
-        removeLoginToken();
-        // redirect('/login');
-      }
-
-      return Promise.reject(error);
-    }
-  );
-};
 
 const METHODS = {
   get: 'GET',
   post: 'POST',
   put: 'PUT',
-  delete: 'DELETE'
+  delete: 'DELETE',
 };
 
-const makeRequest = async (
-  url,
-  method,
-  data = {},
-  config = {},
-  params = {}
-) => {
+// Interceptor to handle responses
+const handleResponse = async (response) => {
+  if (!response.ok) {
+    const { status } = response;
+    if (status === 401 || status === 403) {
+      removeLoginToken();
+      // Implement redirection logic if required, e.g., window.location.href = '/login';
+    }
+    const errorData = await response.json();
+    throw errorData.errors;
+  }
+  return response.json();
+};
+
+// Centralized request function
+const makeRequest = async (url, method, data = {}, config = {}, params = {}) => {
   const headers = {
     'Content-Type': 'application/json',
     'ngrok-skip-browser-warning': '1',
-    ...config
+    ...config,
   };
 
   if (getAccessToken()) {
     headers.Authorization = `Bearer ${getAccessToken()}`;
   }
 
-  return axiosInstance({
-    url,
+  // Convert params object to query string
+  const queryString = params
+    ? `?${new URLSearchParams(params).toString()}`
+    : '';
+
+  const options = {
     method,
-    data,
     headers,
-    params,
-    withCredentials: true,
-    responseType: config?.responseType || 'json'
-  });
+    credentials: 'include', // Include cookies in requests
+    body: method !== METHODS.get ? JSON.stringify(data) : undefined,
+  };
+
+  const response = await fetch(url + queryString, options);
+  return handleResponse(response);
 };
 
+// Request shortcuts
 const getRequest = (url, params, config) =>
   makeRequest(url, METHODS.get, {}, config, params);
 
@@ -65,6 +59,7 @@ const postRequest = (url, data, config) =>
 const putRequest = (url, data, config) =>
   makeRequest(url, METHODS.put, data, config);
 
-const deleteRequest = (url, data) => makeRequest(url, METHODS.delete, data);
+const deleteRequest = (url, data) =>
+  makeRequest(url, METHODS.delete, data);
 
 export { getRequest, postRequest, putRequest, deleteRequest };

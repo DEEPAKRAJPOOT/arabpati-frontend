@@ -13,7 +13,7 @@ const useBuy = () => {
         setBuyPacakageError(null);
         try {
         const response = await getAllPackage(payload);
-            setBuyPacakageData(response?.data?.data?.packages?.rows); 
+            setBuyPacakageData(response?.data?.packages?.rows); 
         } catch (err) {
             setBuyPacakageError(err.message);
         } finally {

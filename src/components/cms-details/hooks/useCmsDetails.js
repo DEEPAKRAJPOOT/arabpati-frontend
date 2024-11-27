@@ -16,7 +16,7 @@ const useCmsDetails = () => {
         slug: 'faq',
       };
       const response = await getCmsPageDetail(payload);
-      setCmsDetails(response?.data?.data?.cmsDetails);
+      setCmsDetails(response?.data?.cmsDetails);
     } catch (err) {
       setCmsError(err.message);
     } finally {

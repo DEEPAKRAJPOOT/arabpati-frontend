@@ -1,25 +1,45 @@
-import { coins, usd } from '@/assets/svg';
+import { affiliate, coins, logout, notice, profile, setting, transactions, usd, vip } from '@/assets/svg';
 
 export const PROFILE_ITEMS = [
   {
     label: 'myInfo',
+    title: 'My Info',
     value: 'my-account',
+    icon: profile,
+    button: true,
   },
   {
+    icon: setting,
     label: 'settings',
     value: 'setting',
   },
   {
-    label: 'privacy',
-    value: 'privacy',
-  },
-  {
     label: 'notice',
-    value: 'notifications',
+    icon: notice,
+    value: 'notice',
+    button: true,
   },
   {
+    icon: vip,
+    label: 'VIP',
+    value: 'vip',
+  },
+  {
+    icon: affiliate,
+    label: 'notice',
+    value: 'affiliate',
+  },
+  {
+    icon: transactions,
+    label: 'transactions',
+    value: 'transactions',
+    button: true,
+  },
+  {
+    icon: logout,
     label: 'logout',
-    value: 'log-out',
+    value: 'logout',
+    button: true,
   },
 ];
 

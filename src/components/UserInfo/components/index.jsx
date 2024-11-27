@@ -19,8 +19,8 @@ import React from 'react';
 import useUserInfo from '../hooks/useUserInfo';
 
 const UserInfo = () => {
-  const { handleClose, isOpen,userData,handleClick } = useUserInfo();
-  const {userId,username}=userData;
+  const { handleClose, isOpen, userData, handleClick } = useUserInfo();
+  const { userId, username } = userData;
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="w-full max-w-lg p-6 rounded-md border-none">
@@ -67,7 +67,7 @@ const UserInfo = () => {
         <div className="place-items-end">
           <CoinToggler />
         </div>
-      
+
         <div className="grid grid-cols-2 gap-4 mt-6 p-2">
 
           <div className="text-center bg-[rgb(var(--lb-blue-900))] rounded-md">

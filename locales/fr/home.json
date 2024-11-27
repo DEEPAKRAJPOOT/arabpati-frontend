@@ -3,5 +3,6 @@
   "settings": "Paramètres",
   "privacy": "Confidentialité",
   "notifications": "Notifications",
-  "logout": "Se déconnecter"
+  "logout": "Se déconnecter",
+  "transactions": "Transactions"
 }

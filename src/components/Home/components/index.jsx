@@ -3,19 +3,24 @@ import React from 'react';
 import Banner from './banner';
 import CasinoSection from './CasinoSection';
 import useCasinoSection from '../hooks/useCasinoSection';
+import { isEmpty } from '@/lib/utils';
 
 function HomePage() {
   const { gameData, gameLoading } = useCasinoSection();
   return (
     <div className="flex w-full flex-none flex-col items-center p-[3vw] bg-[hsl(var(--main-background))]">
       <Banner />
-      {gameData.map((game) => (
-        <CasinoSection
-          key={game?.id}
-          categoryName={game?.name?.EN}
-          casinoGames={game?.CasinoGames}
-        />
-      ))}
+      {gameData?.map(
+        (game) =>
+          !isEmpty(game?.CasinoGames) && (
+            <CasinoSection
+              key={game?.id}
+              categoryId={game?.id}
+              categoryName={game?.name?.EN}
+              casinoGames={game?.CasinoGames}
+            />
+          )
+      )}
     </div>
   );
 }

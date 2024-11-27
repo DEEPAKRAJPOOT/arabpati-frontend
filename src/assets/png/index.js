@@ -20,6 +20,12 @@ import avatar3 from './avatar-3.png';
 import headPortrait from './headPortrait.png';
 import favouriteImg from './favourite.png';
 import logoImage from './logoImage.png';
+import chest from './chest.png';
+import cardL from './card_l.png';
+import cardU from './card_u.png';
+import cardC from './card_c.png';
+import cardK from './card_k.png';
+import cardY from './card_y.png';
 
 
 export {
@@ -28,5 +34,26 @@ export {
     banner2,
     banner3,
     defaultGameImage,
-    storeBanner, bchIcon, btcIcon, dogeIcon, ethIcon, ltcIcon, solIcon, trxIcon, usdtIcon, xlmIcon, xrpIcon, avatar1, avatar2, avatar3, headPortrait, favouriteImg
+    storeBanner, 
+    bchIcon, 
+    btcIcon, 
+    dogeIcon, 
+    ethIcon, 
+    ltcIcon, 
+    solIcon, 
+    trxIcon, 
+    usdtIcon, 
+    xlmIcon, 
+    xrpIcon, 
+    avatar1, 
+    avatar2, 
+    avatar3, 
+    headPortrait,
+    favouriteImg,
+    cardC,
+    cardK,
+    cardL,
+    cardU,
+    cardY,
+    chest
 };
