@@ -107,6 +107,8 @@ import faucetIcon from './faucet.svg';
 import toggleMenuRight from './toggle-right.svg';
 import closeIconWhite from './close-white.svg';
 import helpFill from './help-fill.svg';
+import facebook from './facebook.svg';
+import twitter from './twitter.svg';
 
 export {
   toggleLogo,
@@ -218,4 +220,6 @@ export {
   toggleMenuRight,
   closeIconWhite,
   helpFill,
+  facebook,
+  twitter,
 };
