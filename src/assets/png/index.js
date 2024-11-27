@@ -25,11 +25,9 @@ import cardU from './card_u.png';
 import cardC from './card_c.png';
 import cardK from './card_k.png';
 import cardY from './card_y.png';
-
-
-
-
+import vipChest from './vipchest.png';
 import logoImage from './logoImage.png';
+import noDataTickit from './tickitnodata.png';
 
 
 export {
@@ -60,5 +58,6 @@ export {
     cardK,
     cardU,
     cardY,
-   
+    vipChest,
+    noDataTickit,
 };
