@@ -25,9 +25,9 @@ export default function SidebarSection({ props }) {
       className="bg-[hsl(var(--background))]"
       open={state.leftPanel}
     >
-      <SidebarHeader className="shadow-xl hidden sm:block">
+      <SidebarHeader className="shadow-xl hidden sm:block bg-[hsl(var(--header))] p-4">
         <SidebarTrigger
-          className="ml-1 hover:bg-blue-900 group-data-[collapsible=icon]:ml-0"
+          className="ml-1 hover:bg-purple-900 group-data-[collapsible=icon]:ml-0"
           side="left"
           icon={
             <Image

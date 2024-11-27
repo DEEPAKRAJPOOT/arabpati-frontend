@@ -217,5 +217,5 @@ export {
   faucetIcon,
   toggleMenuRight,
   closeIconWhite,
-  helpFill
+  helpFill,
 };

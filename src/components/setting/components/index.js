@@ -43,7 +43,7 @@ const Setting = () => {
         setActiveTab(value);
     };
 
-    return <div className={style.wrapContainer}>
+    return <div className={`${style.wrapContainer} bg-[hsl(var(--main-background))] `}>
         <section>
             <div className="flex justify-between mb-4">
                 <div className="text-white box-border font-montserrat text-[20px] font-extrabold">Setting</div>

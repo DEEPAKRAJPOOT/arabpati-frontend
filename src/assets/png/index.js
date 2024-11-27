@@ -28,7 +28,12 @@ import cardY from './card_y.png';
 
 
 
+
+import logoImage from './logoImage.png';
+
+
 export {
+    logoImage,
     banner1,
     banner2,
     banner3,
@@ -54,5 +59,6 @@ export {
     cardL,
     cardK,
     cardU, 
-    cardY
+    cardY,
+    storeBanner, bchIcon, btcIcon, dogeIcon, ethIcon, ltcIcon, solIcon, trxIcon, usdtIcon, xlmIcon, xrpIcon, avatar1, avatar2, avatar3, headPortrait, favouriteImg
 };
