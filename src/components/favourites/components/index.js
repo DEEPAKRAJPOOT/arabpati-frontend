@@ -8,11 +8,11 @@ import { favouriteImg } from '@/assets/png';
 import BetsTable from '@/common/components/bets-table/components';
 
 const Favourites = () => {
-  const { handleFav } = useFavourite();
+  const { handleFav, t } = useFavourite();
   return (
-    <div className="p-[3vw] bg-[hsl(var(--main-background))] pt-[0vw]">
-      <div className="font-bold text-2xl h-20 flex  justify-between items-center bg-[rgb(var(--lb-blue-500))] my-6">
-        <h1 className="font-bold text-2xl mx-8">Favourites</h1>
+    <div className="bg-[hsl(var(--main-background))] pt-[0vw]">
+      <div className=" h-20 flex  justify-between items-center bg-[hsl(var(--lb-purple-950))] my-6">
+        <h1 className="font-bold text-xl mx-8">{t('Favourites')}</h1>
         <Image
           src={favouriteImg}
           alt="favourite Image"
@@ -25,15 +25,17 @@ const Favourites = () => {
         )}
 
       </div> */}
-      <div className="overflow-hidden">
-        <div className="flex w-full flex-wrap space-x-1">
-          {CASINO_TEMP_FAV_IMAGES.map((url, index) => (
-            <Card iconUrl={url} key={index} handleFavoriteGame={handleFav} />
-          ))}
+      <div className="p-[3vw]">
+        <div className="overflow-hidden">
+          <div className="flex w-full flex-wrap space-x-1">
+            {CASINO_TEMP_FAV_IMAGES.map((url, index) => (
+              <Card iconUrl={url} key={index} handleFavoriteGame={handleFav} />
+            ))}
+          </div>
         </div>
-      </div>
-      <div className="mt-6">
-        <BetsTable />
+        <div className="mt-6">
+          <BetsTable />
+        </div>
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ export const winnersData = [
     user: 'Yvonne4PreZ',
     playId: '7069220974',
     multiplier: '10.00x',
-    result: '8388.6080',
+    result: '8388.60',
   },
   {
     profile: avatar2,
@@ -15,7 +15,7 @@ export const winnersData = [
     user: 'Test2',
     playId: '7069220975',
     multiplier: '805.05x',
-    result: '8050.4999',
+    result: '8050.49',
   },
   {
     profile: avatar3,
@@ -23,6 +23,6 @@ export const winnersData = [
     user: 'Test3',
     playId: '7069220976',
     multiplier: '84.60x',
-    result: '7614.0000',
+    result: '7614.00',
   },
 ];
