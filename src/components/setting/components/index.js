@@ -15,6 +15,7 @@ import Verify from './verify';
 import Preferences from './preferences';
 import CustomSelect from '@/common/components/custom-select';
 import { useRouter, useSearchParams } from 'next/navigation';
+import useUserDetails from '../hooks/useUserDetails';
 const COMPONENT_MAPPING = {
     profile: Profile,
     email: Email,
@@ -28,6 +29,7 @@ const COMPONENT_MAPPING = {
     preferences: Preferences
 };
 const Setting = () => {
+    const { userData, userLoading } = useUserDetails();
 
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -62,7 +64,7 @@ const Setting = () => {
                 </div>
                 <div className="bg-[rgb(var(--lb-blue-900))] p-6 xl:tw-p-6  rounded overflow-hidden w-full">
                     {/* <Email /> */}
-                    {COMPONENT ? <COMPONENT /> : null}
+                    {COMPONENT ? <COMPONENT userData={userData} userLoading={userLoading} /> : null}
                     {/* <BonusDeop /> */}
                 </div>
             </div>

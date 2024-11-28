@@ -42,3 +42,6 @@ export const getUserDetails=(payload)=>
 
 export const getAllPackage=(payload)=>
   getRequest(`${API_URL}/package`,payload);
+
+export const getOtp=(payload)=>
+  getRequest(`${API_URL}/user/get-otp`,payload);

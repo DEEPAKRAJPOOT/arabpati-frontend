@@ -4,9 +4,13 @@ import useEmail from '../../hooks/useEmail';
 import { Controller } from 'react-hook-form';
 
 const Email = () => {
-    const { control, handleSubmit, onSubmit } = useEmail();
+    const { control, handleSubmit, onOtpSubmit,emailSubmitted,handleEmailSubmit } = useEmail();
+   
+    
+    
+
     return <section className="border border-[rgb(var(--lb-blue-300))] rounded">
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form onSubmit={handleSubmit(handleEmailSubmit)}>
             <div className="p-4 border-b border-[rgb(var(--lb-blue-300))]">
                 <div className="mb-2">
                     <div className="text-white text-[14px] font-bold">Email</div>
@@ -42,8 +46,10 @@ const Email = () => {
                 </div>
             </div>
             <div className="mt-0 p-4 flex justify-end border-b border-[rgb(var(--lb-blue-300))]">
-                <Button className="bg-green-500 py-2  text-white rounded hover:bg-green-600">Send</Button>
+                <Button type="submit" className="bg-green-500 py-2  text-white rounded hover:bg-green-600">Send</Button>
             </div>
+        </form>
+        <form onSubmit={handleSubmit(onOtpSubmit)} >
             <div className="p-4 border-b border-[rgb(var(--lb-blue-300))]">
                 <div className="mb-2">
                     <div className="text-white text-[14px] font-bold">Verification Code <span className="text-red-500">*</span></div>
@@ -52,7 +58,7 @@ const Email = () => {
                         control={control}
                         name="verificationCode"
                         rules={{
-                            required: 'Please enter your Verification Code',
+                            required: emailSubmitted && 'Please enter your Verification Code',
                         }}
                         render={({ field, fieldState }) => {
                             const error = fieldState?.error;
@@ -62,7 +68,7 @@ const Email = () => {
                                         <div
                                             className={`${error ? 'border-red-500' : 'border-gray-300'} transition-colors duration-200`}
                                         >
-                                            <Input className="border border-[rgb(var(--lb-blue-200))] w-[368px]" {...field} disabled />
+                                            <Input className="border border-[rgb(var(--lb-blue-200))] w-[368px]" {...field}  />
 
                                         </div>
                                     </div>
@@ -76,10 +82,10 @@ const Email = () => {
             </div>
             <div className="mt-0 p-4 flex justify-between">
                 <div className="text-[rgb(var(--lb-blue-250))] text-[13px]">If you don't receive the email, you can check it in spam</div>
-                <Button className="bg-green-500 py-2  text-white rounded hover:bg-green-600">Submit</Button>
+                <Button type="submit" className="bg-green-500 py-2  text-white rounded hover:bg-green-600">Submit</Button>
             </div>
-
         </form>
+
     </section>;
 };
 export default Email;

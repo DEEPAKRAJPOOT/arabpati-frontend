@@ -10,8 +10,8 @@ const Footer = () => {
   return (
     <>
       <CmsLink />
-      <MediaPromotion />
-      <GlobalPromotion />
+      {/* <MediaPromotion /> */}
+      {/* <GlobalPromotion /> */}
       <div className="container mx-auto px-4 my-4 text-gray-400 text-sm text-center border-t border-neutral-600">
         <h1 className="text-center font-extrabold text-3xl py-3">Arabpati</h1>
         <p className='p-2'>©2024 ArabPati. All Rights Reserved.</p>

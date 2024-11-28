@@ -26,7 +26,7 @@ export const PROFILE_ITEMS = [
   },
   {
     icon: affiliate,
-    label: 'notice',
+    label: 'Affiliate',
     value: 'affiliate',
   },
   {
