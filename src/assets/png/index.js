@@ -26,34 +26,43 @@ import cardU from './card_u.png';
 import cardC from './card_c.png';
 import cardK from './card_k.png';
 import cardY from './card_y.png';
-
+import winner from './winner.png';
+import winnerCardBg from './winnercard-bg.png';
+import rank1 from './rank-1.png';
+import rank2 from './rank-2.png';
+import rank3 from './rank-3.png';
 
 export {
-    logoImage,
-    banner1,
-    banner2,
-    banner3,
-    defaultGameImage,
-    storeBanner, 
-    bchIcon, 
-    btcIcon, 
-    dogeIcon, 
-    ethIcon, 
-    ltcIcon, 
-    solIcon, 
-    trxIcon, 
-    usdtIcon, 
-    xlmIcon, 
-    xrpIcon, 
-    avatar1, 
-    avatar2, 
-    avatar3, 
-    headPortrait,
-    favouriteImg,
-    cardC,
-    cardK,
-    cardL,
-    cardU,
-    cardY,
-    chest
+  logoImage,
+  banner1,
+  banner2,
+  banner3,
+  defaultGameImage,
+  storeBanner,
+  bchIcon,
+  btcIcon,
+  dogeIcon,
+  ethIcon,
+  ltcIcon,
+  solIcon,
+  trxIcon,
+  usdtIcon,
+  xlmIcon,
+  xrpIcon,
+  avatar1,
+  avatar2,
+  avatar3,
+  headPortrait,
+  favouriteImg,
+  cardC,
+  cardK,
+  cardL,
+  cardU,
+  cardY,
+  chest,
+  winner,
+  winnerCardBg,
+  rank1,
+  rank2,
+  rank3,
 };

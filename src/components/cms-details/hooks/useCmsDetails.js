@@ -1,5 +1,4 @@
 'use client';
-
 const { getCmsPageDetail } = require('@/services/getRequests');
 const { useState, useEffect } = require('react');
 

@@ -4,12 +4,25 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { coins, usd } from '@/assets/svg';
 import { CURRENCY } from '../constant';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import useUserInfo from '@/components/UserInfo/hooks/useUserInfo';
 
 function CoinToggler() {
   const [selectedCoin, setSelectedCoin] = useState('gold');
   const [open, setOpen] = useState(false);
+  const { userData } = useUserInfo();
+  const getBalance = (code) => {
+    const wallet = userData?.userWallet?.find(
+      (data) => data?.Currency?.code === code
+    );
+    return wallet?.balance || '0.0000';
+  };
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
@@ -28,36 +41,64 @@ function CoinToggler() {
           <ToggleGroupItem
             key={CURRENCY[0].value}
             value={CURRENCY[0].value}
-            className={'flex font-bold items-center px-3 py-1 rounded-full text-white transition-all duration-300 ease-in-out'}
-          >{
-              CURRENCY[0]?.value !== selectedCoin && <Image src={CURRENCY[0].icon} width={32} height={32} alt="CURRENCY" className="-ml-3 transition-transform duration-300 ease-in-out" />
+            className={
+              'flex font-bold items-center px-3 py-1 rounded-full text-white transition-all duration-300 ease-in-out'
             }
+          >
+            {CURRENCY[0]?.value !== selectedCoin && (
+              <Image
+                src={CURRENCY[0].icon}
+                width={32}
+                height={32}
+                alt="CURRENCY"
+                className="-ml-3 transition-transform duration-300 ease-in-out"
+              />
+            )}
             <span>
-              {
-                selectedCoin === CURRENCY[0]?.value ? '1000.0' : ''
-              }
+              {selectedCoin === CURRENCY[0]?.value
+                ? getBalance(CURRENCY[0]?.label)
+                : ''}
               {CURRENCY[0].label}
             </span>
-            {
-              CURRENCY[0]?.value === selectedCoin && <Image src={CURRENCY[0].icon} width={32} height={32} alt="CURRENCY" className="-mr-3 transition-transform duration-300 ease-in-out" />
-            }
+            {CURRENCY[0]?.value === selectedCoin && (
+              <Image
+                src={CURRENCY[0].icon}
+                width={32}
+                height={32}
+                alt="CURRENCY"
+                className="-mr-3 transition-transform duration-300 ease-in-out"
+              />
+            )}
           </ToggleGroupItem>
           <ToggleGroupItem
             key={CURRENCY[1].value}
             value={CURRENCY[1].value}
-            className={'flex font-bold items-center px-3 py-1 rounded-full text-white transition-all duration-300 ease-in-out'}
-          >{
-              CURRENCY[1]?.value !== selectedCoin && <Image src={CURRENCY[1].icon} width={32} height={32} alt="CURRENCY" className="-ml-3 transition-transform duration-300 ease-in-out" />
+            className={
+              'flex font-bold items-center px-3 py-1 rounded-full text-white transition-all duration-300 ease-in-out'
             }
+          >
+            {CURRENCY[1]?.value !== selectedCoin && (
+              <Image
+                src={CURRENCY[1].icon}
+                width={32}
+                height={32}
+                alt="CURRENCY"
+                className="-ml-3 transition-transform duration-300 ease-in-out"
+              />
+            )}
             <span>
-              {
-                selectedCoin === CURRENCY[1]?.value ? '1000.0' : ''
-              }
+              {selectedCoin === CURRENCY[1]?.value ? getBalance('PSC') : ''}
               {CURRENCY[1].label}
             </span>
-            {
-              CURRENCY[1]?.value === selectedCoin && <Image width={32} height={32} src={CURRENCY[1].icon} alt="CURRENCY" className="-mr-3 transition-transform duration-300 ease-in-outs" />
-            }
+            {CURRENCY[1]?.value === selectedCoin && (
+              <Image
+                width={32}
+                height={32}
+                src={CURRENCY[1].icon}
+                alt="CURRENCY"
+                className="-mr-3 transition-transform duration-300 ease-in-outs"
+              />
+            )}
           </ToggleGroupItem>
         </ToggleGroup>
       </PopoverTrigger>
@@ -72,7 +113,7 @@ function CoinToggler() {
             <span>Your Gold Coins Balance</span>
             <span className="flex items-center gap-1">
               <Image src={coins} alt="Gold Coin" className="w-4 h-4" />
-              <span>1000.0000 GC</span>
+              <span>{`${getBalance('GC')}GC`}</span>
             </span>
           </div>
 
@@ -92,18 +133,18 @@ function CoinToggler() {
             <span>Your Redeemable Sweepstake Cash</span>
             <span className="flex items-center gap-1">
               <Image src={usd} alt="Sweepstake Cash" className="w-4 h-4" />
-              <span>0.0000 SC</span>
+              <span>{`${getBalance('RSC')}SC`}</span>
             </span>
           </div>
           <hr className="border-gray-600" />
 
           <p className="text-xs align-center text-gray-300 mt-2">
-            All Sweepstake Cash must be played at least once to become redeemable. For every SC 10 redeemed, you will receive $10.
+            All Sweepstake Cash must be played at least once to become
+            redeemable. For every SC 10 redeemed, you will receive $10.
           </p>
         </div>
       </PopoverContent>
     </Popover>
-
   );
 }
 

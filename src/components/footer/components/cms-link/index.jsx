@@ -1,8 +1,8 @@
 'use client';
 import React from 'react';
 import useCms from '../../hooks/useCms';
-import Loading from '../../loading';
 import Link from 'next/link';
+import CustomListSkeleton from '@/common/components/custom-list-skeleton';
 
 const CmsLink = () => {
   const { cmsData, cmsLoading } = useCms();
@@ -55,7 +55,7 @@ const CmsLink = () => {
         <div className="flex flex-col">
           <h3 className="text-base mb-4">Support</h3>
           {cmsLoading ? (
-            <Loading />
+            <CustomListSkeleton rows={5} />
           ) : (
             <div>
               {cmsData?.map(({ cmsPageId, slug, title = {} }) => (
