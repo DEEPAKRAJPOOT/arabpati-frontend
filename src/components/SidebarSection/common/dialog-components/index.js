@@ -1,9 +1,9 @@
-import TaskList from '@/components/tasklist/components';
 import Notice from '@/components/notice/components';
 import UserInfo from '@/components/UserInfo/components';
 import Logout from '@/components/logout/components';
 import Transactions from '@/components/transaction/components';
 import Seed from '@/components/Seed/components';
+import TaskList from '@/components/TaskList/components';
 const COMPONENT_MAPPING = {
   tasklist: TaskList,
   notice: Notice,

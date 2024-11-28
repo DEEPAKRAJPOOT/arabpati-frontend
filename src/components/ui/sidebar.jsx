@@ -1,5 +1,5 @@
-/* eslint-disable no-undef */
 'use client';
+/* eslint-disable no-undef */
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
@@ -364,6 +364,7 @@ SidebarRail.displayName = 'SidebarRail';
 const SidebarInset = React.forwardRef(({ className, ...props }, ref) => {
   return (
     <main
+    suppressHydrationWarning
       ref={ref}
       className={cn(
         'relative flex min-h-svh flex-1 flex-col bg-background',
@@ -617,7 +618,7 @@ const SidebarMenuAction = React.forwardRef(
           'peer-data-[size=lg]/menu-button:top-2.5',
           'group-data-[collapsible=icon]:hidden',
           showOnHover &&
-            'group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 peer-data-[active=true]/menu-button:text-sidebar-accent-foreground md:opacity-0',
+          'group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 peer-data-[active=true]/menu-button:text-sidebar-accent-foreground md:opacity-0',
           className
         )}
         {...props}
@@ -648,10 +649,9 @@ SidebarMenuBadge.displayName = 'SidebarMenuBadge';
 const SidebarMenuSkeleton = React.forwardRef(
   ({ className, showIcon = false, ...props }, ref) => {
     // Random width between 50 to 90%.
-    const width =
-      typeof window !== 'undefined'
-        ? `${Math.floor(Math.random() * 40) + 50}%`
-        : 0;
+    let width = 0;
+    if (typeof window !== 'undefined')
+      width = `${Math.floor(Math.random() * 40) + 50}%`;
 
     return (
       <div

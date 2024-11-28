@@ -92,7 +92,6 @@ const NavContent = () => {
                                         return <Link
                                             onClick={() => {
                                                 if (button) { handleClick(url); } else { toggleDropdown(id); }
-
                                             }}
                                             href={`${button ? '' : url}`}
                                             key={`${id}-${url}`}
@@ -118,7 +117,7 @@ const NavContent = () => {
                 }
 
                 return (
-                    <div className="bg-[hsl(var(--side-bar-card))] rounded mt-3">
+                    <div key={`${id}-${title}`} className="bg-[hsl(var(--header))] rounded mt-3">
                         {options?.map(({ url, icon, title, button = false }) => {
                             if (button) {
                                 return buttonComponents({ url, id, icon, title });

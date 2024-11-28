@@ -113,6 +113,9 @@ import circlePercent from './circle-percent.svg';
 import gift from './gift.svg';
 import handsCoins from './hand-coins.svg';
 import refresh from './rotate.svg';
+import facebook from './facebook.svg';
+import twitter from './twitter.svg';
+
 export {
   toggleLogo,
   doubleRight,
@@ -229,4 +232,6 @@ export {
   gift,
   handsCoins,
   refresh,
+  facebook,
+  twitter,
 };

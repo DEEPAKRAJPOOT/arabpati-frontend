@@ -12,7 +12,7 @@ const useProvider = () => {
         try {
             const response = await getProviderList();
 
-            setProviderData(response?.data?.data?.casinoGames.count);
+            setProviderData(response?.data?.casinoGames.count);
         } catch (err) {
             setProviderError(err.message);
         } finally {

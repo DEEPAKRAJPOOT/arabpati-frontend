@@ -11,16 +11,17 @@ const useUserInfo = () => {
   const handleClose = () => {
     setIsOpen((prev) => !prev);
   };
-  const handleClick =()=>{
-    
-  }
+  const handleClick = () => {
+
+  };
 
   const getUser = async () => {
     setUserLoading(true);
     setUserError(null);
     try {
       const response = await getUserDetails({ userId: userId });
-      setUserData(response?.data?.data);
+      console.log('🚀 ~ getUser ~ response:', response);
+      setUserData(response?.data);
     } catch (err) {
       setUserError(err.message);
     } finally {

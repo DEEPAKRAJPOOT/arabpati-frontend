@@ -10,14 +10,15 @@ const useCasino = () => {
   const [limit, setLimit] = useState(10);
   const params = useParams();
   const categoryName = params.category;
-const payload = { limit: limit, pageNo: pageNo };
+  const payload = { limit: limit, pageNo: pageNo };
 
   const getGames = async () => {
     setGameLoading(true);
     setGameError(null);
     try {
       const response = await gamesByCategory(payload);
-      setGameData(response?.data?.data?.casinoGames?.rows);
+      const formateData = response?.data?.casinoGames?.rows?.filter((game) => game.name.EN === categoryName) || [];
+      setGameData(formateData);
     } catch (err) {
       setGameError(err.message);
     } finally {
@@ -28,10 +29,11 @@ const payload = { limit: limit, pageNo: pageNo };
   useEffect(() => {
     getGames();
   }, []);
-  const formateData = gameData.filter((game) => game.name.EN === categoryName);
+
+  console.log('formateData: ', gameData);
 
   return {
-    formateData,
+    formateData: gameData,
     gameError,
     gameLoading,
     setPageNo,

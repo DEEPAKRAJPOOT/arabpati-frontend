@@ -1,4 +1,4 @@
-import { cross, task } from '@/assets/svg';
+import { cross, transactions } from '@/assets/svg';
 import {
   Dialog,
   DialogContent,
@@ -15,9 +15,14 @@ const Transactions = ({ isOpen, handleClick }) => {
       <DialogContent className="max-w-lg  mx-auto mb-6 rounded-lg shadow-lg border-none">
         <DialogHeader className="flex flex-row justify-between">
           <div className="flex justify-center items-center space-x-2">
-            <Image src={task} alt="taskList-image" width={18} height={18} />
+            <Image
+              src={transactions}
+              alt="taskList-image"
+              width={18}
+              height={18}
+            />
             <DialogTitle className="text-white text-[18px]">
-              Task List
+              Transactions
             </DialogTitle>
           </div>
 

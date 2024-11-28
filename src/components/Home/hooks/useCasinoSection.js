@@ -24,7 +24,7 @@ function useCasinoSection() {
     try {
       const response = await gamesByCategory({ limit, pageNo });
       setGameData((prevData) => {
-        const updatedData = [...prevData, ...(response?.data?.data?.casinoGames?.rows || [])];
+        const updatedData = [...prevData, ...(response?.data?.casinoGames?.rows || [])];
         if (emblaApi) {
           emblaApi.reInit();
         }

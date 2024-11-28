@@ -1,5 +1,4 @@
 'use client';
-
 const { getCmsPageDetail } = require('@/services/getRequests');
 const { useState, useEffect } = require('react');
 
@@ -16,7 +15,7 @@ const useCmsDetails = () => {
         slug: 'faq',
       };
       const response = await getCmsPageDetail(payload);
-      setCmsDetails(response?.data?.data?.cmsDetails);
+      setCmsDetails(response?.data?.cmsDetails);
     } catch (err) {
       setCmsError(err.message);
     } finally {

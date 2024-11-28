@@ -15,7 +15,7 @@ const useCms = () => {
     setCmsError(null);
     try {
       const response = await getCmsPageList();
-      setCmsData(response?.data?.data?.cmsDetails);
+      setCmsData(response?.data?.cmsDetails);
     } catch (err) {
       console.log('data', err);
       setCmsError(err.message);

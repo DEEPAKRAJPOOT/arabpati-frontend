@@ -10,7 +10,7 @@ function HomePage() {
   return (
     <div className="flex w-full flex-none flex-col items-center p-[3vw] bg-[hsl(var(--main-background))]">
       <Banner />
-      {gameData.map(
+      {gameData?.map(
         (game) =>
           !isEmpty(game?.CasinoGames) && (
             <CasinoSection

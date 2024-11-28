@@ -3,7 +3,7 @@
 import CryptoJS from 'crypto-js';
 
 const FE_ENCRYPTION_KEY =
-  process.env.NEXT_PUBLIC_APP_FE_ENCRYPTION_KEY || 'abcdef';
+  process.env.NEXT_PUBLIC_APP_FE_ENCRYPTION_KEY || 'rb27cry2xn2ysh7823bqxry233x9rn3682323888888q8z66';
 
 export const encryptCredentials = (data) =>
   CryptoJS.AES.encrypt(data, FE_ENCRYPTION_KEY).toString();
@@ -13,11 +13,13 @@ export const encryptCredentials = (data) =>
 
 export const decryptCredentials = (data) => {
   try {
-    const decryptedData = CryptoJS.AES.decrypt(data, FE_ENCRYPTION_KEY).toString(CryptoJS.enc.Utf8);
+    const decryptedBytes = CryptoJS.AES.decrypt(data, FE_ENCRYPTION_KEY);
+    const decryptedData = decryptedBytes.toString(CryptoJS.enc.Utf8);
+
     if (!decryptedData) throw new Error('Decryption failed');
     return decryptedData;
   } catch (error) {
-    console.error('Error decrypting credentials:', error);
+    console.log('Error decrypting credentials:', error);
     return '';
   }
 };

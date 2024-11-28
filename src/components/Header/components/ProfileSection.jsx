@@ -10,13 +10,15 @@ import Image from 'next/image';
 import { chevronDown, profile } from '@/assets/svg';
 import { PROFILE_ITEMS } from '../constant';
 import useProfile from '../hooks/useProfile';
+import DialogComponentsMapping from '@/components/SidebarSection/common/dialog-components';
 
 function ProfileSection() {
-  const { handleProfileSection, t } = useProfile();
+  const { handleProfileSection, t, isOpen, handleClick, activeUrl } = useProfile();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="flex items-center hover:bg-[hsl(var(--header))]">
-        <Image src={profile} alt="profile" />
+        <Image src={profile} alt="profile" width={15}
+          height={15} />
         <Image
           width={15}
           height={15}
@@ -32,19 +34,16 @@ function ProfileSection() {
           return (
             <DropdownMenuItem
               className="text-white"
-              onClick={() => handleProfileSection(item.value)}
+              onClick={() => handleProfileSection(item.value, item?.button)}
               key={item.value}
             >
+              <Image width={15} height={15} src={item?.icon} alt={item?.value} />
               {t(item?.label)}
             </DropdownMenuItem>
           );
         })}
-        {/* <DropdownMenuLabel>My Account</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>Billing</DropdownMenuItem>
-        <DropdownMenuItem>Team</DropdownMenuItem>
-        <DropdownMenuItem>Subscription</DropdownMenuItem> */}
       </DropdownMenuContent>
+      <DialogComponentsMapping isOpen={isOpen} handleClick={handleClick} activeUrl={activeUrl} />
     </DropdownMenu>
   );
 }
