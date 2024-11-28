@@ -25,7 +25,7 @@ const WinnersCard = ({ data = {} }) => {
   return (
     <div className="bg-[#102f5c60]  w-[32%]  rounded">
       <div className={`px-4 py-2 md:flex gap-2 ${styles.bgWinnerCard}`}>
-        <div className="flex flex-col items-start p-1">
+        <div className="flex flex-col m-auto items-start w-[29%] p-1">
           <div
             className={`rounded-full border-[3px] ${profileBorderStyle[rank] || 'border-amber-400'} relative m-auto`}
           >
@@ -39,13 +39,15 @@ const WinnersCard = ({ data = {} }) => {
               <AvatarFallback>{user}</AvatarFallback>
             </Avatar>
             <Image
-              className="absolute bottom-[-18px] left-[-20px] max-w-[80px]"
+              className="absolute bottom-[-11px] left-[-12px] max-w-[64px]"
               src={renderRankTag(rank)}
               alt={`rank-${rank}`}
             />
           </div>
-          <div className="w-full">
-            <div className="text-white text-xs mt-4 text-center">{user}</div>
+          <div className="w-full mt-3 ">
+            <div className="text-white text-xs text-center md:truncate">
+              {user}
+            </div>
           </div>
         </div>
         <div className="w-full">
@@ -77,7 +79,7 @@ const WinnersCard = ({ data = {} }) => {
               </button>
             </div>
           </div>
-          <div className="md:flex justify-evenly gap-1 mt-2 bg-[rgb(var(--lb-blue-900))] p-2 rounded">
+          <div className="md:flex justify-evenly gap-1 mt-2 bg-[rgb(var(--lb-blue-900))] p-1 rounded">
             <div className="flex flex-col items-center">
               <p className="text-[14px] text-[rgb(var(--lb-blue-250))] font-medium">
                 {t('Multiplier')}

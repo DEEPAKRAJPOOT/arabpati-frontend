@@ -17,7 +17,7 @@ const Transactions = ({ isOpen, handleClick }) => {
           <div className="flex justify-center items-center space-x-2">
             <Image
               src={transactions}
-              alt="taskList-image"
+              alt="transaction-image"
               width={18}
               height={18}
             />

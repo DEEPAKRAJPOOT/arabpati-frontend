@@ -1,15 +1,15 @@
 'use client';
 import React from 'react';
 import {
-    Collapsible,
-    CollapsibleContent,
-    CollapsibleTrigger,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
 } from '@/components/ui/collapsible';
 import {
-    SidebarGroup,
-    SidebarGroupLabel,
-    SidebarMenuButton,
-    SidebarMenuItem,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarMenuButton,
+  SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import Image from 'next/image';
 import { chevronDown, chevronRight } from '@/assets/svg';
@@ -18,136 +18,151 @@ import { sidebarData } from '../../constant';
 import useSidebar from '../../hooks/useSidebar';
 import DialogComponentsMapping from '../../common/dialog-components';
 const NavContent = () => {
+  const { isOpen, handleClick, activeUrl, openDropdown, toggleDropdown, t } =
+    useSidebar();
 
-    const { isOpen, handleClick, activeUrl, openDropdown, toggleDropdown } = useSidebar();
-
-    const buttonComponents = ({ url, id, icon, title }) => {
-        return <SidebarMenuItem key={`${id}-${url}`} className="list-none ">
-            <SidebarMenuButton
-                onClick={() => handleClick(url)}
-                className=" px-3 py-[23px] hover:bg-purple-900  group-data-[collapsible=icon]:!w-[3rem] group-data-[collapsible=icon]:m-auto group-data-[collapsible=icon]:!h-[3rem] group-data-[collapsible=icon]:!px-[1rem]"
-            >
-                <Image src={icon} alt={title} width={18} height={18} />
-                <span className="text-white text-sm/[17px] font-semibold group-data-[collapsible=icon]:invisible">
-                    {title}
-                </span>
-            </SidebarMenuButton>
-        </SidebarMenuItem>;
-    };
-
+  const buttonComponents = ({ url, id, icon, title }) => {
     return (
-        <>
-            {sidebarData?.map(({ id, icon, title, type, options = [] }) => {
-                if (type === 'dropdown') {
-                    return (
-                        <Collapsible
-                            key={`${id}-${title}`}
-                            open={openDropdown === id}
-                            onOpenChange={() => {
-                                toggleDropdown(id);
-                            }}
-                            defaultOpen={false}
-                            className="group/collapsible bg-[hsl(var(--side-bar-card))] rounded mt-3"
-                        >
-                            <SidebarGroup className="p-0">
-                                <SidebarGroupLabel
-                                    asChild
-                                    className="px-3 py-[23px] group-data-[collapsible=icon]:px-[8px]"
-                                >
-                                    <CollapsibleTrigger
-                                        aria-label={`Toggle ${title}`}
-                                        className="hover:bg-purple-900 group-data-[collapsible=icon]:opacity-100 group-data-[collapsible=icon]:mt-0 group-data-[collapsible=icon]:m-auto"
-                                    >
-                                        <Image
-                                            className="mr-2 group-data-[collapsible=icon]:mr-0"
-                                            src={icon}
-                                            alt="title"
-                                            width={18}
-                                            height={18}
-                                        />
-                                        <span className="text-white text-sm/[17px] group-data-[collapsible=icon]:hidden">
-                                            {title}
-                                        </span>
-
-                                        {/* dropdown icon for expanded view */}
-                                        <Image
-                                            className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180 group-data-[collapsible=icon]:ml-0 group-data-[collapsible=icon]:hidden"
-                                            src={chevronDown}
-                                            alt="down-icon"
-                                            width={18}
-                                            height={18}
-                                        />
-                                        {/* dropdown icon for collapsed view */}
-                                        <Image
-                                            className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180 group-data-[collapsible=icon]:ml-0 hidden group-data-[collapsible=icon]:block"
-                                            src={chevronRight}
-                                            alt="down-icon"
-                                            width={16}
-                                            height={16}
-                                        />
-                                    </CollapsibleTrigger>
-                                </SidebarGroupLabel>
-                                <CollapsibleContent className="group-data-[collapsible=icon]:fixed group-data-[collapsible=icon]:left-[5rem] group-data-[collapsible=icon]:top-[7rem] group-data-[collapsible=icon]:bg-[hsl(var(--side-bar-card))] group-data-[collapsible=icon]:overflow-y-auto group-data-[collapsible=icon]:max-h-[60vh]">
-                                    {options?.map(({ url, title, icon, button }) => {
-                                        return <Link
-                                            onClick={() => {
-                                                if (button) { handleClick(url); } else { toggleDropdown(id); }
-                                            }}
-                                            href={`${button ? '' : url}`}
-                                            key={`${id}-${url}`}
-                                        >
-                                            <SidebarMenuButton className="flex px-3 py-[23px] hover:bg-purple-900 group-data-[collapsible=icon]:!p-[1.4rem] group-data-[collapsible=icon]:!w-[10rem]">
-                                                <Image
-                                                    className="mr-2"
-                                                    src={icon}
-                                                    alt={title}
-                                                    width={18}
-                                                    height={18}
-                                                />
-                                                <span className="text-white text-sm/[17px] font-semibold">
-                                                    {title}
-                                                </span>
-                                            </SidebarMenuButton>
-                                        </Link>;
-                                    })}
-                                </CollapsibleContent>
-                            </SidebarGroup>
-                        </Collapsible>
-                    );
-                }
-
-                return (
-                    <div key={`${id}-${title}`} className="bg-[hsl(var(--header))] rounded mt-3">
-                        {options?.map(({ url, icon, title, button = false }) => {
-                            if (button) {
-                                return buttonComponents({ url, id, icon, title });
-                            } else {
-                                return (
-                                    <SidebarMenuItem key={`${id}-${url}`} className="list-none ">
-                                        <SidebarMenuButton className="px-3 py-[23px] hover:bg-purple-900 group-data-[collapsible=icon]:!w-[3rem] group-data-[collapsible=icon]:m-auto group-data-[collapsible=icon]:!h-[3rem] group-data-[collapsible=icon]:!px-[1rem]">
-                                            <Link href={url} className="flex">
-                                                <Image
-                                                    className="mr-2 "
-                                                    src={icon}
-                                                    alt={title}
-                                                    width={18}
-                                                    height={18}
-                                                />
-                                                <span className="text-white text-sm/[17px] font-semibold group-data-[collapsible=icon]:invisible">
-                                                    {title}
-                                                </span>
-                                            </Link>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-                                );
-                            }
-                        })}
-                    </div>
-                );
-            })}
-            <DialogComponentsMapping isOpen={isOpen} handleClick={handleClick} activeUrl={activeUrl} />
-        </>
+      <SidebarMenuItem key={`${id}-${url}`} className="list-none ">
+        <SidebarMenuButton
+          onClick={() => handleClick(url)}
+          className=" px-3 py-[23px] hover:bg-purple-900  group-data-[collapsible=icon]:!w-[3rem] group-data-[collapsible=icon]:m-auto group-data-[collapsible=icon]:!h-[3rem] group-data-[collapsible=icon]:!px-[1rem]"
+        >
+          <Image src={icon} alt={title} width={18} height={18} />
+          <span className="text-white text-sm/[17px] font-semibold group-data-[collapsible=icon]:invisible">
+            {title}
+          </span>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
     );
+  };
+
+  return (
+    <>
+      {sidebarData?.map(({ id, icon, title, type, options = [] }) => {
+        if (type === 'dropdown') {
+          return (
+            <Collapsible
+              key={`${id}-${title}`}
+              open={openDropdown === id}
+              onOpenChange={() => {
+                toggleDropdown(id);
+              }}
+              defaultOpen={false}
+              className="group/collapsible bg-[hsl(var(--side-bar-card))] rounded mt-3"
+            >
+              <SidebarGroup className="p-0">
+                <SidebarGroupLabel
+                  asChild
+                  className="px-3 py-[23px] group-data-[collapsible=icon]:px-[8px]"
+                >
+                  <CollapsibleTrigger
+                    aria-label={`Toggle ${title}`}
+                    className="hover:bg-purple-900 group-data-[collapsible=icon]:opacity-100 group-data-[collapsible=icon]:mt-0 group-data-[collapsible=icon]:m-auto"
+                  >
+                    <Image
+                      className="mr-2 group-data-[collapsible=icon]:mr-0"
+                      src={icon}
+                      alt="title"
+                      width={18}
+                      height={18}
+                    />
+                    <span className="text-white text-sm/[17px] group-data-[collapsible=icon]:hidden">
+                      {t(title)}
+                    </span>
+
+                    {/* dropdown icon for expanded view */}
+                    <Image
+                      className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180 group-data-[collapsible=icon]:ml-0 group-data-[collapsible=icon]:hidden"
+                      src={chevronDown}
+                      alt="down-icon"
+                      width={18}
+                      height={18}
+                    />
+                    {/* dropdown icon for collapsed view */}
+                    <Image
+                      className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180 group-data-[collapsible=icon]:ml-0 hidden group-data-[collapsible=icon]:block"
+                      src={chevronRight}
+                      alt="down-icon"
+                      width={16}
+                      height={16}
+                    />
+                  </CollapsibleTrigger>
+                </SidebarGroupLabel>
+                <CollapsibleContent className="group-data-[collapsible=icon]:fixed group-data-[collapsible=icon]:left-[5rem] group-data-[collapsible=icon]:top-[7rem] group-data-[collapsible=icon]:bg-[hsl(var(--side-bar-card))] group-data-[collapsible=icon]:overflow-y-auto group-data-[collapsible=icon]:max-h-[60vh]">
+                  {options?.map(({ url, title, icon, button }) => {
+                    return (
+                      <Link
+                        onClick={() => {
+                          if (button) {
+                            handleClick(url);
+                          } else {
+                            toggleDropdown(id);
+                          }
+                        }}
+                        href={`${button ? '' : url}`}
+                        key={`${id}-${url}`}
+                      >
+                        <SidebarMenuButton className="flex px-3 py-[23px] hover:bg-purple-900 group-data-[collapsible=icon]:!p-[1.4rem] group-data-[collapsible=icon]:!w-[10rem]">
+                          <Image
+                            className="mr-2"
+                            src={icon}
+                            alt={title}
+                            width={18}
+                            height={18}
+                          />
+                          <span className="text-white text-sm/[17px] font-semibold">
+                            {t(title)}
+                          </span>
+                        </SidebarMenuButton>
+                      </Link>
+                    );
+                  })}
+                </CollapsibleContent>
+              </SidebarGroup>
+            </Collapsible>
+          );
+        }
+
+        return (
+          <div
+            key={`${id}-${title}`}
+            className="bg-[hsl(var(--header))] rounded mt-3"
+          >
+            {options?.map(({ url, icon, title, button = false }) => {
+              if (button) {
+                return buttonComponents({ url, id, icon, title });
+              } else {
+                return (
+                  <SidebarMenuItem key={`${id}-${url}`} className="list-none ">
+                    <SidebarMenuButton className="px-3 py-[23px] hover:bg-purple-900 group-data-[collapsible=icon]:!w-[3rem] group-data-[collapsible=icon]:m-auto group-data-[collapsible=icon]:!h-[3rem] group-data-[collapsible=icon]:!px-[1rem]">
+                      <Link href={url} className="flex">
+                        <Image
+                          className="mr-2 "
+                          src={icon}
+                          alt={title}
+                          width={18}
+                          height={18}
+                        />
+                        <span className="text-white text-sm/[17px] font-semibold group-data-[collapsible=icon]:invisible">
+                          {t(title)}
+                        </span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              }
+            })}
+          </div>
+        );
+      })}
+      <DialogComponentsMapping
+        isOpen={isOpen}
+        handleClick={handleClick}
+        activeUrl={activeUrl}
+      />
+    </>
+  );
 };
 
 export default NavContent;

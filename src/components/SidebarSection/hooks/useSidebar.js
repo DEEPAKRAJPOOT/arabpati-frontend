@@ -1,10 +1,12 @@
 'use client';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const useSidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeUrl, setActiveUrl] = useState('');
   const [openDropdown, setOpendropdown] = useState(false);
+  const { t } = useTranslation();
   const handleClick = (value) => {
     setIsOpen(!isOpen);
     setActiveUrl(value);
@@ -26,6 +28,7 @@ const useSidebar = () => {
     openDropdown,
     setOpendropdown,
     toggleDropdown,
+    t,
   };
 };
 export default useSidebar;

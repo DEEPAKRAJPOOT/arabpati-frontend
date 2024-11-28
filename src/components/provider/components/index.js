@@ -1,0 +1,59 @@
+'use client';
+import Card from '@/common/components/custom-card/component';
+import CustomMultiSelectFilter from '@/common/components/custom-multiSelectFilter';
+import CustomSelect from '@/common/components/custom-select';
+import { providerOptions, sortOptions } from '../constant';
+import ProviderTable from './provider-table';
+import useProvider from '../hooks/useProvider';
+import useProviderGames from '../hooks/useProviderGames';
+const Provider = () => {
+  const { providerLoading } = useProvider();
+  const { formateData, gameLoading } = useProviderGames();
+
+  const data = formateData[0]?.CasinoGames;
+
+  if (gameLoading || providerLoading) {
+    return (
+      <div className="text-white text-center text-3xl h-96 justify-center flex items-center">
+        .... Loading
+      </div>
+    );
+  }
+  return (
+    <div>
+      <div className="font-bold text-2xl h-20 flex  justify-between items-center bg-[rgb(var(--lb-blue-500))] my-6">
+        <h1 className="font-bold text-2xl mx-8">{formateData[0]?.name?.EN}</h1>
+        <img
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPwAAACgCAMAAAAfOfHZAAAAk1BMVEUAAAAdOGcULVocOGgbOGgLHEAcOGgKHUEdOWccOGgcOGgcOGcIGEAbNWUJHkAbOWYKHEAcOGkcOWcKHUEhOmsLHUEcOWgLHEEfO2UcOGoIIEAcN2kdOmUKHUAgOmUeOWQeOmULHUIMHEELHUIeOmULHUAKHUAJHEANHUALHkEKHUIKHUANH0QLHUEeOmYPI0gYMFgGmTr4AAAALXRSTlMAIBDfYL/v359AgHAgMHBQQL+QgB/vz8+/fyCvYJ9gQK+fkI+AYFBvUM+vsK8NSpbCAAAEeUlEQVR42u3cjVraMBQG4K9Jfyil/A4Qmduc07mfc/T+r24dPptYIzYlhTTJewE+z2cO4eS0BEEQBEEQBEEQBEEQBEEQBEEQBEEQBMHbNqs5fBUzs4zgp4IrsoSXct7ZYCeKhz5VgeAngzyer1JmTgX8IblmAn9s+aXUp7ovPF54TPiFIawi7sZX64wqWfJzMRUwK+Z9W3RCCLQgFgnVJOMRzIkkP+uq3YlTLqBrmpBSMoUhQvK+CJ2QzKloE10tu4MRc943QydirhTQMErooGsTxb/hFyQ6sdX9x35f0juyWxyr5BqBDkSaf1vcUAM3ONKMa3J0INb7EhVramQ9MhI+XUl+UqADUmtDGWXUUHZc+lKms3kcARjyzgA1JveVon12tUwY+yruZMfL5yn/t4ojvGdNGtZmux2YJDYzrhlMcNANabkxln7LPDdb7yryUPxb0jSGKXkOgwSrpe0+8GrLEawkUlaSeNM1aUtgp4lkhbTAW+6ohSkslQ/qqz+LBd6UEbmz9BURz/aSFwIHTImcWvq/iqYDsoTIsaWvpM3a2xG1ZPWsfcg7MQ4bU0sLWKxsNitIiFys+1mTM5MgcrLuC66UOGxKrd3BYqJJ1S+otTFsNuS0xDt+UmtX6LuEWluj7zJqLUPf0RHQdyF8CO9heK83vDWRm819E1fU2i/03ZjIyTNtI/dUcXCQ9cTTI+0TT4cZzSzcPNF2XPeXcEAPR9f5sERzbj20KAy+yZP0rLctuVKcc+nvcS6RNPqyctKn+V2V3Wj4yyVpys621YsV78Tna/BvcS5bNh0eX0nLV5zLhs2HFz/6MbPecAfhITJbP/DlfFAZ7my5k/C4zOzMHqWsFMNo+oaVvxY4pZw1wne9630VOCkhTxMetxm9YznGqUXq9AOYdvmbDkoucXpixiobmDZ4fDgQfYrzmLPKHIZJ5scHy6JXhqyyimDSZ66o8icLgXMqWEUaTT/gfx4fHx4eqJKtr8b355/TllKZvoQ5KddZc7GHetNPY5gy4Vfs+WF7wd1u+l+4bgVr5KyWw4iIX/kEa8SsNoERH22uesTc6Y5/wXUXsEf8nHcSRVH+pBQ+VP1e+BL7fKj65/AxOrDiui+wSNzl7SIRs9VX98Tq7F0dnVLYJO7yZhWpmBfYZBdeCnThM7/yGTbp8hK9AddJWEWsXmT3quorkUA3JvyKPzcVHl/1ovgiuZX04mOEMxIp1xXQUqR8BPkN2uxpbQd8pAsBfXYc6PSz23OCPPZA940NaF75VlV9JFmfNWfII6v+I3N/l/7Yqr/gNixpKQuuSwU0sCECTdnT2go25ANOrzxyjBH1ObyqtfUmvKLqvQmvGmN4E15V9d6EVzyX9ia86rm0N+FVz6V9Ca9qbb0JrzrQuRVeLJKMem3Z9pL5UUJOuG4R//uSHKH/5u+CHLLQXHdyitbaj5yp+RYX7l6TYxKNhSfnCDQ1Jucs0JQj3/Dt6t6x7U7vt+vkoBA+hA/hQ/gQPoQP4UP4EN41IXwIH8KH8H8AYl69DvUDgU4AAAAASUVORK5CYII="
+          alt="third slots"
+          className="h-20 w-30 mx-8"
+        />
+      </div>
+      <div className="pl-[4%] pr-[4%] mt-4 mb-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="font-bold text-white flex items-center gap-4">
+            Filter By
+            <CustomMultiSelectFilter
+              options={providerOptions}
+              defaultButtonLabel="Provider"
+            />
+          </div>
+
+          <div className="font-bold text-white flex items-center gap-4">
+            Sort By
+            <CustomSelect options={sortOptions} />
+          </div>
+        </div>
+        <div className="overflow-hidden">
+          <div className="flex w-full flex-wrap space-x-4">
+            {data?.map((game) => (
+              <Card key={game.id} iconUrl={game?.thumbnailUrl} />
+            ))}
+          </div>
+        </div>
+      </div>
+      <ProviderTable />
+    </div>
+  );
+};
+export default Provider;
