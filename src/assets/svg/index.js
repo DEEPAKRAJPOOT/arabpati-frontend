@@ -107,6 +107,12 @@ import faucetIcon from './faucet.svg';
 import toggleMenuRight from './toggle-right.svg';
 import closeIconWhite from './close-white.svg';
 import helpFill from './help-fill.svg';
+import calendar from './calendar.svg';
+import coin from './coin.svg';
+import circlePercent from './circle-percent.svg';
+import gift from './gift.svg';
+import handsCoins from './hand-coins.svg';
+import refresh from './rotate.svg';
 import facebook from './facebook.svg';
 import twitter from './twitter.svg';
 
@@ -220,6 +226,12 @@ export {
   toggleMenuRight,
   closeIconWhite,
   helpFill,
+  calendar,
+  circlePercent,
+  coin,
+  gift,
+  handsCoins,
+  refresh,
   facebook,
   twitter,
 };

@@ -1,3 +1,7 @@
+import Tickets from '@/components/tickets/components';
+
 export default function Page() {
-  return (<div className="text-white">tickets</div>);
+  return (
+    <Tickets />
+  );
 }

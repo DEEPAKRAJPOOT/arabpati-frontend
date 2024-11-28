@@ -19,18 +19,21 @@ import avatar2 from './avatar-2.png';
 import avatar3 from './avatar-3.png';
 import headPortrait from './headPortrait.png';
 import favouriteImg from './favourite.png';
-import logoImage from './logoImage.png';
 import chest from './chest.png';
 import cardL from './card_l.png';
 import cardU from './card_u.png';
 import cardC from './card_c.png';
 import cardK from './card_k.png';
 import cardY from './card_y.png';
+import vipChest from './vipchest.png';
+import logoImage from './logoImage.png';
+import noDataTickit from './tickitnodata.png';
 import winner from './winner.png';
 import winnerCardBg from './winnercard-bg.png';
 import rank1 from './rank-1.png';
 import rank2 from './rank-2.png';
 import rank3 from './rank-3.png';
+
 
 export {
   logoImage,
@@ -54,12 +57,14 @@ export {
   avatar3,
   headPortrait,
   favouriteImg,
+  chest,
   cardC,
-  cardK,
   cardL,
+  cardK,
   cardU,
   cardY,
-  chest,
+  vipChest,
+  noDataTickit,
   winner,
   winnerCardBg,
   rank1,
