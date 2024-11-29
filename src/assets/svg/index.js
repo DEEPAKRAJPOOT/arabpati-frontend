@@ -115,7 +115,11 @@ import handsCoins from './hand-coins.svg';
 import refresh from './rotate.svg';
 import facebook from './facebook.svg';
 import twitter from './twitter.svg';
-
+import home from './home.svg';
+import message from './message.svg';
+import circleHelpBlack from './circle-help-black.svg';
+import circleBlack from './circle-black.svg';
+import notFound from './404.svg';
 export {
   toggleLogo,
   doubleRight,
@@ -234,4 +238,9 @@ export {
   refresh,
   facebook,
   twitter,
+  home,
+  message,
+  circleHelpBlack,
+  circleBlack,
+  notFound
 };
