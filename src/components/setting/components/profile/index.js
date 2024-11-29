@@ -7,7 +7,7 @@ import useUpdateUser from '../../hooks/useUpdateUser';
 const Profile = ({ userData, userLoading }) => {
     if (userLoading) return <div className="text-white text-center">....Loading</div>;
     const {handleSubmit,onSubmit}=useUpdateUser();
-    const userName = !isEmpty(userData?.username) ? userData.username : 'Default Username';
+    const userName = !isEmpty(userData?.username) ? userData.username : '';
     const [nickname, setNickname] = useState(userName);
 
     const handleNicknameChange = (event) => {

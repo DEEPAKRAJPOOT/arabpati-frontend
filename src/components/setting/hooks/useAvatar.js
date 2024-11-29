@@ -7,7 +7,7 @@ const useAvatar = () => {
         event.preventDefault();
         const formData = new FormData();
         formData.append('profileImage', file.target.files[0]);
-        const payload = { profileImage: file.target.files[0] };
+        const payload = { profileImage: formData };
         try {
             const response = await updateUser(payload);
             console.log('resr', response);

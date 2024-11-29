@@ -1,6 +1,6 @@
 import {
   affiliate,
-  chestAndCard,
+  // chestAndCard,
   // coinflip,
   // crash,
   // dice,
@@ -107,11 +107,11 @@ export const sidebarData = [
         icon: profile,
         url: '/fauset',
       },
-      {
-        title: 'Chest & Card',
-        icon: chestAndCard,
-        url: '/chest&card',
-      },
+      // {
+      //   title: 'Chest & Card',
+      //   icon: chestAndCard,
+      //   url: '/chest&card',
+      // },
       // {
       //   title: 'Seed',
       //   icon: seed,

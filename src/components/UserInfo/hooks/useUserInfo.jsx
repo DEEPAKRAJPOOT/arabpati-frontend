@@ -6,7 +6,6 @@ const useUserInfo = () => {
   const [userData, setUserData] = useState([]);
   const [userLoading, setUserLoading] = useState(false);
   const [userError, setUserError] = useState(null);
-  const [userId, setUserId] = useState(1);
 
   const handleClose = () => {
     setIsOpen((prev) => !prev);
@@ -19,7 +18,7 @@ const useUserInfo = () => {
     setUserLoading(true);
     setUserError(null);
     try {
-      const response = await getUserDetails({ userId: userId });
+      const response = await getUserDetails();
       console.log('🚀 ~ getUser ~ response:', response);
       setUserData(response?.data);
     } catch (err) {

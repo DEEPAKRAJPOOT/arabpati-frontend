@@ -14,7 +14,6 @@ const useEmail = () => {
         setEmailSubmitted(true);
     };
     const onEmailSubmit = async (data) => {
-
         try {
             const response = await getOtp(data);
             console.log(response);

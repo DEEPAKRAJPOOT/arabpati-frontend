@@ -17,7 +17,7 @@ const Email = () => {
                     <div className="text-[rgb(var(--lb-blue-250))] text-[13px] mb-2">(you will receive bouse email per week)</div>
                     <Controller
                         control={control}
-                        name="email"
+                        name="userEmail"
                         rules={{
                             required: 'Please enter email',
                             pattern: {
@@ -56,7 +56,7 @@ const Email = () => {
                     <div className="text-[rgb(var(--lb-blue-250))] text-[13px] mb-2">(haven't receive? please check junk email)</div>
                     <Controller
                         control={control}
-                        name="verificationCode"
+                        name="otp"
                         rules={{
                             required: emailSubmitted && 'Please enter your Verification Code',
                         }}

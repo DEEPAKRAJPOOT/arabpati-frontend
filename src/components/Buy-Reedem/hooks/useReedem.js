@@ -27,10 +27,12 @@ const useReedem = () => {
   };
 
   const onSubmit = async (formData) => {
+    const amount = parseInt(formData.amount);
+  
     setLoading(true);
     setError(null);
     const data ={
-      ...formData,
+      amount,
       'currency' : 'RSC'
     };
 
