@@ -5,7 +5,7 @@ import Image from 'next/image';
 import useCasinoSection from '../../hooks/useCasinoSection';
 // import { CASINO_TEMP_IMAGES } from '../../constants';
 
-export default function CasinoSection({ categoryName, casinoGames}) {
+export default function CasinoSection({ categoryName, casinoGames }) {
   const { emblaRef, scrollNext, scrollPrev, handleFavoriteGame, canScrollNext, canScrollPrev, clickHandler } =
     useCasinoSection();
   return (
@@ -17,7 +17,7 @@ export default function CasinoSection({ categoryName, casinoGames}) {
         </h2>
         <div className="flex items-center gap-x-1 md:gap-x-2">
           <button
-            onClick={() => clickHandler(categoryName)} 
+            onClick={() => clickHandler(categoryName)}
             className="text-white font-bold text-sm flex-center p-2 rounded-sm hover:bg-transparent bg-[rgb(var(--lb-blue-800))] ">
             Show All
           </button>
@@ -55,8 +55,8 @@ export default function CasinoSection({ categoryName, casinoGames}) {
             <Card
               iconUrl={game?.thumbnailUrl}
               key={game?.id}
-              handleFavoriteGame={()=>handleFavoriteGame(game?.id)}
-              // casinoGameId={game?.Id}
+              handleFavoriteGame={() => handleFavoriteGame(game?.id)}
+            // casinoGameId={game?.Id}
             />
           ))}
         </div>
