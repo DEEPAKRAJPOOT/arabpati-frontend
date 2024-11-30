@@ -33,6 +33,12 @@ const makeRequest = async (url, method, data = {}, config = {}, params = {}) => 
     headers.Authorization = `Bearer ${getAccessToken()}`;
   }
 
+  if (data instanceof FormData) {
+    delete headers['Content-Type'];
+  } else {
+    headers['Content-Type'] = 'application/json';
+  }
+
   // Convert params object to query string
   const queryString = params
     ? `?${new URLSearchParams(params).toString()}`
@@ -42,7 +48,7 @@ const makeRequest = async (url, method, data = {}, config = {}, params = {}) => 
     method,
     headers,
     credentials: 'include', // Include cookies in requests
-    body: method !== METHODS.get ? JSON.stringify(data) : undefined,
+    body: method !== METHODS.get ? (data instanceof FormData ? data : JSON.stringify(data)) : undefined,
   };
 
   const response = await fetch(url + queryString, options);
