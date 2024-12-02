@@ -9,7 +9,7 @@ import Image from 'next/image';
 import React from 'react';
 import Tab from './tab';
 
-const Transactions = ({ isOpen, handleClick }) => {
+const Transactions = ({ isOpen, handleClick, buttonType='buy' }) => {
   return (
     <Dialog open={isOpen} onOpenChange={handleClick} className="">
       <DialogContent className="max-w-lg  mx-auto mb-6 rounded-lg shadow-lg border-none">
@@ -41,7 +41,7 @@ const Transactions = ({ isOpen, handleClick }) => {
             msOverflowStyle: 'none',
           }}
         >
-          <Tab />
+          <Tab buttonType={buttonType} />
         </div>
       </DialogContent>
     </Dialog>

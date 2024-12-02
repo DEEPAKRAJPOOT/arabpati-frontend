@@ -13,6 +13,8 @@ const useReedem = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [showToast, setShowToast] = useState(false);
+  const [message, setMessage] = useState('');
+  const [status, setStatus] = useState('success');
 
   const { control, handleSubmit } = useForm({
     mode: 'onBlur',
@@ -28,20 +30,25 @@ const useReedem = () => {
 
   const onSubmit = async (formData) => {
     const amount = parseInt(formData.amount);
-  
+
     setLoading(true);
     setError(null);
-    const data ={
+    const data = {
       amount,
-      'currency' : 'RSC'
+      currency: 'RSC',
     };
 
     try {
       const response = await WithdrawPayment(data);
-      setRes(response);
-      
+      setRes(response?.data);
+      setMessage('withdrwal request send suceesfully');
+      setStatus('success');
+      setShowToast(true);
     } catch (apiError) {
       setError(apiError.message || 'Something went wrong!');
+      setMessage(apiError.message || 'Something went wrong!');
+      setStatus('error');
+      setShowToast(true);
     } finally {
       setLoading(false);
     }
@@ -60,8 +67,9 @@ const useReedem = () => {
     error,
     res,
     showToast,
-    setShowToast
-
+    setShowToast,
+    message,
+    status,
   };
 };
 

@@ -23,8 +23,8 @@ const COMPONENT_MAPPING = {
   others: Others,
 };
 
-const Tab = () => {
-  const [active, setActive] = useState('buy');
+const Tab = ({ buttonType }) => {
+  const [active, setActive] = useState(buttonType || 'buy');
   const Components = COMPONENT_MAPPING?.[active];
 
   return (

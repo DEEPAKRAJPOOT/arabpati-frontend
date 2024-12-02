@@ -6,6 +6,7 @@ import { providerOptions, sortOptions } from '../constants';
 import SlotsTable from './SlotsTable';
 import useProvider from '../hooks/useProvider';
 import useCasino from '../hooks/useCasino';
+import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
 const Casino = () => {
     const { providerLoading } = useProvider();
     const { formateData, gameLoading } = useCasino();
@@ -14,9 +15,7 @@ const Casino = () => {
 
 
     if (gameLoading || providerLoading) {
-        return <div className="text-white text-center text-3xl h-96 justify-center flex items-center">
-            .... Loading
-        </div>;
+        return <CustomCardSkeleton/>;
     }
     return (
         <div>
