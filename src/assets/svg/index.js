@@ -120,6 +120,7 @@ import message from './message.svg';
 import circleHelpBlack from './circle-help-black.svg';
 import circleBlack from './circle-black.svg';
 import notFound from './404.svg';
+import dotPurple from './dot-purple.svg';
 export {
   toggleLogo,
   doubleRight,
@@ -242,5 +243,6 @@ export {
   message,
   circleHelpBlack,
   circleBlack,
-  notFound
+  notFound,
+  dotPurple,
 };

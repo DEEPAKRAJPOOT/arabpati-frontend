@@ -5,9 +5,11 @@ const API_URL = `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1`;
 export const updateUser = (data) =>
   putRequest(`${API_URL}/user/update-user`, objectToFormData(data));
 
-
 export const cancelBonus = (data) =>
   putRequest(`${API_URL}/user/cancel-bonus`, data);
 
 export const verifyOtp = (data) =>
   putRequest(`${API_URL}/user/verify-otp`, data);
+
+export const updateSelfExclusion = (data) =>
+  putRequest(`${API_URL}/user/self-exclusion`, data);

@@ -5,6 +5,7 @@ import {
   // crash,
   // dice,
   faq,
+  faucetIcon,
   favourite,
   // gems,
   // hilo,
@@ -104,7 +105,7 @@ export const sidebarData = [
       },
       {
         title: 'Fauset',
-        icon: profile,
+        icon: faucetIcon,
         url: '/fauset',
       },
       // {
@@ -231,18 +232,18 @@ export const sidebarData = [
     options: [
       {
         icon: profile,
-        title: 'Zeusil',
-        url: '/provider/zeusil',
+        title: 'RedRake',
+        url: '/provider/redRake',
       },
       {
-        icon: setting,
-        title: 'SweetHoney',
-        url: '/provider/sweethoney',
+        icon: profile,
+        title: 'Mobilots',
+        url: '/provider/mobilots',
       },
       {
-        icon: notice,
-        title: 'SpaceCrush',
-        url: '/provider/spacecrush',
+        icon: profile,
+        title: 'Ezugi Premium',
+        url: '/provider/ezugi-premium',
       },
       {
         icon: profile,
@@ -250,59 +251,170 @@ export const sidebarData = [
         url: '/provider/frankenstein',
       },
       {
-        icon: setting,
-        title: 'Mermaid',
-        url: '/provider/tower',
-      },
-      {
-        icon: notice,
-        title: 'ZeusSlots',
-        url: '/provider/zeusslots',
-      },
-      {
-        icon: setting,
-        title: 'Circus',
-        url: '/provider/circus',
-      },
-      {
-        icon: notice,
-        title: 'Cupid',
-        url: '/provider/cupid',
+        icon: profile,
+        title: 'Mancala',
+        url: '/provider/mancala',
       },
       {
         icon: profile,
-        title: 'Pitman',
-        url: '/provider/pitman',
-      },
-      {
-        icon: setting,
-        title: 'Stone Age',
-        url: '/provider/stoneage',
-      },
-      {
-        icon: notice,
-        title: 'Panda',
-        url: '/provider/panda',
-      },
-      {
-        icon: notice,
-        title: 'Wild Rich',
-        url: '/provider/wildrich',
+        title: 'Wazdan',
+        url: '/provider/wazdan',
       },
       {
         icon: profile,
-        title: 'Golden Treasure',
-        url: '/provider/goldentreasure',
+        title: 'Pragmatic',
+        url: '/provider/pragmatic',
       },
       {
-        icon: setting,
-        title: 'Ice Queen',
-        url: '/provider/icequeen',
+        icon: profile,
+        title: 'Spribe',
+        url: '/provider/spribe',
       },
       {
-        icon: notice,
-        title: 'Kitty House',
-        url: '/provider/kittyhouse',
+        icon: profile,
+        title: 'Spinmatic',
+        url: '/provider/spinmatic',
+      },
+      {
+        icon: profile,
+        title: 'TurboGames',
+        url: '/provider/turboGames',
+      },
+      {
+        icon: profile,
+        title: 'Tpg',
+        url: '/provider/tpg',
+      },
+      {
+        icon: profile,
+        title: 'Playson',
+        url: '/provider/playson',
+      },
+      {
+        icon: profile,
+        title: 'Endorphina',
+        url: '/provider/endorphina',
+      },
+      {
+        icon: profile,
+        title: 'Nolimit City',
+        url: '/provider/nolimit-city',
+      },
+      {
+        icon: profile,
+        title: '7Mojos Live',
+        url: '/provider/7Mojos-live',
+      },
+      {
+        icon: profile,
+        title: 'CQ9 Casino',
+        url: '/provider/cq9-casino',
+      },
+      {
+        icon: profile,
+        title: 'Revolver Gaming',
+        url: '/provider/revolver-gaming',
+      },
+
+      {
+        icon: profile,
+        title: 'Woohoo Games',
+        url: '/provider/woohoo-games',
+      },
+      {
+        icon: profile,
+        title: 'GoldenRace',
+        url: '/provider/goldenRace',
+      },
+      {
+        icon: profile,
+        title: 'Imagine Live',
+        url: '/provider/imagine-live',
+      },
+      {
+        icon: profile,
+        title: 'Barbara Bang',
+        url: '/provider/barbara-bang',
+      },
+      {
+        icon: profile,
+        title: 'Skywind Live',
+        url: '/provider/skywind-live',
+      },
+      {
+        icon: profile,
+        title: 'Evolution Premium',
+        url: '/provider/evolution-premium',
+      },
+      {
+        icon: profile,
+        title: 'Spinthon',
+        url: '/provider/spinthon',
+      },
+      {
+        icon: profile,
+        title: 'OMI Gaming',
+        url: '/provider/omi-gaming',
+      },
+      {
+        icon: profile,
+        title: 'Dragoon Soft',
+        url: '/provider/dragoon-soft',
+      },
+      {
+        icon: profile,
+        title: 'Skill Games by Galaxsys',
+        url: '/provider/skill-games-by-galaxsys',
+      },
+      {
+        icon: profile,
+        title: 'Fantasma Games',
+        url: '/provider/fantasma-games',
+      },
+      {
+        icon: profile,
+        title: 'Elk Studios',
+        url: '/provider/elk-studios',
+      },
+      {
+        icon: profile,
+        title: 'Ezugi',
+        url: '/provider/ezugi',
+      },
+      {
+        icon: profile,
+        title: 'Elbet',
+        url: '/provider/elbet',
+      },
+      {
+        icon: profile,
+        title: '1x2 Network',
+        url: '/provider/1x2-network',
+      },
+      {
+        icon: profile,
+        title: 'RubyPlay',
+        url: '/provider/ruby-play',
+      },
+      {
+        icon: profile,
+        title: 'Espresso',
+        url: '/provider/espresso',
+      },
+      {
+        icon: profile,
+        title: 'NetEnt',
+        url: '/provider/netEnt',
+      },
+      {
+        icon: profile,
+        title: 'NetGaming',
+        url: '/provider/net-gaming',
+      },
+      {
+        icon: profile,
+        title: 'Betgamestv',
+        url: '/provider/betgamestv',
       },
     ],
   },
