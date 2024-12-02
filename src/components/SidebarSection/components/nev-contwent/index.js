@@ -18,8 +18,15 @@ import { sidebarData } from '../../constant';
 import useSidebar from '../../hooks/useSidebar';
 import DialogComponentsMapping from '../../common/dialog-components';
 const NavContent = () => {
-  const { isOpen, handleClick, activeUrl, openDropdown, toggleDropdown, t } =
-    useSidebar();
+  const {
+    isOpen,
+    handleClick,
+    activeUrl,
+    openDropdown,
+    toggleDropdown,
+    handleRedirect,
+    t,
+  } = useSidebar();
 
   const buttonComponents = ({ url, id, icon, title }) => {
     return (
@@ -135,8 +142,13 @@ const NavContent = () => {
               } else {
                 return (
                   <SidebarMenuItem key={`${id}-${url}`} className="list-none ">
-                    <SidebarMenuButton className="px-3 py-[23px] hover:bg-purple-900 group-data-[collapsible=icon]:!w-[3rem] group-data-[collapsible=icon]:m-auto group-data-[collapsible=icon]:!h-[3rem] group-data-[collapsible=icon]:!px-[1rem]">
-                      <Link href={url} className="flex">
+                    <SidebarMenuButton
+                      onClick={() => {
+                        handleRedirect(url);
+                      }}
+                      className="px-3 py-[23px] hover:bg-purple-900 group-data-[collapsible=icon]:!w-[3rem] group-data-[collapsible=icon]:m-auto group-data-[collapsible=icon]:!h-[3rem] group-data-[collapsible=icon]:!px-[1rem]"
+                    >
+                      <div className="flex">
                         <Image
                           className="mr-2 "
                           src={icon}
@@ -147,7 +159,7 @@ const NavContent = () => {
                         <span className="text-white text-sm/[17px] font-semibold group-data-[collapsible=icon]:invisible">
                           {t(title)}
                         </span>
-                      </Link>
+                      </div>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 );
