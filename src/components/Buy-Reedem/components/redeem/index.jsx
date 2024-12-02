@@ -23,8 +23,8 @@ import { Form } from '@/components/ui/form';
 import { btcIcon } from '@/assets/png';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Controller } from 'react-hook-form';
-import { Toast } from '@/components/ui/toast';
-import { ToastDescription, ToastProvider } from '@radix-ui/react-toast';
+import CustomToast from '@/common/components/custom-toaster';
+// import { ToastDescription, ToastProvider } from '@radix-ui/react-toast';
 
 const Redeem = () => {
   const {
@@ -32,13 +32,15 @@ const Redeem = () => {
     handleClick = () => {},
     handleSelect = () => {},
     selectedCrypto,
-    cryptoCurency=[],
+    cryptoCurency = [],
     control = {},
     handleSubmit = () => {},
     onSubmit = () => {},
     res,
     setShowToast,
     showToast,
+    message,
+    status,
   } = useReedem();
   return (
     <div>
@@ -147,7 +149,7 @@ const Redeem = () => {
                 render={({ field, fieldState }) => (
                   <>
                     <Input
-                      type="number"
+                      type="text"
                       {...field}
                       className="text-white rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-2 border-[rgb(var(--lb-blue-400))]"
                     />
@@ -172,6 +174,7 @@ const Redeem = () => {
           <div>
             <Label>Bitcoin(BTC) Address</Label>
             <Input
+              disabled
               type="text"
               className="text-white rounded-md bg-[rgb(var(--lb-blue-900))] border-2 border-[rgb(var(--lb-blue-400))] p-5"
             />
@@ -192,7 +195,7 @@ const Redeem = () => {
                   src={circleHelp}
                   alt="circle help icon"
                   height={20}
-                width={20}
+                  width={20}
                   className="mx-1"
                 />
               </p>
@@ -200,6 +203,7 @@ const Redeem = () => {
             </div>
             <div className="relative">
               <Input
+                disabled
                 type="text"
                 placeholder="0.000"
                 className="text-white bg-[rgb(var(--lb-blue-900))] border-2  border-[rgb(var(--lb-blue-400))] rounded-md p-5"
@@ -226,15 +230,12 @@ const Redeem = () => {
           >
             Reedem
           </Button>
-          {showToast && (
-            <ToastProvider>
-              <Toast variant="default">
-                <ToastDescription>
-                  " withdrwal request send suceesfully"
-                </ToastDescription>
-              </Toast>
-            </ToastProvider>
-          )}
+          <CustomToast
+            showToast={showToast}
+            setShowToast={setShowToast}
+            message={message}
+            status={status}
+          />
         </form>
       </div>
     </div>

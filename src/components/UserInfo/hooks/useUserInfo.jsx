@@ -19,7 +19,7 @@ const useUserInfo = () => {
     setUserError(null);
     try {
       const response = await getUserDetails();
-      console.log('🚀 ~ getUser ~ response:', response);
+      // console.log('🚀 ~ getUser ~ response:', response);
       setUserData(response?.data);
     } catch (err) {
       setUserError(err.message);

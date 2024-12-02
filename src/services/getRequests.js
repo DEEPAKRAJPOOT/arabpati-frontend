@@ -45,3 +45,6 @@ export const getAllPackage=(payload)=>
 
 export const getOtp=(payload)=>
   getRequest(`${API_URL}/user/get-otp`,payload);
+
+export const getAllWithdarwTransaction=(payload)=>
+  getRequest(`${API_URL}/user/withdraw-request`,payload);

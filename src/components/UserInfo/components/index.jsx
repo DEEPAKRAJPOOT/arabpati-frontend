@@ -38,8 +38,8 @@ const UserInfo = () => {
           />
         </DialogHeader>
 
-        <div className="flex  items-center space-x-2 mt-2">
-          <div className="w-24 h-2w-24 rounded-full overflow-hidden">
+        <div className="flex  items-center space-x-2 ">
+          <div className="w-20 h-20 rounded-full overflow-hidden">
             <Image
               src={headPortrait}
               alt="User Avatar"
@@ -68,22 +68,22 @@ const UserInfo = () => {
           <CoinToggler />
         </div>
 
-        <div className="grid grid-cols-2 gap-4 mt-6 p-2">
+        <div className="grid grid-cols-2 gap-2  p-1">
 
-          <div className="text-center bg-[rgb(var(--lb-blue-900))] rounded-md">
-            <p className="text-white text-lg font-bold">0</p>
+          <div className="text-center bg-[rgb(var(--lb-blue-500))] rounded-md">
+            <p className="text-white text-md font-bold">0</p>
             <p className="text-gray-400 text-sm">WINS</p>
           </div>
-          <div className="text-center bg-[rgb(var(--lb-blue-900))] rounded-md">
-            <p className="text-white text-lg font-bold">0</p>
+          <div className="text-center bg-[rgb(var(--lb-blue-500))] rounded-md">
+            <p className="text-white text-md font-bold">0</p>
             <p className="text-gray-400 text-sm">LOSSES</p>
           </div>
-          <div className="text-center bg-[rgb(var(--lb-blue-900))] rounded-md">
-            <p className="text-white text-lg font-bold">0.00000000</p>
+          <div className="text-center bg-[rgb(var(--lb-blue-500))] rounded-md">
+            <p className="text-white text-md font-bold">0.00000000</p>
             <p className="text-gray-400 text-sm">Bets</p>
           </div>
-          <div className="text-center bg-[rgb(var(--lb-blue-900))] rounded-md">
-            <p className="text-white text-lg font-bold">0.00000000</p>
+          <div className="text-center bg-[rgb(var(--lb-blue-500))] rounded-md">
+            <p className="text-white text-md font-bold">0.00000000</p>
             <p className="text-gray-400 text-sm">Wagered</p>
           </div>
         </div>

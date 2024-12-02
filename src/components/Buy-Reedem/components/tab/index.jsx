@@ -9,7 +9,7 @@ import Redeem from '../redeem';
 const   COMPONENT_MAPPING ={
   'buy' : Buy,
   'redeem': Redeem,
-  'rain': Rain,
+  'rains': Rain,
   'tips': Tips
 }
 

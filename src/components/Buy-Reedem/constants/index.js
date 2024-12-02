@@ -11,7 +11,7 @@ export const options = [
         value: 'redeem'
     }, {
         label: 'Rain',
-        value: 'rain'
+        value: 'rains'
     }, {
         label: 'Tips',
         value: 'tips'

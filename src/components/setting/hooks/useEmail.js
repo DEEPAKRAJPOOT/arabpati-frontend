@@ -31,6 +31,7 @@ const useEmail = () => {
         try {
             const response = await verifyOtp(data);
             console.log(response);
+            
 
         }
         //  catch (apiError) {

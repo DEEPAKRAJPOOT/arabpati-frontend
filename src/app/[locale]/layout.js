@@ -14,6 +14,7 @@ import initTranslations from '../i18n';
 import Footer from '@/components/footer/components';
 import FloatElements from '@/components/FloatElements';
 import NavMobile from '@/components/nav-mobile/components';
+import { Toaster } from '@/components/ui/toaster';
 
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',
@@ -67,6 +68,7 @@ export default async function RootLayout({ children, params: { locale } }) {
                   <ChatModule />
                 </SidebarProvider>
               </TranslationsProvider>
+              <Toaster/>
             </StateProvider>
           </Suspense>
         </main>

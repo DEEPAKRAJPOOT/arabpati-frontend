@@ -21,13 +21,10 @@ const COMPONENT_MAPPING = {
 const LiveSupport = () => {
   const { handleClose, isOpen, currentTab, handleClick } = useLiveSupport();
   const Components = COMPONENT_MAPPING?.[currentTab];
-  const height = currentTab === 'help' ? '100' : '70';
   return (
     <Dialog open={isOpen} onOpenChange={handleClose} className="border-none ">
-      <DialogContent className="max-w-[400px] -right-[46%] bottom-0 max-h-[530px] h-full mx-auto mb-6 rounded-lg rounded-t-lg shadow-lg border-none  p-0 bg-white flex flex-col">
-        <DialogHeader
-          className={` p-3 max-h-[${height}] h-full text-white bg-[rgb(var(--lb-blue-800))]`}
-        >
+      <DialogContent className="max-w-[400px] -right-[46%] bottom-0 max-h-[458px] md:max-h-[458px] lg:max-h-[540px] h-full mx-auto mb-6 rounded-lg rounded-t-lg shadow-lg border-none  p-0 bg-white flex flex-col">
+        <DialogHeader className="p-5  text-white bg-[rgb(var(--lb-blue-800))]">
           <div className="flex flex-row justify-between items-center">
             <div className="flex justify-center items-center space-x-2">
               <DialogTitle className="">{currentTab}</DialogTitle>
