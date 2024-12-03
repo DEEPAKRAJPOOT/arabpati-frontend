@@ -7,10 +7,10 @@ import Image from 'next/image';
 import CoinToggler from '@/components/Header/components/CoinToggler';
 import { Input } from '@/components/ui/input';
 
-const Faucet = () => {
-  const { handleClose, isOpen, t } = useFaucet();
+const Faucet = ({ isOpen, handleClick }) => {
+  const { t } = useFaucet();
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose} className="border-none">
+    <Dialog open={isOpen} onOpenChange={handleClick} className="border-none">
       <DialogContent className="max-w-lg  mx-auto mb-6 rounded-lg bg-[hsl(var(--main-background))] shadow-lg border-none">
         <DialogHeader className="flex flex-row justify-between">
           <div className="flex justify-center items-center space-x-2">
@@ -22,7 +22,7 @@ const Faucet = () => {
             <Image
               src={cross}
               alt="close icon"
-              onClick={handleClose}
+              onClick={handleClick}
               className="invert hover:bg-gray-500 rounded-xl"
             />
           </div>

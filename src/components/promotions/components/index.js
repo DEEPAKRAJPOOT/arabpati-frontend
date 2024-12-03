@@ -3,21 +3,21 @@ import style from './style.module.scss';
 import { useIsMobile } from '@/hooks/use-mobile';
 import TableComponent from './table';
 
-const data = [
-    {
-        prize: '1,000 SC',
-        Number: 1
-    }, {
-        prize: '1500 SC',
-        Number: 5
-    }, {
-        prize: '100 SC',
-        Number: 20
-    }, {
-        prize: '50 SC',
-        Number: 50
-    },
-];
+// const data = [
+//     {
+//         prize: '1,000 SC',
+//         Number: 1
+//     }, {
+//         prize: '1500 SC',
+//         Number: 5
+//     }, {
+//         prize: '100 SC',
+//         Number: 20
+//     }, {
+//         prize: '50 SC',
+//         Number: 50
+//     },
+// ];
 const Promotions = () => {
     const isMobile = useIsMobile();
     return <div className={`${style.wrapCenter}  bg-[hsl(var(--main-background))]`}>
@@ -38,7 +38,7 @@ const Promotions = () => {
             </ul>
 
         </div>
-        <div className="w-full mb-1">
+        {/* <div className="w-full mb-1">
             <p className="text-16 md:text-18 font-bold text-white">Prize pool: 20,000 SC</p>
             <div className="flex gap-4 mt-4 mb-2">
                 <div style={{ color: '#738cbc' }} className={`font-bold  text-10 md:text-12 text-center w-[50%] flex items-center justify-center ${style.cardTextLabelColor}`}>
@@ -66,11 +66,11 @@ const Promotions = () => {
                     Total: 1,176
                 </div>
             </div>;
-        </div>
+        </div> */}
 
-        <div className="w-full mb-5">
+        {/* <div className="w-full mb-5">
             <p className="text-14 md:text-18 font-bold text-white">Fortune Gravity</p>
-        </div>
+        </div> */}
 
         <div className="w-full mb-5">
             <TableComponent />

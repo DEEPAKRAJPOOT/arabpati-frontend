@@ -11,11 +11,12 @@ import {
 } from '@/components/ui/popover';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import useUserInfo from '@/components/UserInfo/hooks/useUserInfo';
+import useGetUserDeatil from '@/common/hook/useGetUserDeatil';
 
 function CoinToggler() {
   const [selectedCoin, setSelectedCoin] = useState('gold');
   const [open, setOpen] = useState(false);
-  const { userData } = useUserInfo();
+  const { userData } = useGetUserDeatil();
   const getBalance = (code) => {
     const wallet = userData?.userWallet?.find(
       (data) => data?.Currency?.code === code

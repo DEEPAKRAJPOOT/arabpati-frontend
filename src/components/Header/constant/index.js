@@ -1,4 +1,14 @@
-import { affiliate, coins, logout, notice, profile, setting, transactions, usd, vip } from '@/assets/svg';
+import {
+  // affiliate,
+  coins,
+  logout,
+  notice,
+  profile,
+  setting,
+  transactions,
+  usd,
+  vip,
+} from '@/assets/svg';
 
 export const PROFILE_ITEMS = [
   {
@@ -24,11 +34,11 @@ export const PROFILE_ITEMS = [
     label: 'VIP',
     value: 'vip',
   },
-  {
-    icon: affiliate,
-    label: 'Affiliate',
-    value: 'affiliate',
-  },
+  // {
+  //   icon: affiliate,
+  //   label: 'Affiliate',
+  //   value: 'affiliate',
+  // },
   {
     icon: transactions,
     label: 'transactions',
@@ -47,11 +57,11 @@ export const CURRENCY = [
   {
     label: 'GC',
     icon: coins,
-    value: 'gold'
+    value: 'gold',
   },
   {
     label: 'SC',
     icon: usd,
-    value: 'sc'
+    value: 'sc',
   },
 ];

@@ -1,5 +1,6 @@
 import {
-  affiliate,
+  // affiliate,
+  categoryIcon,
   // chestAndCard,
   // coinflip,
   // crash,
@@ -19,6 +20,7 @@ import {
   // poker,
   profile,
   promotions,
+  providerIcon,
   // provablyfair,
   // roulette,
   // seed,
@@ -59,13 +61,14 @@ export const sidebarData = [
       {
         icon: vip,
         title: 'VIP',
-        url: '/vip',
+        url: 'vip',
+        button: true,
       },
-      {
-        icon: affiliate,
-        title: 'Affiliate',
-        url: '/affiliate',
-      },
+      // {
+      //   icon: affiliate,
+      //   title: 'Affiliate',
+      //   url: '/affiliate',
+      // },
       {
         icon: transactions,
         title: 'Transactions',
@@ -104,9 +107,10 @@ export const sidebarData = [
         button: true,
       },
       {
-        title: 'Fauset',
+        title: 'Faucet',
         icon: faucetIcon,
-        url: '/fauset',
+        url: 'faucet',
+        button: true,
       },
       // {
       //   title: 'Chest & Card',
@@ -227,7 +231,7 @@ export const sidebarData = [
   {
     id: 4,
     title: 'Provider',
-    icon: profile,
+    icon: providerIcon,
     type: 'dropdown',
     options: [
       {
@@ -434,7 +438,7 @@ export const sidebarData = [
   {
     id: 6,
     title: 'Category',
-    icon: profile,
+    icon: categoryIcon,
     type: 'dropdown',
     options: [
       {
@@ -483,7 +487,8 @@ export const sidebarData = [
       {
         title: 'Live Support',
         icon: livesupport,
-        url: '/livesupport',
+        url: 'livesupport',
+        button: true,
       },
     ],
   },

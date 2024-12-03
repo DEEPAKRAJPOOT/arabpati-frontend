@@ -18,11 +18,11 @@ const COMPONENT_MAPPING = {
   help: Help,
   message: Message,
 };
-const LiveSupport = () => {
-  const { handleClose, isOpen, currentTab, handleClick } = useLiveSupport();
+const LiveSupport = ({ isOpen, handleClick }) => {
+  const { currentTab, handleOtionClick } = useLiveSupport();
   const Components = COMPONENT_MAPPING?.[currentTab];
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose} className="border-none ">
+    <Dialog open={isOpen} onOpenChange={handleClick} className="border-none ">
       <DialogContent className="max-w-[400px] -right-[46%] bottom-0 max-h-[458px] md:max-h-[458px] lg:max-h-[540px] h-full mx-auto mb-6 rounded-lg rounded-t-lg shadow-lg border-none  p-0 bg-white flex flex-col">
         <DialogHeader className="p-5  text-white bg-[rgb(var(--lb-blue-800))]">
           <div className="flex flex-row justify-between items-center">
@@ -33,7 +33,7 @@ const LiveSupport = () => {
               <Image
                 src={cross}
                 alt="close icon"
-                onClick={handleClose}
+                onClick={handleClick}
                 className="invert hover:bg-gray-500 rounded-xl"
               />
             </div>
@@ -72,7 +72,7 @@ const LiveSupport = () => {
               <div
                 key={index}
                 className="flex flex-col items-center cursor-pointer"
-                onClick={() => handleClick(option.value)}
+                onClick={() => handleOtionClick(option.value)}
               >
                 <div
                   className={`flex flex-col items-center cursor-pointer ${

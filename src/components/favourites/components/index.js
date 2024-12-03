@@ -27,7 +27,7 @@ const Favourites = () => {
       </div> */}
       <div className="p-[3vw]">
         <div className="overflow-hidden">
-          <div className="flex w-full flex-wrap gap-[2rem]">
+          <div className="flex w-full flex-wrap gap-2">
             {CASINO_TEMP_FAV_IMAGES.map((url, index) => (
               <Card iconUrl={url} key={index} handleFavoriteGame={handleFav} />
             ))}

@@ -41,6 +41,7 @@ const Redeem = () => {
     showToast,
     message,
     status,
+    loading,
   } = useReedem();
   return (
     <div>
@@ -97,7 +98,7 @@ const Redeem = () => {
         </p>
         <p>
           You Can reedem after
-          <span className="underline cursor-pointer">seeting email</span>.
+          <span className="underline cursor-pointer"> seeting email</span>.
         </p>
       </div>
       <div className="space-y-3 text-white my-3">
@@ -225,6 +226,8 @@ const Redeem = () => {
             </p>
           </div>
           <Button
+            loading={loading}
+            disabled={loading}
             type="submit"
             className="w-full bg-green-400 hover:bg-green-300 cursor-pointer text-black"
           >
