@@ -1,5 +1,10 @@
 'use client';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import React from 'react';
 import useFaucet from '../hook/useFaucet';
 import { cross, faucetIcon, refresh } from '@/assets/svg';
@@ -18,7 +23,6 @@ const Faucet = ({ isOpen, handleClick }) => {
             <DialogTitle className="text-white">{t('faucet')}</DialogTitle>
           </div>
           <div className="flex">
-
             <Image
               src={cross}
               alt="close icon"
@@ -27,18 +31,22 @@ const Faucet = ({ isOpen, handleClick }) => {
             />
           </div>
         </DialogHeader>
-        <div className="max-w-[304] mx-auto"><CoinToggler /></div>
-        <p className="text-[rgb(var(--lb-blue-200))] text-center">Balance must be 0 to claim faucet</p>
+        <div className="max-w-[304] mx-auto">
+          <CoinToggler isPopupRequired={false} />
+        </div>
+        <p className="text-[rgb(var(--lb-blue-200))] text-center">
+          Balance must be 0 to claim faucet
+        </p>
         <div className="mx-auto flex max-w-[304] gap-1 ">
-        <Input
+          <Input
             type="text"
             placeholder="Enter Captcha"
             className="text-white rounded-md border-[rgb(var(--lb-blue-400))] border-2 bg-[rgb(var(--lb-blue-900))] p-4"
           />
-           <span className="text-white font-semibold bg-gray-800 px-4 py-1 rounded-md">
+          <span className="text-white font-semibold bg-gray-800 px-4 py-1 rounded-md">
             AB6BH5
           </span>
-          <Image src={refresh} alt="refresh"/>
+          <Image src={refresh} alt="refresh" />
         </div>
         <iframe
           src="https://www.google.com/recaptcha/api2/anchor?ar=1&k=6Ld5mt8gAAAAAGW1HrA1JkE4vrsr7yT1yqAXJCmw&co=aHR0cHM6Ly9sdWNreWJpcmQuaW86NDQz&hl=en&v=pPK749sccDmVW_9DSeTMVvh2&theme=dark&size=normal&cb=llhhap9rx197"
@@ -50,8 +58,9 @@ const Faucet = ({ isOpen, handleClick }) => {
         <button className="max-w-[304] w-full p-3 mx-auto rounded-md bg-green-400 font-semibold">
           Claim
         </button>
-        <p className="text-[rgb(var(--lb-blue-200))] text-center">Multi-accounts using the faucet will be frozen</p>
-
+        <p className="text-[rgb(var(--lb-blue-200))] text-center">
+          Multi-accounts using the faucet will be frozen
+        </p>
       </DialogContent>
     </Dialog>
   );
