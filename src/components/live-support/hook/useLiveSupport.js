@@ -10,14 +10,14 @@ const useLiveSupport = () => {
     const handleClose = () => {
         setIsOpen((prev) => !prev);
     };
-    const handleClick =(item)=>{
+    const handleOtionClick =(item)=>{
         setCurrentTab(item);
     };
     return {
         isOpen,
         handleClose,
         currentTab,
-        handleClick
+        handleOtionClick
 
     };
 };

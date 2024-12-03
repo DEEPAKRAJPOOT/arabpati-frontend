@@ -5,7 +5,7 @@ const Table = ({ controls = [], data = [] }) => {
   const getStatusClass = (status) => {
     switch (status) {
       case 'Pending':
-        return 'text-blue-500';
+        return 'text-orange-500';
       case 'Success':
         return 'text-green-500'; 
       case 'Reject':

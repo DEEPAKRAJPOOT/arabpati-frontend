@@ -28,7 +28,7 @@ const Tickets = () => {
           className="invert hover:bg-gray-500 rounded-xl mx-6"
         />
       </div>
-      <div className="w-[95%] mx-auto py-5 bg-[rgb(var(--lb-blue-300))] rounded-sm">
+      <div className="w-[95%] mx-auto py-5 bg-[rgb(var(--lb-blue-800))] rounded-sm">
         <div className="w-[93%] mx-auto border border-dotted border-white flex items-center justify-center flex-col pb-3 rounded-sm">
           {createTicket ? (
             <>
@@ -61,11 +61,11 @@ const Tickets = () => {
                   <Input
                     type="text"
                     placeholder="Subject"
-                    className="text-white my-2 rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-2 border-[rgb(var(--lb-blue-400))]"
+                    className="text-white my-2 rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-2 border-[rgb(var(--lb-blue-900))]"
                   />
                   <Textarea
                     placeholder="Describe the problem you're having in great detail"
-                    className="text-white w-full my-2 rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-2 border-[rgb(var(--lb-blue-400))]"
+                    className="text-white w-full my-2 rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-2 border-[rgb(var(--lb-blue-900))]"
                   />
                   <div className='w-full flex justify-center my-2'>
                     <Button

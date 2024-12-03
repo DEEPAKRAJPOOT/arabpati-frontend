@@ -15,11 +15,11 @@ const COMPONENT_MAPPING = {
     'rakeback': Rakeback,
 
 };
-const Vip = () => {
-    const { active, handleClose = () => { }, isOpen, setActive, t } = useVip();
+const Vip = ({ isOpen, handleClick }) => {
+    const { active, setActive, t } = useVip();
     const Components = COMPONENT_MAPPING?.[active];
     return (
-        <Dialog open={isOpen} onOpenChange={handleClose} className="border-none">
+        <Dialog open={isOpen} onOpenChange={handleClick} className="border-none">
             <DialogContent className="max-w-lg  mx-auto mb-6 rounded-lg bg-[hsl(var(--main-background))] shadow-lg border-none">
                 <DialogHeader className="flex flex-row justify-between">
                     <div className="flex justify-center items-center space-x-2">
@@ -31,7 +31,7 @@ const Vip = () => {
                         <Image
                             src={cross}
                             alt="close icon"
-                            onClick={handleClose}
+                            onClick={handleClick}
                             className="invert hover:bg-gray-500 rounded-xl"
                         />
                     </div>

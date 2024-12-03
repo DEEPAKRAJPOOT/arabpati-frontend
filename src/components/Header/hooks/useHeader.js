@@ -1,19 +1,30 @@
 'use client';
-import { useState } from 'react';
+import useGetUserDeatil from '@/common/hook/useGetUserDeatil';
+import { useStateContext } from '@/store';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 function useHeader() {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
+  const { dispatch } = useStateContext();
+  const { userData, userLoading, userError } = useGetUserDeatil();
+
+  useEffect(() => {
+    if (userData && !userLoading && !userError) {
+      dispatch({ type: 'SET_USER', payload: userData });
+    }
+  }, [userData, userLoading, userError, dispatch]);
+
   const handleClick = () => {
-    setIsOpen(prevState => !prevState);
+    setIsOpen((prevState) => !prevState);
   };
 
   const [clickedButton, setClickedButton] = useState('');
   const handleButtonClick = (buttonType) => {
     setClickedButton(buttonType);
-    handleClick(); 
+    handleClick();
   };
 
   return {
@@ -21,7 +32,7 @@ function useHeader() {
     t,
     clickedButton,
     handleButtonClick,
-    handleClick
+    handleClick,
   };
 }
 

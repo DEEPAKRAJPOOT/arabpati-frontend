@@ -121,6 +121,8 @@ import circleHelpBlack from './circle-help-black.svg';
 import circleBlack from './circle-black.svg';
 import notFound from './404.svg';
 import dotPurple from './dot-purple.svg';
+import providerIcon from './provider.svg';
+import categoryIcon from './category.svg';
 export {
   toggleLogo,
   doubleRight,
@@ -245,4 +247,6 @@ export {
   circleBlack,
   notFound,
   dotPurple,
+  providerIcon,
+  categoryIcon
 };

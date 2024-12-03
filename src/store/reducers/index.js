@@ -2,6 +2,7 @@
 export const initialState = {
   leftPanel: false,
   rightPanel: false,
+  user: null
   // Add other initial state properties as needed
 };
 
@@ -13,6 +14,8 @@ export function reducer(state, action) {
     case 'SET_RIGHT_PANEL':
       return { ...state, rightPanel: action.payload };
     // Add other actions as needed
+    case 'SET_USER':
+      return { ...state, user: action.payload };
     default:
       return state;
   }

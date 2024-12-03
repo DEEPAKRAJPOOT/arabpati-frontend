@@ -5,14 +5,14 @@ export const options = [
         label: 'Progress',
         value: 'progress'
     },
-    // {
-    //     label: 'Bonus',
-    //     value: 'bonus'
-    // },
-    // {
-    //     label: 'Rakeback',
-    //     value: 'rakeback'
-    // },
+    {
+        label: 'Bonus',
+        value: 'bonus'
+    },
+    {
+        label: 'Rakeback',
+        value: 'rakeback'
+    },
 ];
 
 
