@@ -13,7 +13,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import useUserInfo from '@/components/UserInfo/hooks/useUserInfo';
 import useGetUserDeatil from '@/common/hook/useGetUserDeatil';
 
-function CoinToggler() {
+function CoinToggler({ isPopupRequired = true }) {
   const [selectedCoin, setSelectedCoin] = useState('gold');
   const [open, setOpen] = useState(false);
   const { userData } = useGetUserDeatil();
@@ -104,47 +104,55 @@ function CoinToggler() {
         </ToggleGroup>
       </PopoverTrigger>
 
-      <PopoverContent
-        className="bg-[hsl(var(--header))] text-white rounded-lg p-4 shadow-lg focus:outline-none focus:ring-0"
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-      >
-        <div className="space-y-2">
-          <div className="flex justify-between items-center">
-            <span>Your Gold Coins Balance</span>
-            <span className="flex items-center gap-1">
-              <Image src={coins} alt="Gold Coin" className="w-4 h-4" />
-              <span>{`${getBalance('GC')}GC`}</span>
-            </span>
+      {isPopupRequired && (
+        <PopoverContent
+          className="bg-[hsl(var(--header))] w-[20rem] text-white border-0 rounded-lg p-2 shadow-lg focus:outline-none focus:ring-0"
+          onMouseEnter={() => setOpen(true)}
+          onMouseLeave={() => setOpen(false)}
+        >
+          <div className="space-y-2">
+            <div className="text-center">
+              <span className="text-[0.9rem] font-semibold">
+                Your Gold Coins Balance
+              </span>
+              <span className="flex items-center justify-center gap-1">
+                <Image src={coins} alt="Gold Coin" className="w-4 h-4" />
+                <span className="text-[0.9rem]">{`${getBalance('GC')}GC`}</span>
+              </span>
+            </div>
+
+            <hr className="border-gray-600" />
+
+            <div className="text-center">
+              <span className="text-[0.9rem] font-semibold">
+                Your Sweepstake Cash Balance
+              </span>
+              <span className="flex items-center justify-center gap-1">
+                <Image src={usd} alt="Sweepstake Cash" className="w-4 h-4" />
+                <span className="text-[0.9rem]">0.0000 SC</span>
+              </span>
+            </div>
+
+            <hr className="border-gray-600" />
+
+            <div className="text-center">
+              <span className="text-[0.9rem] font-semibold">
+                Your Redeemable Sweepstake Cash
+              </span>
+              <span className="flex items-center justify-center gap-1">
+                <Image src={usd} alt="Sweepstake Cash" className="w-4 h-4" />
+                <span className="text-[0.9rem]">{`${getBalance('RSC')}SC`}</span>
+              </span>
+            </div>
+            <hr className="border-gray-600" />
+
+            <p className="text-xs text-center text-gray-300 mt-2">
+              All Sweepstake Cash must be played at least once to become
+              redeemable. For every SC 10 redeemed, you will receive $10.
+            </p>
           </div>
-
-          <hr className="border-gray-600" />
-
-          <div className="flex justify-between items-center">
-            <span>Your Sweepstake Cash Balance</span>
-            <span className="flex items-center gap-1">
-              <Image src={usd} alt="Sweepstake Cash" className="w-4 h-4" />
-              <span>0.0000 SC</span>
-            </span>
-          </div>
-
-          <hr className="border-gray-600" />
-
-          <div className="flex justify-between items-center">
-            <span>Your Redeemable Sweepstake Cash</span>
-            <span className="flex items-center gap-1">
-              <Image src={usd} alt="Sweepstake Cash" className="w-4 h-4" />
-              <span>{`${getBalance('RSC')}SC`}</span>
-            </span>
-          </div>
-          <hr className="border-gray-600" />
-
-          <p className="text-xs align-center text-gray-300 mt-2">
-            All Sweepstake Cash must be played at least once to become
-            redeemable. For every SC 10 redeemed, you will receive $10.
-          </p>
-        </div>
-      </PopoverContent>
+        </PopoverContent>
+      )}
     </Popover>
   );
 }

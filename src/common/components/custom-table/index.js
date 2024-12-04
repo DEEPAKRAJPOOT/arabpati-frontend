@@ -1,8 +1,8 @@
 const CustomTableCard = ({ controls = [], data = [] }) => {
   const itemCount = controls.length;
   return (
-    <div className="bg-[rgb(var(--lb-blue-900))] rounded">
-      <div className={`flex space-x-${itemCount}`}>
+    <div className="bg-[rgb(var(--lb-blue-900))] rounded w-[94vw] overflow-x-auto sm:w-auto">
+      <div className={`flex space-x-${itemCount} w-max sm:w-auto`}>
         {controls.map((item) => (
           <div
             key={item.label}
@@ -12,7 +12,7 @@ const CustomTableCard = ({ controls = [], data = [] }) => {
           </div>
         ))}
       </div>
-      <div>
+      <div className="w-max sm:w-auto">
         {data.map((valueItem, index) => {
           return (
             <div

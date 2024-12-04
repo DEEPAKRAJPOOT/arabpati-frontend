@@ -17,6 +17,7 @@ import Link from 'next/link';
 import { sidebarData } from '../../constant';
 import useSidebar from '../../hooks/useSidebar';
 import DialogComponentsMapping from '../../common/dialog-components';
+import { useStateContext } from '@/store';
 const NavContent = () => {
   const {
     isOpen,
@@ -27,6 +28,7 @@ const NavContent = () => {
     handleRedirect,
     t,
   } = useSidebar();
+  const { dispatch } = useStateContext();
 
   const buttonComponents = ({ url, id, icon, title }) => {
     return (
@@ -100,14 +102,18 @@ const NavContent = () => {
                   {options?.map(({ url, title, icon, button }) => {
                     return (
                       <Link
+                        href={`${button ? '' : url}`}
                         onClick={() => {
                           if (button) {
                             handleClick(url);
                           } else {
                             toggleDropdown(id);
+                            dispatch({
+                              type: 'SET_LEFT_PANEL',
+                              payload: false,
+                            });
                           }
                         }}
-                        href={`${button ? '' : url}`}
                         key={`${id}-${url}`}
                       >
                         <SidebarMenuButton className="flex px-3 py-[23px] hover:bg-purple-900 group-data-[collapsible=icon]:!p-[1.4rem] group-data-[collapsible=icon]:!w-[10rem]">

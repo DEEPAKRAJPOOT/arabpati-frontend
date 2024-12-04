@@ -15,7 +15,7 @@ const Claimed = () => {
   return (
     <div className="mt-3 w-full">
       {claimedTaskList?.length === 0 && (
-        <div className="bg-[#102f5c] text-[rgb(var(--lb-blue-250))] text-center p-4">
+        <div className="bg-bg-[hsl(var(--side-bar-card))] text-[rgb(var(--lb-blue-250))] text-center p-4">
           No Claimed Task Found!
         </div>
       )}
@@ -30,7 +30,7 @@ const Claimed = () => {
         }) => (
           <Accordion key={id} type="single" collapsible className="mt-4">
             <AccordionItem value="item-1" className="border-b-0">
-              <AccordionTrigger className="bg-[#102f5c] text-white font-bold rounded px-3 py-2 hover:bg-[#102f5c] hover:no-underline">
+              <AccordionTrigger className="bg-[hsl(var(--side-bar-card))] text-white font-bold rounded px-3 py-2 hover:bg-purple-900 hover:no-underline">
                 <div className="w-full flex justify-between items-center">
                   <div>
                     <span>{title}</span>

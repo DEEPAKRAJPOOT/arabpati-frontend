@@ -19,13 +19,13 @@ export default function Header() {
         {!isMobile && (
           <div className="flex space-x-4">
             <Button
-              className="bg-green-400 w-[67px] h-[42px] leading-[42px] cursor-pointer text-center text-black rounded-[30px]"
+              className="bg-green-400 hover:bg-green-500 w-[67px] h-[42px] leading-[42px] cursor-pointer text-center text-blue-950 font-semibold rounded-[30px]"
               onClick={() => handleButtonClick('buy')}
             >
               {t('buy')}
             </Button>
             <Button
-              className="bg-[#24386d] w-[67px] h-[42px] leading-[42px] cursor-pointer text-center rounded-[30px]"
+              className="bg-[#24386d] hover:bg-[#24386d90] w-[67px] h-[42px] leading-[42px] cursor-pointer text-center rounded-[30px]"
               onClick={() => handleButtonClick('redeem')}
             >
               {t('redeem')}

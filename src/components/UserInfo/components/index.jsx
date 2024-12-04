@@ -1,11 +1,6 @@
 'use client';
 import { headPortrait } from '@/assets/png';
-import {
-  cross,
-  penLine,
-  profile,
-  redHeart,
-} from '@/assets/svg';
+import { cross, penLine, profile, redHeart } from '@/assets/svg';
 import CoinToggler from '@/components/Header/components/CoinToggler';
 import { Button } from '@/components/ui/button';
 import {
@@ -65,11 +60,10 @@ const UserInfo = () => {
           </div>
         </div>
         <div className="place-items-end">
-          <CoinToggler />
+          <CoinToggler isPopupRequired={false} />
         </div>
 
         <div className="grid grid-cols-2 gap-2  p-1">
-
           <div className="text-center bg-[rgb(var(--lb-blue-500))] rounded-md">
             <p className="text-white text-md font-bold">0</p>
             <p className="text-gray-400 text-sm">WINS</p>
