@@ -12,7 +12,7 @@ import {
   // hilo,
   // keno,
   // limbo,
-  livesupport,
+  // livesupport,
   logout,
   // mines,
   notice,
@@ -478,20 +478,20 @@ export const sidebarData = [
       },
     ],
   },
-  {
-    id: 7,
-    title: 'Live Support',
-    icon: livesupport,
-    type: 'link',
-    options: [
-      {
-        title: 'Live Support',
-        icon: livesupport,
-        url: 'livesupport',
-        button: true,
-      },
-    ],
-  },
+  // {
+  //   id: 7,
+  //   title: 'Live Support',
+  //   icon: livesupport,
+  //   type: 'link',
+  //   options: [
+  //     {
+  //       title: 'Live Support',
+  //       icon: livesupport,
+  //       url: 'livesupport',
+  //       button: true,
+  //     },
+  //   ],
+  // },
   {
     id: 8,
     title: 'Tickets',

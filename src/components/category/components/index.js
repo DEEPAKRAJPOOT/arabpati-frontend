@@ -6,6 +6,7 @@ import { providerOptions, sortOptions } from '../constant';
 import CategoryTable from './category-table';
 import useProvider from '../hooks/useProvider';
 import useCategoryGames from '../hooks/useCategoryGames';
+import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
 const Category = () => {
   const { providerLoading } = useProvider();
   const { formateData, gameLoading } = useCategoryGames();
@@ -14,9 +15,7 @@ const Category = () => {
 
   if (gameLoading || providerLoading) {
     return (
-      <div className="text-white text-center text-3xl h-96 justify-center flex items-center">
-        .... Loading
-      </div>
+     <CustomCardSkeleton/>
     );
   }
   return (

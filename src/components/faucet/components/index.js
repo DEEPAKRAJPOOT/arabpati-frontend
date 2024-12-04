@@ -11,12 +11,31 @@ import { cross, faucetIcon, refresh } from '@/assets/svg';
 import Image from 'next/image';
 import CoinToggler from '@/components/Header/components/CoinToggler';
 import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Controller } from 'react-hook-form';
+import CustomToast from '@/common/components/custom-toaster';
+import Timer from './timer';
 
 const Faucet = ({ isOpen, handleClick }) => {
-  const { t } = useFaucet();
+  const {
+    t,
+    data,
+    loading,
+    control,
+    handleSubmit,
+    onSubmit,
+    message,
+    showToast,
+    status,
+    setShowToast,
+    active,
+    setActive,
+    // isFaucetClaimed,
+    setCurrency
+  } = useFaucet();
   return (
     <Dialog open={isOpen} onOpenChange={handleClick} className="border-none">
-      <DialogContent className="max-w-lg  mx-auto mb-6 rounded-lg bg-[hsl(var(--main-background))] shadow-lg border-none">
+      <DialogContent className="max-w-[500]  max-h-[420] mx-auto mb-6 rounded-lg bg-[hsl(var(--main-background))] shadow-lg border-none">
         <DialogHeader className="flex flex-row justify-between">
           <div className="flex justify-center items-center space-x-2">
             <Image src={faucetIcon} alt="sotre image" />
@@ -31,36 +50,80 @@ const Faucet = ({ isOpen, handleClick }) => {
             />
           </div>
         </DialogHeader>
+
         <div className="max-w-[304] mx-auto">
-          <CoinToggler isPopupRequired={false} />
+          <CoinToggler setCurrency={setCurrency} />
         </div>
         <p className="text-[rgb(var(--lb-blue-200))] text-center">
           Balance must be 0 to claim faucet
         </p>
-        <div className="mx-auto flex max-w-[304] gap-1 ">
-          <Input
-            type="text"
-            placeholder="Enter Captcha"
-            className="text-white rounded-md border-[rgb(var(--lb-blue-400))] border-2 bg-[rgb(var(--lb-blue-900))] p-4"
+
+        {active ? (
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="flex flex-col justify-center gap-2"
+          >
+            <div className="mx-auto flex max-w-[304] gap-1 ">
+              <Controller
+                control={control}
+                name="captcha"
+                // rules={{
+                //   required: 'Captcha is required',
+                // }}
+                render={({ field, fieldState }) => (
+                  <>
+                    <Input
+                      {...field}
+                      type="text"
+                      placeholder="Enter Captcha"
+                      className="text-white rounded-md border-[rgb(var(--lb-blue-400))] border-2 bg-[rgb(var(--lb-blue-900))] p-4"
+                    />
+                    {fieldState.error && (
+                      <span className="text-red-500 text-sm">
+                        {fieldState.error.message}
+                      </span>
+                    )}
+                  </>
+                )}
+              />
+              <span className="text-white font-semibold bg-gray-800 px-4 py-1 rounded-md">
+                AB6BH5
+              </span>
+              <Image src={refresh} alt="refresh" />
+            </div>
+            <iframe
+              src="https://www.google.com/recaptcha/api2/anchor?ar=1&k=6Ld5mt8gAAAAAGW1HrA1JkE4vrsr7yT1yqAXJCmw&co=aHR0cHM6Ly9sdWNreWJpcmQuaW86NDQz&hl=en&v=pPK749sccDmVW_9DSeTMVvh2&theme=dark&size=normal&cb=llhhap9rx197"
+              width="304"
+              height="78"
+              scrolling="no"
+              className="mx-auto"
+            ></iframe>
+
+            <Button
+              loading={loading}
+              disabled={loading}
+              type="submit"
+              className="w-full max-w-[304] bg-green-400 mx-auto hover:bg-green-300 cursor-pointer text-black"
+            >
+              Claim
+            </Button>
+          </form>
+        ) : (
+          <Timer
+            initialTime={data?.timeRemainingForNextFaucet}
+            setActive={setActive}
           />
-          <span className="text-white font-semibold bg-gray-800 px-4 py-1 rounded-md">
-            AB6BH5
-          </span>
-          <Image src={refresh} alt="refresh" />
-        </div>
-        <iframe
-          src="https://www.google.com/recaptcha/api2/anchor?ar=1&k=6Ld5mt8gAAAAAGW1HrA1JkE4vrsr7yT1yqAXJCmw&co=aHR0cHM6Ly9sdWNreWJpcmQuaW86NDQz&hl=en&v=pPK749sccDmVW_9DSeTMVvh2&theme=dark&size=normal&cb=llhhap9rx197"
-          width="304"
-          height="78"
-          scrolling="no"
-          className="mx-auto"
-        ></iframe>
-        <button className="max-w-[304] w-full p-3 mx-auto rounded-md bg-green-400 font-semibold">
-          Claim
-        </button>
+        )}
+
         <p className="text-[rgb(var(--lb-blue-200))] text-center">
           Multi-accounts using the faucet will be frozen
         </p>
+        <CustomToast
+          message={message}
+          showToast={showToast}
+          status={status}
+          setShowToast={setShowToast}
+        />
       </DialogContent>
     </Dialog>
   );

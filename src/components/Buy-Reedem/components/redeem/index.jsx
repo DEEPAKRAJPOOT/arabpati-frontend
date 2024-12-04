@@ -42,6 +42,8 @@ const Redeem = () => {
     message,
     status,
     loading,
+    isEmailVerified,
+    router
   } = useReedem();
   return (
     <div>
@@ -90,17 +92,22 @@ const Redeem = () => {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+      {isEmailVerified && (
+        <div className="border border-red-500 bg-[rgb(var(--lb-blue-900))] text-white text-center p-3 font-semibold">
+          <p className="text-2xl flex justify-center items-center">
+            <Image src={warningIcon} alt="warning icon " className="mx-2" />
+            Warning:
+          </p>
+          <p>
+            You Can reedem after
+            <span className="underline cursor-pointer" onClick={()=>{router.push('/setting')
+            
 
-      <div className="border border-red-500 bg-[rgb(var(--lb-blue-900))] text-white text-center p-3 font-semibold">
-        <p className="text-2xl flex justify-center items-center">
-          <Image src={warningIcon} alt="warning icon " className="mx-2" />
-          Warning:
-        </p>
-        <p>
-          You Can reedem after
-          <span className="underline cursor-pointer"> seeting email</span>.
-        </p>
-      </div>
+            }}> seeting email</span>.
+          </p>
+        </div>
+      )}
+
       <div className="space-y-3 text-white my-3">
         <form onSubmit={handleSubmit(onSubmit)}>
           <div>
@@ -150,6 +157,7 @@ const Redeem = () => {
                 render={({ field, fieldState }) => (
                   <>
                     <Input
+                    disabled={!isEmailVerified}
                       type="text"
                       {...field}
                       className="text-white rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-2 border-[rgb(var(--lb-blue-400))]"
@@ -227,7 +235,7 @@ const Redeem = () => {
           </div>
           <Button
             loading={loading}
-            disabled={loading}
+            disabled={loading || !isEmailVerified}
             type="submit"
             className="w-full bg-green-400 hover:bg-green-300 cursor-pointer text-black"
           >

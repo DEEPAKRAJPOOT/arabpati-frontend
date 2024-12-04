@@ -6,6 +6,7 @@ import { providerOptions, sortOptions } from '../constant';
 import ProviderTable from './provider-table';
 import useProvider from '../hooks/useProvider';
 import useProviderGames from '../hooks/useProviderGames';
+import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
 const Provider = () => {
   const { providerLoading } = useProvider();
   const { formateData, gameLoading } = useProviderGames();
@@ -13,11 +14,8 @@ const Provider = () => {
   const data = formateData[0]?.CasinoGames;
 
   if (gameLoading || providerLoading) {
-    return (
-      <div className="text-white text-center text-3xl h-96 justify-center flex items-center">
-        .... Loading
-      </div>
-    );
+    return <CustomCardSkeleton/>;
+    
   }
   return (
     <div>
