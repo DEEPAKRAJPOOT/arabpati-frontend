@@ -11,6 +11,8 @@ import NavContent from './components/nev-contwent';
 import { ScrollArea } from '../ui/scroll-area';
 import { useStateContext } from '@/store';
 import { useState } from 'react';
+import MobileCloseButton from './components/mobile-closebtn';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 export default function SidebarSection({ props }) {
   const { state } = useStateContext();
@@ -18,6 +20,7 @@ export default function SidebarSection({ props }) {
   const toggleSidebar = () => {
     setIsOpen((prev) => !prev);
   };
+  const isMobile = useIsMobile();
   return (
     <Sidebar
       collapsible="icon"
@@ -41,6 +44,7 @@ export default function SidebarSection({ props }) {
           onClick={toggleSidebar}
         />
       </SidebarHeader>
+      {isMobile && <MobileCloseButton />}
       <ScrollArea>
         <SidebarContent className="py-2 px-4 group-data-[collapsible=icon]:px-2">
           <NavContent isSidebarOpen={isOpen} />

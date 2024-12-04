@@ -1,4 +1,5 @@
 'use client';
+import { useStateContext } from '@/store';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +10,8 @@ const useSidebar = () => {
   const [activeUrl, setActiveUrl] = useState('');
   const [openDropdown, setOpendropdown] = useState(false);
   const { t } = useTranslation();
+
+  const { dispatch } = useStateContext();
 
   const handleClick = (value) => {
     setIsOpen(!isOpen);
@@ -27,6 +30,11 @@ const useSidebar = () => {
   const handleRedirect = (url) => {
     router.push(url);
     setOpendropdown(false);
+
+    dispatch({
+      type: 'SET_LEFT_PANEL',
+      payload: false,
+    });
   };
 
   return {

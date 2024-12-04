@@ -29,7 +29,7 @@ const useResponsibleGambling = () => {
     try {
       await updateSelfExclusion(payload);
     } catch (error) {
-      console.error(error);
+      console.error(error?.error);
     }
   };
 

@@ -29,7 +29,7 @@ const BetsTable = () => {
 
   return (
     <>
-      <div className="flex justify-between">
+      <div className="flex justify-between items-center">
         <Tabs
           options={tablePlayOptions}
           active={active}
@@ -39,7 +39,7 @@ const BetsTable = () => {
           options={rowLimitOptions}
           selectedValue={selectedRowLimit}
           onValueChange={handleRowLimitChange}
-          className="w-[60px]"
+          className="sm:w-[60px] w-[17%]"
         />
       </div>
       <div className="mt-6">
