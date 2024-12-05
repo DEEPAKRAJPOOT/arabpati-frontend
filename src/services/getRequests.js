@@ -48,3 +48,6 @@ export const getOtp=(payload)=>
 
 export const getAllWithdarwTransaction=(payload)=>
   getRequest(`${API_URL}/user/withdraw-request`,payload);
+
+export const getFaucetService=(payload)=>
+  getRequest(`${API_URL}/faucet`,payload);

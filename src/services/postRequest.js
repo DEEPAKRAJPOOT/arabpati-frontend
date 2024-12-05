@@ -23,3 +23,6 @@ export const userSignUp = (data) =>
 
 export const userLogin = (data) =>
   postRequest(`${API_URL}/user/login`, data);
+
+export const awailFaucet=(payload)=>
+  postRequest(`${API_URL}/faucet`,payload);

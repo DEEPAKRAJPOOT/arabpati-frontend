@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { coins, usd } from '@/assets/svg';
 import { CURRENCY } from '../constant';
@@ -13,7 +13,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import useUserInfo from '@/components/UserInfo/hooks/useUserInfo';
 import useGetUserDeatil from '@/common/hook/useGetUserDeatil';
 
-function CoinToggler({ isPopupRequired = true }) {
+function CoinToggler({ setCurrency=()=>{},isPopupRequired = true }) {
   const [selectedCoin, setSelectedCoin] = useState('gold');
   const [open, setOpen] = useState(false);
   const { userData } = useGetUserDeatil();
@@ -24,6 +24,13 @@ function CoinToggler({ isPopupRequired = true }) {
     return wallet?.balance || '0.0000';
   };
 
+  useEffect(() => {
+    if (selectedCoin === 'gold') {
+      setCurrency('GC');
+    } else {
+      setCurrency('PSC');
+    }
+  }, [selectedCoin, setCurrency]);
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger

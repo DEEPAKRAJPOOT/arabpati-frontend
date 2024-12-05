@@ -1,4 +1,4 @@
-import { getProviderList } from '@/services/getRequests';
+import { getCategoryList } from '@/services/getRequests';
 import { useEffect, useState } from 'react';
 
 const useProvider = () => {
@@ -10,7 +10,7 @@ const useProvider = () => {
     setProviderLoading(true);
     setProviderError(null);
     try {
-      const response = await getProviderList();
+      const response = await getCategoryList();
 
       setProviderData(response?.data?.casinoGames.count);
     } catch (err) {

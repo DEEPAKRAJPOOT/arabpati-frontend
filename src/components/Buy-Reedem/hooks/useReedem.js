@@ -1,9 +1,10 @@
-'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { REEDEM_DROPDOWN_LIST } from '../constants';
 import { WithdrawPayment } from '@/services/postRequest';
+import { useStateContext } from '@/store';
+import { useRouter } from 'next/navigation';
 
 const useReedem = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,6 +16,16 @@ const useReedem = () => {
   const [showToast, setShowToast] = useState(false);
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('success');
+  const [isEmailVerified, setIsEmailVerified] = useState(false);
+  const router =useRouter();
+  const {
+    state: { user },
+  } = useStateContext();
+  useEffect(() => {
+    if (user?.email) {
+      setIsEmailVerified(true);
+    }
+  }, [user?.email]);
 
   const { control, handleSubmit } = useForm({
     mode: 'onBlur',
@@ -70,6 +81,8 @@ const useReedem = () => {
     setShowToast,
     message,
     status,
+    isEmailVerified,
+    router
   };
 };
 
