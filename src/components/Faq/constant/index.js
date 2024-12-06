@@ -20,12 +20,12 @@ export const FAQ_MAPPING = [
             {
               question: 'What devices can I play Luckybird?',
               answer:
-                'Luckybird sweeps is available on a wide range of devices including mobile or pad devices as well as desktop computers! Anything that supports a browser.',
+                'Arabpatisweeps is available on a wide range of devices including mobile or pad devices as well as desktop computers! Anything that supports a browser.',
             },
             {
-              question: 'Can I install/download Luckybird into my devices?',
+              question: 'Can I install/download Arabpatiinto my devices?',
               answer:
-                'Yes! Installing Luckybird sweeps onto your smart devices is super easy! On Android devices, click on "Add to Home Screen" from the menu and a prompt will allow you to add Luckybird to your home screen. On iOS you can open Safari\'s "Share" menu by tapping the icon at the bottom of the screen, and then selecting "Add to Home Screen". You may have to scroll the menu to see the "Add to Home Screen" option. Click "Add to Home Screen" from the menu to install Luckybird. On desktop computers, Chrome users can open the browser\'s menu and select "Install Luckybird".',
+                'Yes! Installing Arabpatisweeps onto your smart devices is super easy! On Android devices, click on "Add to Home Screen" from the menu and a prompt will allow you to add Arabpatito your home screen. On iOS you can open Safari\'s "Share" menu by tapping the icon at the bottom of the screen, and then selecting "Add to Home Screen". You may have to scroll the menu to see the "Add to Home Screen" option. Click "Add to Home Screen" from the menu to install Luckybird. On desktop computers, Chrome users can open the browser\'s menu and select "Install Luckybird".',
             },
           ],
           list: [],
@@ -39,24 +39,24 @@ export const FAQ_MAPPING = [
           list: [
             {
               point:
-                'To Participate, you must have an active Luckybird Account. To enter the Luckybird, a Participant must access Luckybird.io and sign in to their Account',
+                'To Participate, you must have an active ArabpatiAccount. To enter the Luckybird, a Participant must access Luckybird.io and sign in to their Account',
               subPoint: [],
             },
             {
               point:
-                'Once they have accessed Luckybird, there are three potential ways for an eligible Participant to collect Luckybird Sweepstake Cash:',
+                'Once they have accessed Luckybird, there are three potential ways for an eligible Participant to collect ArabpatiSweepstake Cash:',
               subPoint: [
                 {
                   option:
-                    'Receive Luckybird Sweepstake Cash as a free bonus when purchasing Game Coins. Each Participant may receive Luckybird Sweepstake Cash as a bonus upon the purchase of specifically marked packs of Game Coins. Game Coins can be used for social game play in Luckybird. Game Coins cannot be redeemed for prizes. The number of Luckybird Sweepstake Cash will receive as a bonus for each relevant Game Coin purchase will be stated in the website purchase window. All purchases of Game Coins are final and no refunds will be given.',
+                    'Receive ArabpatiSweepstake Cash as a free bonus when purchasing Game Coins. Each Participant may receive ArabpatiSweepstake Cash as a bonus upon the purchase of specifically marked packs of Game Coins. Game Coins can be used for social game play in Luckybird. Game Coins cannot be redeemed for prizes. The number of ArabpatiSweepstake Cash will receive as a bonus for each relevant Game Coin purchase will be stated in the website purchase window. All purchases of Game Coins are final and no refunds will be given.',
                 },
                 {
                   option:
-                    'Receive Luckybird Sweepstake Cash when entering Luckybird no-cost giveaway contests on the Luckybird Facebook page. Luckybird occasionally holds Luckybird Sweepstake Cash no-cost giveaway contests which Participants can enter by following the instructions provided in the contest. These giveaways may require some action on the Participant’s part to be eligible for entry. The amount of Luckybird Sweepstake Cash given away will be stated on the applicable Luckybird sweeps no-cost contest post and will be credited to each contest winner’s Account.',
+                    'Receive ArabpatiSweepstake Cash when entering Arabpatino-cost giveaway contests on the ArabpatiFacebook page. Arabpatioccasionally holds ArabpatiSweepstake Cash no-cost giveaway contests which Participants can enter by following the instructions provided in the contest. These giveaways may require some action on the Participant’s part to be eligible for entry. The amount of ArabpatiSweepstake Cash given away will be stated on the applicable Arabpatisweeps no-cost contest post and will be credited to each contest winner’s Account.',
                 },
                 {
                   option:
-                    'Receive Luckybird Sweepstake Cash by logging into your account and by facuet.',
+                    'Receive ArabpatiSweepstake Cash by logging into your account and by facuet.',
                 },
               ],
             },
@@ -71,17 +71,17 @@ export const FAQ_MAPPING = [
           list: [
             {
               point:
-                'Participants with Luckybird can use those Luckybird Sweepstake Cash to play games within Luckybird Sweepstake Cash for a chance to win additional Luckybird Sweepstake Cash.',
+                'Participants with Arabpatican use those ArabpatiSweepstake Cash to play games within ArabpatiSweepstake Cash for a chance to win additional ArabpatiSweepstake Cash.',
               subPoint: [],
             },
             {
               point:
-                'Only Luckybird Sweepstake Cash won through game play can be redeemed for real prizes.',
+                'Only ArabpatiSweepstake Cash won through game play can be redeemed for real prizes.',
               subPoint: [],
             },
             {
               point:
-                'Luckybird decisions as to the administration and operation of the Sweepstakes, the game and the amount of winnings are final and binding.',
+                'Arabpatidecisions as to the administration and operation of the Sweepstakes, the game and the amount of winnings are final and binding.',
               subPoint: [],
             },
             {
@@ -104,14 +104,14 @@ export const FAQ_MAPPING = [
             },
             {
               question:
-                'Can I have some Luckybird Sweepstake Cash or Game Coins?',
+                'Can I have some ArabpatiSweepstake Cash or Game Coins?',
               answer:
                 'We occasionally have freeplay or no purchase bonuses available. When we will send you an email letting you know all of the details. Be sure to check us out on social media as we may have special promotions there as well!',
             },
             {
               question: 'Are there any special rewards I can receive?',
               answer:
-                'After creating your account the team at Luckybird wants you to enjoy your time as much as possible. We believe in continuous rewards through promotional deals including match play, freeplay and other giveaways.',
+                'After creating your account the team at Arabpatiwants you to enjoy your time as much as possible. We believe in continuous rewards through promotional deals including match play, freeplay and other giveaways.',
             },
             {
               question: 'Where can I get promotions/giveaways?',
@@ -127,7 +127,7 @@ export const FAQ_MAPPING = [
             {
               question: 'Can I use more than one account?',
               answer:
-                'It is against our terms and conditions for an individual to have more than one account. If you do happen to have more than one please reach out to us via the online chat so we can resolve this. You will be unable to redeem your Luckybird if you have more than one account.',
+                'It is against our terms and conditions for an individual to have more than one account. If you do happen to have more than one please reach out to us via the online chat so we can resolve this. You will be unable to redeem your Arabpatiif you have more than one account.',
             },
             {
               question: 'Can I delete/temporarily disable my account?',
@@ -146,7 +146,7 @@ export const FAQ_MAPPING = [
             {
               question: 'How old do I have to be to use Luckybird?',
               answer:
-                'You have to be 18 years old or over to play Luckybird games.',
+                'You have to be 18 years old or over to play Arabpatigames.',
             },
             {
               question: 'I don’t want my name public.',
@@ -156,7 +156,7 @@ export const FAQ_MAPPING = [
             {
               question: 'Someone I don’t know is using my account.',
               answer:
-                "The first thing you need to do is update your password! Be sure not to share this with anyone and don't keep your account logged in on any of your devices. If you believe your account has been compromised in any way, i.e Luckybird Sweepstake Cash / Game Coins are missing then send us a message through the online chat with as many details as you can!",
+                "The first thing you need to do is update your password! Be sure not to share this with anyone and don't keep your account logged in on any of your devices. If you believe your account has been compromised in any way, i.e ArabpatiSweepstake Cash / Game Coins are missing then send us a message through the online chat with as many details as you can!",
             },
             {
               question: 'I forgot/want to update my password.',
@@ -180,7 +180,7 @@ export const FAQ_MAPPING = [
             {
               question: 'The games keep freezing.',
               answer:
-                'Make sure Luckybird is the only app open on your phone and check that you have a strong connection to the game before you play. Check your internet connection by loading another non-cached site to establish the connection quality and download speed. Stay calm, even if the game freezes it will still play your spin. We recommend that you clear your cache regularly to improve the performance by updating to the latest version.',
+                'Make sure Arabpatiis the only app open on your phone and check that you have a strong connection to the game before you play. Check your internet connection by loading another non-cached site to establish the connection quality and download speed. Stay calm, even if the game freezes it will still play your spin. We recommend that you clear your cache regularly to improve the performance by updating to the latest version.',
             },
             {
               question: 'How do I clear my cache?',
@@ -200,9 +200,9 @@ export const FAQ_MAPPING = [
             },
             {
               question:
-                'My Luckybird Sweepstake Cash / Game Coins aren’t in my account.',
+                'My ArabpatiSweepstake Cash / Game Coins aren’t in my account.',
               answer:
-                'Make sure you logged in under the correct email address and using the correct password. We encourage you to send us a message through the online chat, with the amount of Luckybird Sweepstake Cash / Game Coins you believe are missing, and an approximate time that you believe this may have occurred so that we can take a look for you!',
+                'Make sure you logged in under the correct email address and using the correct password. We encourage you to send us a message through the online chat, with the amount of ArabpatiSweepstake Cash / Game Coins you believe are missing, and an approximate time that you believe this may have occurred so that we can take a look for you!',
             },
             {
               question: 'I haven’t received my bonus points.',

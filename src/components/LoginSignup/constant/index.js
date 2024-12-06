@@ -31,7 +31,7 @@ export const SIGNIN = [
     },
     {
         name: 'terms',
-        label: 'I accept the Luckybird Terms of Use  and Privacy Policy',
+        label: 'I accept the ArabpatiTerms of Use  and Privacy Policy',
         type: 'checkbox',
         required: 'Your consent is compulsory.'
     }

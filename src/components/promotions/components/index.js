@@ -51,7 +51,7 @@ const Promotions = () => {
             Minimum Bet Requirement:No minimum bet is required for participation
           </li>
           <li>
-            Prizes:Prizes are credited instantly to winners' Luckybird accounts
+            Prizes:Prizes are credited instantly to winners' Arabpatiaccounts
           </li>
         </ul>
       </div>

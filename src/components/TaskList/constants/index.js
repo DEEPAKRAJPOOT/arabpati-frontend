@@ -57,7 +57,7 @@ export const activeTaskList = [
     scValue: 0.02,
     missionTarget: [
       {
-        text: 'Follow luckybird official twitter, get the latest news and grab the bonus drop in time',
+        text: 'Follow arabpatiofficial twitter, get the latest news and grab the bonus drop in time',
       },
       {
         list: [],
@@ -74,7 +74,7 @@ export const claimedTaskList = [
     scValue: 0.02,
     missionTarget: [
       {
-        text: 'Join the luckybird telegram channel, and get the bonus drop just in time!',
+        text: 'Join the arabpatitelegram channel, and get the bonus drop just in time!',
       },
       {
         list: [],
