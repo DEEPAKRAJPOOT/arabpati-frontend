@@ -123,6 +123,10 @@ import notFound from './404.svg';
 import dotPurple from './dot-purple.svg';
 import providerIcon from './provider.svg';
 import categoryIcon from './category.svg';
+import status from './status.svg';
+import maximize from './maximze.svg';
+import star from './star.svg';
+import minimize from './minimise.svg';
 export {
   toggleLogo,
   doubleRight,
@@ -248,5 +252,9 @@ export {
   notFound,
   dotPurple,
   providerIcon,
-  categoryIcon
+  categoryIcon,
+  maximize,
+  status,
+  star,
+  minimize,
 };

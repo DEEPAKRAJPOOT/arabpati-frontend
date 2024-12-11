@@ -7,21 +7,26 @@ import {
 } from '@/components/ui/dialog';
 import React from 'react';
 import useFaucet from '../hook/useFaucet';
-import { cross, faucetIcon, refresh } from '@/assets/svg';
+import {
+  cross,
+  faucetIcon,
+  // refresh
+} from '@/assets/svg';
 import Image from 'next/image';
 import CoinToggler from '@/components/Header/components/CoinToggler';
-import { Input } from '@/components/ui/input';
+// import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Controller } from 'react-hook-form';
+// import { Controller } from 'react-hook-form';
 import CustomToast from '@/common/components/custom-toaster';
 import Timer from './timer';
+import ReCAPTCHA from 'react-google-recaptcha';
 
 const Faucet = ({ isOpen, handleClick }) => {
   const {
     t,
     data,
     loading,
-    control,
+    // control,
     handleSubmit,
     onSubmit,
     message,
@@ -31,7 +36,9 @@ const Faucet = ({ isOpen, handleClick }) => {
     active,
     setActive,
     // isFaucetClaimed,
-    setCurrency
+    setCurrency,
+    onChange,
+    verified,
   } = useFaucet();
   return (
     <Dialog open={isOpen} onOpenChange={handleClick} className="border-none">
@@ -52,7 +59,7 @@ const Faucet = ({ isOpen, handleClick }) => {
         </DialogHeader>
 
         <div className="max-w-[304] mx-auto">
-          <CoinToggler setCurrency={setCurrency} />
+          <CoinToggler setCurrency={setCurrency} isPopupRequired={false} />
         </div>
         <p className="text-[rgb(var(--lb-blue-200))] text-center">
           Balance must be 0 to claim faucet
@@ -64,7 +71,7 @@ const Faucet = ({ isOpen, handleClick }) => {
             className="flex flex-col justify-center gap-2"
           >
             <div className="mx-auto flex max-w-[304] gap-1 ">
-              <Controller
+              {/* <Controller
                 control={control}
                 name="captcha"
                 // rules={{
@@ -85,23 +92,29 @@ const Faucet = ({ isOpen, handleClick }) => {
                     )}
                   </>
                 )}
-              />
-              <span className="text-white font-semibold bg-gray-800 px-4 py-1 rounded-md">
+              /> */}
+              {/* <span className="text-white font-semibold bg-gray-800 px-4 py-1 rounded-md">
                 AB6BH5
               </span>
-              <Image src={refresh} alt="refresh" />
+              <Image src={refresh} alt="refresh" /> */}
             </div>
-            <iframe
+            {/* <iframe
               src="https://www.google.com/recaptcha/api2/anchor?ar=1&k=6Ld5mt8gAAAAAGW1HrA1JkE4vrsr7yT1yqAXJCmw&co=aHR0cHM6Ly9sdWNreWJpcmQuaW86NDQz&hl=en&v=pPK749sccDmVW_9DSeTMVvh2&theme=dark&size=normal&cb=llhhap9rx197"
               width="304"
               height="78"
               scrolling="no"
               className="mx-auto"
-            ></iframe>
+            ></iframe> */}
+            <div className="mx-auto">
+              <ReCAPTCHA
+                sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
+                onChange={onChange}
+              />
+            </div>
 
             <Button
               loading={loading}
-              disabled={loading}
+              disabled={loading || !verified}
               type="submit"
               className="w-full max-w-[304] bg-green-400 mx-auto hover:bg-green-300 cursor-pointer text-black"
             >

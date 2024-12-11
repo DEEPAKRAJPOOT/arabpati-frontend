@@ -2,6 +2,7 @@ import Image from 'next/image';
 import './CustomCardStyle.scss';
 import { defaultGameImage } from '@/assets/png';
 import { heart, heartLike, play } from '@/assets/svg';
+import { useRouter } from 'next/navigation';
 
 export default function CardContent({
   iconUrl,
@@ -12,6 +13,7 @@ export default function CardContent({
   isFavorite,
   hideFavorite,
 }) {
+  const route = useRouter()
   return (
     <div className="game-card">
 
@@ -47,7 +49,7 @@ export default function CardContent({
             />}
           </button>
         )}
-        <button type="button" className="play-btn" onClick={onGameClick}>
+        <button type="button" className="play-btn" onClick={()=>{route.push(`/game-play/${casinoGameId}`)}}>
           <Image src={play} width={30} alt="Game Img" />
         </button>
       </div>

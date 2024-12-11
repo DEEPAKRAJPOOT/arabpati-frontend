@@ -17,9 +17,9 @@ const useFaucet = () => {
   const [showToast, setShowToast] = useState(false);
   const [message, setMessage] = useState('GC');
   const [status, setStatus] = useState('success');
-  const [active,setActive]= useState(false);
-  const [isFaucetClaimed,setIsFaucetClaimed]= useState(false);
-console.log(currency);
+  const [active, setActive] = useState(false);
+  const [isFaucetClaimed, setIsFaucetClaimed] = useState(false);
+  const [verified, setVerified] = useState(false);
 
   const getFaucet = async () => {
     setLoading(true);
@@ -29,10 +29,10 @@ console.log(currency);
       setData(response?.data);
       setActive(response?.data?.isAvailable);
     } catch (err) {
-        setMessage(err.message || 'Something went wrong!');
-        setStatus('error');
-        setShowToast(true);
-        setActive(true);
+      setMessage(err.message || 'Something went wrong!');
+      setStatus('error');
+      setShowToast(true);
+      setActive(true);
     } finally {
       setLoading(false);
     }
@@ -42,7 +42,6 @@ console.log(currency);
   }, [currency]);
 
   const onSubmit = async () => {
-    
     setLoading(true);
     setError(null);
     const data = {
@@ -63,6 +62,9 @@ console.log(currency);
       setLoading(false);
     }
   };
+  function onChange() {
+    setVerified(!verified);
+  }
 
   return {
     t,
@@ -79,7 +81,9 @@ console.log(currency);
     setShowToast,
     active,
     setActive,
-    isFaucetClaimed
+    isFaucetClaimed,
+    onChange,
+    verified,
   };
 };
 

@@ -92,7 +92,7 @@ const Redeem = () => {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      {isEmailVerified && (
+      {!isEmailVerified && (
         <div className="border border-red-500 bg-[rgb(var(--lb-blue-900))] text-white text-center p-3 font-semibold">
           <p className="text-2xl flex justify-center items-center">
             <Image src={warningIcon} alt="warning icon " className="mx-2" />
