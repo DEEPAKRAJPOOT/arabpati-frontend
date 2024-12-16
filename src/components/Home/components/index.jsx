@@ -14,7 +14,7 @@ function HomePage() {
       {gameLoading&& <CustomCardSkeleton rows={4}/>}
       {gameData?.map(
         (game) =>
-          !isEmpty(game?.CasinoGames) && (
+          !(isEmpty(game?.CasinoGames)) && (
             <CasinoSection
               key={game?.id}
               categoryId={game?.id}

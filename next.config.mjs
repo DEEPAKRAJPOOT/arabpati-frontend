@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: false,
   images: {
-    domains: ['fungamess.games'],
+    domains: ['fungamess.games','sweepmobi.s3.us-east-1.amazonaws.com','github.com'],
   },
   output: 'standalone',
   compress: true,

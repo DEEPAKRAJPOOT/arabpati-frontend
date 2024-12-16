@@ -12,10 +12,15 @@ import {
 import Image from 'next/image';
 import React from 'react';
 import useUserInfo from '../hooks/useUserInfo';
+import {
+  AvatarFallback,
+  AvatarImage,
+  Avatar as AvatarIcon,
+} from '@/components/ui/avatar';
 
 const UserInfo = () => {
   const { handleClose, isOpen, userData, handleClick } = useUserInfo();
-  const { userId, username } = userData;
+  const { userId, username, profileImage } = userData;
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="w-full max-w-lg p-6 rounded-md border-none">
@@ -35,11 +40,24 @@ const UserInfo = () => {
 
         <div className="flex  items-center space-x-2 ">
           <div className="w-20 h-20 rounded-full overflow-hidden">
-            <Image
-              src={headPortrait}
+            {/* <Image
+              src={ profileImage||headPortrait }
               alt="User Avatar"
               className="object-cover w-full h-full"
-            />
+              height={20}
+              width={20}
+            /> */}
+            <AvatarIcon className="h-20 w-20">
+              <AvatarImage src={profileImage} alt="avatar" />
+              <AvatarFallback>
+                <Image
+                  src={headPortrait}
+                  alt="profileImage"
+                  width={80}
+                  height={80}
+                />
+              </AvatarFallback>
+            </AvatarIcon>
           </div>
           <div className="flex  justify-between flex-wrap space-x-4 items-center">
             <div className="flex space-x-4 items-center ">

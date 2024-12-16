@@ -127,6 +127,7 @@ import status from './status.svg';
 import maximize from './maximze.svg';
 import star from './star.svg';
 import minimize from './minimise.svg';
+import TermsConditionIcon from './terms-condition.svg';
 export {
   toggleLogo,
   doubleRight,
@@ -257,4 +258,5 @@ export {
   status,
   star,
   minimize,
+  TermsConditionIcon,
 };

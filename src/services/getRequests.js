@@ -51,3 +51,9 @@ export const getAllWithdarwTransaction=(payload)=>
 
 export const getFaucetService=(payload)=>
   getRequest(`${API_URL}/faucet`,payload);
+
+export const getTickets=(payload)=>
+  getRequest(`${API_URL}/ticket`,payload);
+
+export const getTicketsMessage=(payload)=>
+  getRequest(`${API_URL}/ticket/message`,payload);

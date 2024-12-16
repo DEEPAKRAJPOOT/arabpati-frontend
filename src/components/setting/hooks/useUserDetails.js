@@ -1,4 +1,5 @@
 import { getUserDetails } from '@/services/getRequests';
+import { getAccessToken } from '@/services/storageUtils';
 import { useEffect, useState } from 'react';
 
 const useUserDetails = () => {
@@ -20,6 +21,7 @@ const useUserDetails = () => {
     }
   };
   useEffect(() => {
+    if(getAccessToken())
     getUser();
   }, []);
 

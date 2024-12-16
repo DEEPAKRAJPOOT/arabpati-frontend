@@ -29,7 +29,7 @@ const LoginSignup = () => {
                 className="p-2 border-radius-0 gap-0 w-full sm:w-[680px] flex border-none"
             >
                 <DialogTitle />
-                <DialogHeader>
+                <DialogHeader className="w-full">
                     <div className="flex w-full">
                         <Tabs defaultValue="siguUp" className="w-full sm:w-[400px]">
                             <TabsList className="bg-dark-blue w-full text-gray-400">

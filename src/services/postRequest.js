@@ -26,3 +26,9 @@ export const userLogin = (data) =>
 
 export const awailFaucet=(payload)=>
   postRequest(`${API_URL}/faucet`,payload);
+
+export const createTicket=(payload)=>
+  postRequest(`${API_URL}/ticket`,payload);
+
+export const createTicketMessage=(payload)=>
+  postRequest(`${API_URL}/ticket/message`,payload);

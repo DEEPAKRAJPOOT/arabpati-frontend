@@ -61,10 +61,16 @@ export default function CasinoSection({ categoryName, casinoGames }) {
         <div className="flex space-x-2 w-[352px]">
           {casinoGames?.map((game) => (
             <Card
-              iconUrl={game?.thumbnailUrl}
+              iconUrl={
+                game?.thumbnailUrl?.image  ||
+                'https://fungamess.games/images/games/yjow4Z3A7NYOHK4r13VeWnEMX0FJ5LjP3bRUNjen.png'
+              }
               key={game?.id}
-              handleFavoriteGame={() => handleFavoriteGame(game?.id)}
+              handleFavoriteGame={() =>
+                handleFavoriteGame(game?.id, game?.isFavorite)
+              }
               casinoGameId={game?.casinoGameId}
+              isFavorite={game?.isFavorite}
             />
           ))}
         </div>

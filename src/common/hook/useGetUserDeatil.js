@@ -1,5 +1,6 @@
 'use client';
 import { getUserDetails } from '@/services/getRequests';
+import { getAccessToken } from '@/services/storageUtils';
 import { useEffect, useState } from 'react';
 
 const useGetUserDeatil = () => {
@@ -20,6 +21,7 @@ const useGetUserDeatil = () => {
     }
   };
   useEffect(() => {
+    if(getAccessToken())
     getUser();
   }, []);
 

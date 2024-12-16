@@ -1,8 +1,10 @@
 import { updateUser } from '@/services/putReguest';
+import { useStateContext } from '@/store';
 import { useState } from 'react';
 
 const useAvatar = () => {
     const [file, setFile] = useState(null);
+    const {state:{user}}=useStateContext();
     const onSubmit = async (event) => {
         event.preventDefault();
         const payload = { profileImage: file };
@@ -17,7 +19,7 @@ const useAvatar = () => {
             // setLoading(false);
         }
     };
-    return { onSubmit, setFile };
+    return { onSubmit, setFile,user };
 };
 
 export default useAvatar;
