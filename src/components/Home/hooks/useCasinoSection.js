@@ -102,7 +102,7 @@ function useCasinoSection() {
     handleFav({ gameId, isFav });
   };
   const clickHandler = ({categoryName,categoryId}) => {
-    router.push(`/casino/${categoryName}?id=${categoryId}`);
+    router.push(`/category/${categoryName}?id=${categoryId}`);
   };
   return {
     emblaRef,

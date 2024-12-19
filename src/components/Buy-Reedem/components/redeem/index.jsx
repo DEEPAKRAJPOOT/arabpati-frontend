@@ -26,16 +26,16 @@ import { Controller } from 'react-hook-form';
 import CustomToast from '@/common/components/custom-toaster';
 // import { ToastDescription, ToastProvider } from '@radix-ui/react-toast';
 
-const Redeem = () => {
+const Redeem = ({ handleCloseDialog }) => {
   const {
     // isOpen,
-    handleClick = () => { },
-    handleSelect = () => { },
+    handleClick = () => {},
+    handleSelect = () => {},
     selectedCrypto,
     cryptoCurency = [],
     control = {},
-    handleSubmit = () => { },
-    onSubmit = () => { },
+    handleSubmit = () => {},
+    onSubmit = () => {},
     // res,
     setShowToast,
     showToast,
@@ -43,7 +43,7 @@ const Redeem = () => {
     status,
     loading,
     isEmailVerified,
-    router
+    router,
   } = useReedem();
   return (
     <div>
@@ -99,12 +99,17 @@ const Redeem = () => {
             Warning:
           </p>
           <p>
-            You Can reedem after
-            <span className="underline cursor-pointer" onClick={() => {
-              router.push('/setting');
-
-
-            }}> seeting email</span>.
+            You Can reedem after &nbsp;
+            <span
+              className="underline cursor-pointer"
+              onClick={() => {
+                router.push('/setting?active=email');
+                handleCloseDialog();
+              }}
+            >
+             seeting email
+            </span>
+            .
           </p>
         </div>
       )}

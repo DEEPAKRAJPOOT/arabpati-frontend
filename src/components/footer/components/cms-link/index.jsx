@@ -1,37 +1,75 @@
 'use client';
-import React from 'react';
-import useCms from '../../hooks/useCms';
-import Link from 'next/link';
 import CustomListSkeleton from '@/common/components/custom-list-skeleton';
-
+import TaskList from '@/components/TaskList/components';
+import UserInfo from '@/components/UserInfo/components';
+import Faucet from '@/components/faucet/components';
+import Transactions from '@/components/transaction/components';
+import Link from 'next/link';
+import { useState } from 'react';
+import useCms from '../../hooks/useCms';
+const COMPONENT_MAPPING = {
+  tasklist: TaskList,
+  myAccount: UserInfo,
+  transactions: Transactions,
+  faucet: Faucet,
+};
 const CmsLink = () => {
   const { cmsData, cmsLoading } = useCms();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const [activeUrl, setActiveUrl] = useState('');
+  const handleClick = (value) => {
+    setIsOpen(!isOpen);
+    setActiveUrl(value);
+  };
+
+  const COMPONENT = COMPONENT_MAPPING?.[activeUrl];
+  if (COMPONENT) {
+    return COMPONENT ? (
+      <COMPONENT isOpen={isOpen} handleClick={handleClick} />
+    ) : null;
+  }
 
   const DEFAULT_LOCALE = 'EN';
   const cmsContent = [
-    {
-      heading: 'Casino',
-      components: ['Promotions', 'Slots', 'Dice', 'Limbo', 'Plinko', 'Tower'],
-    },
+    // {
+    //   heading: 'Casino',
+    //   components: ['Promotions', 'Slots', 'Dice', 'Limbo', 'Plinko', 'Tower'],
+    // },
     {
       heading: 'My Account',
-      components: ['My Info', 'Setting', 'Faucet', 'Transaction', 'Affiliate'],
+      components: [
+        { name: 'My Info', slug: 'myAccount', type: 'dialog' },
+        { name: 'Setting', slug: '/setting', type: 'page' },
+        { name: 'Faucet', slug: 'faucet', type: 'dialog' },
+        { name: 'Transaction', slug: 'transactions', type: 'dialog' },
+        // 'Affiliate'
+      ],
     },
     {
       heading: 'Features',
       components: [
-        'Chest & Card',
-        'Task List',
-        'Tickets',
-        'Vault',
-        'Install App',
+        // 'Chest & Card',
+        { name: 'Task List', slug: 'tasklist', type: 'dialog' },
+        { name: 'Tickets', slug: '/tickets', type: 'page' },
+        // 'Vault',
+        // 'Install App',
       ],
     },
     {
       heading: 'Community',
-      components: ['twitter', 'Telegram'],
+      components: [
+        { name: 'Twitter', slug: 'https://twitter.com', type: 'external' },
+        { name: 'Telegram', slug: 'https://telegram.org', type: 'external' },
+      ],
     },
   ];
+
+  const handleComponentClick = (component) => {
+    if (component.type === 'dialog') {
+      handleClick(component.slug);
+    }
+  };
 
   return (
     <div className="container mx-auto px-4 text-white font-bold mt-4">
@@ -45,7 +83,21 @@ const CmsLink = () => {
                   key={ind}
                   className="mb-2 text-slate-500 text-sm cursor-pointer hover:text-white"
                 >
-                  {component}
+                  {component.type === 'page' ? (
+                    <Link href={component.slug}>{component.name}</Link>
+                  ) : component.type === 'dialog' ? (
+                    <span onClick={() => handleComponentClick(component)}>
+                      {component.name}
+                    </span>
+                  ) : (
+                    <a
+                      href={component.slug}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {component.name}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

@@ -11,10 +11,11 @@ const useTransactionColList = () => {
   const [pageNo, setPageNo] = useState(1);
   const [limit, setLimit] = useState(10);
   const [data, setData] = useState([]);
+  const [casinoData, setCasinoData] = useState([]);
   const [loading, setLoading] = useState(false);
 
   const getTransactionData = useCallback(
-    async ({ purpose }) => {
+    async ({ purpose = 'purpose' }) => {
       const payload = { limit: limit, pageNo: pageNo, purpose: purpose };
       setLoading(true);
       try {
@@ -34,7 +35,7 @@ const useTransactionColList = () => {
     setLoading(true);
     try {
       const response = await getAllCasinoTransaction(payload);
-      setData(response?.data?.data || []);
+      setCasinoData(response?.data?.data || []);
       setLoading(false);
     } catch (error) {
       console.log(error.message);
@@ -43,9 +44,7 @@ const useTransactionColList = () => {
     //   setLoading(false);
     // }
   }, [pageNo, limit]);
-  // useEffect(() => {
-  //   getCasinoTransactionData();
-  // }, [limit, pageNo]);
+
   // const buyData = [
   //   {
   //     transactionDate: '26/11/2024',
@@ -62,11 +61,13 @@ const useTransactionColList = () => {
   // ];
   useEffect(() => {
     getCasinoTransactionData();
-  }, []);
+    getTransactionData('purchase');
+  }, [getCasinoTransactionData]);
 
   return {
     loading,
     data,
+    casinoData,
     limit,
     getTransactionData,
     getCasinoTransactionData,

@@ -10,12 +10,12 @@ import Table from '../table';
 
 const Casino = () => {
   // const { casinoData, limit,casinoLoading } = useCasinoTransaction();
-  const { data, limit, loading } = useTransactionColList();
+  const {limit, loading,casinoData } = useTransactionColList();
   if (loading)
     return (
       <CustomTableSkeleton rows={limit} columns={CASINO_TABLE_CONFIG.length} />
     );
-  if (isEmpty(data)) {
+  if (isEmpty(casinoData)) {
     return (
       <div className="flex flex-col items-center mt-4">
         <Image
@@ -30,7 +30,7 @@ const Casino = () => {
   }
   return (
     <div className="mt-2 w-full">
-      <Table data={data} controls={CASINO_TABLE_CONFIG} />
+      <Table data={casinoData} controls={CASINO_TABLE_CONFIG} />
     </div>
   );
 };

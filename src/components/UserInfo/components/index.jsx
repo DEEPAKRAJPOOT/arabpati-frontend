@@ -1,7 +1,12 @@
 'use client';
 import { headPortrait } from '@/assets/png';
-import { cross, penLine, profile, redHeart } from '@/assets/svg';
+import { cross, penLine, profile } from '@/assets/svg';
 import CoinToggler from '@/components/Header/components/CoinToggler';
+import {
+  AvatarFallback,
+  Avatar as AvatarIcon,
+  AvatarImage,
+} from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -10,19 +15,13 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import Image from 'next/image';
-import React from 'react';
 import useUserInfo from '../hooks/useUserInfo';
-import {
-  AvatarFallback,
-  AvatarImage,
-  Avatar as AvatarIcon,
-} from '@/components/ui/avatar';
 
-const UserInfo = () => {
-  const { handleClose, isOpen, userData, handleClick } = useUserInfo();
+const UserInfo = ({ isOpen, handleClick }) => {
+  const { userData, handleClickEdit } = useUserInfo();
   const { userId, username, profileImage } = userData;
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
+    <Dialog open={isOpen} onOpenChange={handleClick}>
       <DialogContent className="w-full max-w-lg p-6 rounded-md border-none">
         <DialogHeader className="flex flex-row justify-between">
           <div className="flex justify-center items-center space-x-2">
@@ -33,12 +32,12 @@ const UserInfo = () => {
           <Image
             src={cross}
             alt="close icon"
-            onClick={handleClose}
+            onClick={handleClick}
             className="invert hover:bg-gray-500 rounded-xl"
           />
         </DialogHeader>
 
-        <div className="flex  items-center space-x-2 ">
+        <div className="flex  items-center space-x-2">
           <div className="w-20 h-20 rounded-full overflow-hidden">
             {/* <Image
               src={ profileImage||headPortrait }
@@ -59,21 +58,30 @@ const UserInfo = () => {
               </AvatarFallback>
             </AvatarIcon>
           </div>
-          <div className="flex  justify-between flex-wrap space-x-4 items-center">
+          <div className="flex  justify-between flex-wrap space-x-4 items-center w-full">
             <div className="flex space-x-4 items-center ">
-              <h2 className="text-white text-lg font-bold">{username}</h2>
+              <h2 className="text-white text-lg font-bold">
+                {username || 'user Name'}
+              </h2>
               <p className="text-sm text-white text-center bg-[rgb(var(--lb-blue-900))] py-1 px-2 rounded-2xl font-bold">
                 Level: <span className="text-white">{userId}</span>
               </p>
             </div>
             <div className="flex gap-2">
               <Button className="p-2 bg-background">
-                <Image src={penLine} alt="edit icon" onClick={handleClick} />
+                <Image
+                  src={penLine}
+                  alt="edit icon"
+                  onClick={() => {
+                    handleClickEdit();
+                    handleClick();
+                  }}
+                />
               </Button>
-              <Button className="py-2 px-3 bg-[rgb(var(--lb-blue-900))]">
+              {/* <Button className="py-2 px-3 bg-[rgb(var(--lb-blue-900))]">
                 <Image src={redHeart} alt="like icon" />
                 <span className="text-lg">0</span>
-              </Button>
+              </Button> */}
             </div>
           </div>
         </div>

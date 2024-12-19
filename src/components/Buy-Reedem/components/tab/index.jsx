@@ -7,13 +7,13 @@ import Tips from '../tips';
 import Redeem from '../redeem';
 
 const COMPONENT_MAPPING = {
-  'buy': Buy,
-  'redeem': Redeem,
-  'rains': Rain,
-  'tips': Tips
+  buy: Buy,
+  redeem: Redeem,
+  rains: Rain,
+  tips: Tips,
 };
 
-const Tab = ({ buttonType, onTabChange }) => {
+const Tab = ({ buttonType, onTabChange, handleCloseDialog }) => {
   const [active, setActive] = useState('buy');
   const Components = COMPONENT_MAPPING?.[active];
   useEffect(() => {
@@ -30,7 +30,7 @@ const Tab = ({ buttonType, onTabChange }) => {
   return (
     <div className="flex justify-center items-center flex-col w-full">
       <Tabs options={options} active={active} setActive={setActive} />
-      {Components ? <Components /> : null}
+      {Components ? <Components handleCloseDialog={handleCloseDialog} /> : null}
       {/* {active === 'buy' && <Buy />}
       {active === 'redeem' && <Redeem />}
       {active === 'rain' && <Rain />}

@@ -107,7 +107,7 @@ const Faucet = ({ isOpen, handleClick }) => {
               scrolling="no"
               className="mx-auto"
             ></iframe> */}
-            <div className="mx-auto">
+            <div className="flex justify-center items-center w-full max-w-[200px] sm:max-w-md mx-auto">
               <ReCAPTCHA
                 sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
                 onChange={onChange}
@@ -118,7 +118,7 @@ const Faucet = ({ isOpen, handleClick }) => {
               loading={loading}
               disabled={loading || !verified}
               type="submit"
-              className="w-full max-w-[304] bg-green-400 mx-auto hover:bg-green-300 cursor-pointer text-black"
+              className="w-full max-w-[250] sm:max-w-[304] bg-green-400 mx-auto hover:bg-green-300 cursor-pointer text-black"
             >
               Claim
             </Button>

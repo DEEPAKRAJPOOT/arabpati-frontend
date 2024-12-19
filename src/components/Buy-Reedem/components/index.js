@@ -63,7 +63,7 @@ const BuyReedem = ({ isOpen, handleClick, buttonType }) => {
                 msOverflowStyle: 'none',
               }}
             >
-              <Tab buttonType={buttonType} onTabChange={setCurrentTab} />
+              <Tab buttonType={buttonType} onTabChange={setCurrentTab} handleCloseDialog={handleClick} />
             </div>
           </DialogContent>
         </Dialog>

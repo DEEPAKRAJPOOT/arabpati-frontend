@@ -80,8 +80,8 @@ export const TRANSACTION_TABLE_CONFIG = [
     value: 'transaction_id',
   },
   {
-    label: 'Created At"',
-    value: 'created_at"',
+    label: 'Created At',
+    value: 'created_at',
   },
   {
     label: 'purpose',

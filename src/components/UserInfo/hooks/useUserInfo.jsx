@@ -1,4 +1,5 @@
 import { useStateContext } from '@/store';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 const useUserInfo = () => {
@@ -6,31 +7,17 @@ const useUserInfo = () => {
   // const [userData, setUserData] = useState([]);
   const [userLoading, setUserLoading] = useState(false);
   const [userError, setUserError] = useState(null);
-  const {state : {user}} =useStateContext();  
-
+  const {
+    state: { user },
+  } = useStateContext();
+  const router = useRouter();
   const handleClose = () => {
     setIsOpen((prev) => !prev);
   };
-  const handleClick = () => {
-
+  const handleClickEdit = () => {
+    router.push('/setting?active=profile');
   };
-
-  // const getUser = async () => {
-  //   setUserLoading(true);
-  //   setUserError(null);
-  //   try {
-  //     const response = await getUserDetails();
-  //     // console.log('🚀 ~ getUser ~ response:', response);
-  //     setUserData(response?.data);
-  //   } catch (err) {
-  //     setUserError(err.message);
-  //   } finally {
-  //     setUserLoading(false);
-  //   }
-  // };
   useEffect(() => {
-    // if(getAccessToken())
-    // getUser();
     setUserLoading(false);
     setUserError(null);
   }, []);
@@ -41,7 +28,7 @@ const useUserInfo = () => {
     userData: user,
     userLoading,
     userError,
-    handleClick
+    handleClickEdit,
   };
 };
 

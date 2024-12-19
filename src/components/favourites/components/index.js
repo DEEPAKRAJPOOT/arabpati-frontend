@@ -56,9 +56,7 @@ const Favourites = () => {
             </div>
           </div>
         )}
-        <div className="my-6">
-          {/* <BetsTable /> */}
-        </div>
+        <div className="my-6">{/* <BetsTable /> */}</div>
       </div>
     </div>
   );

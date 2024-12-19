@@ -1,14 +1,18 @@
 'use client';
-import CustomTableCard from '@/common/components/custom-table';
-import React from 'react';
+import CustomNoDataFound from '@/common/components/custom-noData';
+import { isEmpty } from '@/lib/utils';
 import { TABLE_CONFIG } from '../../constants';
 import useTransactionColList from '../../hooks/useTransactionColList';
+import Table from '../table';
 
 const Tips = () => {
   const { buyData } = useTransactionColList();
+  if (isEmpty(buyData)) {
+    return <CustomNoDataFound />;
+  }
   return (
     <div className="mt-2">
-      <CustomTableCard data={buyData} controls={TABLE_CONFIG} />
+      <Table data={buyData} controls={TABLE_CONFIG} />
     </div>
   );
 };
