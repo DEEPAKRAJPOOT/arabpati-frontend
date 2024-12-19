@@ -13,7 +13,6 @@ import { Textarea } from '@/components/ui/textarea';
 import CustomToast from '@/common/components/custom-toaster';
 
 const TicketMessage = ({ ticketId }) => {
-  console.log('ticketId', ticketId);
 
   const {
     ticketMessageData,
@@ -45,7 +44,9 @@ const TicketMessage = ({ ticketId }) => {
         <div className="border border-[rgb(var(--lb-blue-400))]  my-3 rounded-sm">
           <div className="flex items-center gap-2 border-b border-[rgb(var(--lb-blue-400))] p-3 ">
             <AvatarIcon className="h-10 w-10">
-              <AvatarImage src={profileImage} alt="avatar" />
+              <AvatarImage src={profileImage} alt="avatar" >
+              
+              </AvatarImage>
               <AvatarFallback>
                 <Image
                   src={headPortrait}
@@ -70,7 +71,7 @@ const TicketMessage = ({ ticketId }) => {
             <div className="flex items-center gap-2 border-b border-[rgb(var(--lb-blue-400))] p-3 ">
               <AvatarIcon className="h-10 w-10">
                 {msg?.isAdminResponse ? (
-                  <AvatarImage src={logoImage} alt="admin avatar" />
+                  <AvatarImage src={logoImage.src} alt="admin avatar" />
                 ) : (
                   <AvatarImage src={profileImage} alt="avatar" />
                 )}

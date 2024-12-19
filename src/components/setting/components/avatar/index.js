@@ -7,12 +7,22 @@ import { Button } from '@/components/ui/button';
 import useAvatar from '../../hooks/useAvatar';
 import Image from 'next/image';
 import { headPortrait } from '@/assets/png';
+import CustomToast from '@/common/components/custom-toaster';
 
-const Avatar = ({ userLoading }) => {
-  const { onSubmit, setFile, user } = useAvatar();
-  const { profileImage } = user||{};
+const Avatar = () => {
+  const {
+    onSubmit,
+    setFile,
+    user,
+    message,
+    setShowToast,
+    showToast,
+    status,
+    loading,
+  } = useAvatar();
+  const { profileImage } = user || {};
 
-  if (userLoading) return <>...Loading</>;
+  // if (userLoading) return <>...Loading</>;
   return (
     <section className="border border-[rgb(var(--lb-blue-300))] rounded">
       <form onSubmit={onSubmit}>
@@ -51,12 +61,20 @@ const Avatar = ({ userLoading }) => {
         <div className="mt-0 p-4 flex justify-end">
           <Button
             type="submit"
+            disabled={loading}
+            loading={loading}
             className="bg-green-500 py-2  text-white rounded hover:bg-green-600"
           >
             Update
           </Button>
         </div>
       </form>
+      <CustomToast
+        message={message}
+        setShowToast={setShowToast}
+        showToast={showToast}
+        status={status}
+      />
     </section>
   );
 };

@@ -1,37 +1,77 @@
 'use client';
 
-import { getAllTransaction } from '@/services/getRequests';
-import { useEffect } from 'react';
+import {
+  getAllCasinoTransaction,
+  getAllTransaction,
+} from '@/services/getRequests';
+import { useCallback, useEffect, useState } from 'react';
 
 const useTransactionColList = () => {
-  const getTransactionData = async () => {
-    try {
-      const response = await getAllTransaction();
-      console.log('response>>', response);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  // const [purpose, setPurpose] = useState('');
+  const [pageNo, setPageNo] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(false);
 
+  const getTransactionData = useCallback(
+    async ({ purpose }) => {
+      const payload = { limit: limit, pageNo: pageNo, purpose: purpose };
+      setLoading(true);
+      try {
+        const response = await getAllTransaction(payload);
+        setData(response?.data?.data || []);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [limit, pageNo, loading]
+  );
+
+  const getCasinoTransactionData = useCallback(async () => {
+    const payload = { limit: limit, pageNo: pageNo };
+    setLoading(true);
+    try {
+      const response = await getAllCasinoTransaction(payload);
+      setData(response?.data?.data || []);
+      setLoading(false);
+    } catch (error) {
+      console.log(error.message);
+    }
+    // finally {
+    //   setLoading(false);
+    // }
+  }, [pageNo, limit]);
+  // useEffect(() => {
+  //   getCasinoTransactionData();
+  // }, [limit, pageNo]);
+  // const buyData = [
+  //   {
+  //     transactionDate: '26/11/2024',
+  //     transactionAmount: 2000,
+  //     beforeBalance: 223333,
+  //     transactionType: 'deposit',
+  //   },
+  //   {
+  //     transactionDate: '27/11/2024',
+  //     transactionAmount: 2000,
+  //     beforeBalance: 223333,
+  //     transactionType: 'deposit',
+  //   },
+  // ];
   useEffect(() => {
-    getTransactionData();
+    getCasinoTransactionData();
   }, []);
 
-  const buyData = [
-    {
-      transactionDate: '26/11/2024',
-      transactionAmount: 2000,
-      beforeBalance: 223333,
-      transactionType: 'deposit',
-    },
-    {
-      transactionDate: '27/11/2024',
-      transactionAmount: 2000,
-      beforeBalance: 223333,
-      transactionType: 'deposit',
-    },
-  ];
-
-  return { buyData };
+  return {
+    loading,
+    data,
+    limit,
+    getTransactionData,
+    getCasinoTransactionData,
+    setPageNo,
+    setLimit,
+  };
 };
 export default useTransactionColList;

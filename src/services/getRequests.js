@@ -22,7 +22,7 @@ export const getCmsPageList = (payload) =>
 export const getCmsPageDetail = (payload) =>
   getRequest(`${API_URL}/cms-page`, payload);
 
-export const getBannersService = (payload) => 
+export const getBannersService = (payload) =>
   getRequest(`${API_URL}/banners`, payload);
 
 export const getAllTransaction = (payload) =>
@@ -37,23 +37,23 @@ export const getBonusHistoryService = (payload) =>
 export const getGamePlay = (payload) =>
   getRequest(`${API_URL}/casino/play-game?`, payload);
 
-export const getUserDetails=(payload)=>
-  getRequest(`${API_URL}/user`,payload);
+export const getUserDetails = (payload) =>
+  getRequest(`${API_URL}/user`, payload);
 
-export const getAllPackage=(payload)=>
-  getRequest(`${API_URL}/package`,payload);
+export const getAllPackage = (payload) =>
+  getRequest(`${API_URL}/package`, payload);
 
-export const getOtp=(payload)=>
-  getRequest(`${API_URL}/user/get-otp`,payload);
+export const getOtp = (payload) =>
+  getRequest(`${API_URL}/user/get-otp`, payload);
 
-export const getAllWithdarwTransaction=(payload)=>
-  getRequest(`${API_URL}/user/withdraw-request`,payload);
+export const getAllWithdarwTransaction = (payload) =>
+  getRequest(`${API_URL}/user/withdraw-request`, payload);
 
-export const getFaucetService=(payload)=>
-  getRequest(`${API_URL}/faucet`,payload);
+export const getFaucetService = (payload) =>
+  getRequest(`${API_URL}/faucet`, payload);
 
-export const getTickets=(payload)=>
-  getRequest(`${API_URL}/ticket`,payload);
+export const getTickets = (payload) => getRequest(`${API_URL}/ticket`, payload);
 
-export const getTicketsMessage=(payload)=>
-  getRequest(`${API_URL}/ticket/message`,payload);
+export const getTicketsMessage = (payload) =>
+  getRequest(`${API_URL}/ticket/message`, payload);
+

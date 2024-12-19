@@ -15,7 +15,9 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { isEmpty } from '@/lib/utils';
 
 const Banner = () => {
-  const { selectedIndex, setApi, api, bannerData, bannerError, bannerLoading } =
+  const { selectedIndex, setApi, api, bannerData,
+    // bannerError, bannerLoading
+  } =
     useBanner();
   const isMobile = useIsMobile();
   const bannerList = bannerData?.length > 0 ? bannerData : banners;

@@ -1,5 +1,6 @@
 'use client';
 import { cross } from '@/assets/svg';
+import CustomToast from '@/common/components/custom-toaster';
 // import DatePicker from '@/common/components/date-picker';
 import { Button } from '@/components/ui/button';
 import {
@@ -21,6 +22,11 @@ const ConfirmationModal = (props) => {
     handleDate,
     selectedDate,
     handleRequestSubmit,
+    loading,
+    message,
+    setShowToast,
+    showToast,
+    status,
   } = props;
   return (
     <Dialog open={isOpen} onOpenChange={handleClick} className="">
@@ -87,12 +93,22 @@ const ConfirmationModal = (props) => {
             </RadioGroup>
 
             <div className="mt-4 flex justify-end">
-              <Button className="bg-green-500 text-blue-950 font-semibold hover:bg-green-400">
+              <Button
+                loading={loading}
+                disabled={loading}
+                className="bg-green-500 text-blue-950 font-semibold hover:bg-green-400"
+              >
                 Submit
               </Button>
             </div>
           </form>
         </div>
+        <CustomToast
+          message={message}
+          setShowToast={setShowToast}
+          showToast={showToast}
+          status={status}
+        />
       </DialogContent>
     </Dialog>
   );

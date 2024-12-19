@@ -53,27 +53,23 @@ const useTicketMessage = ({ ticketId }) => {
     }
   };
   const formatDate = (dateString) => {
-    // if (!dateString) {
-    //   console.error('Invalid dateString:', dateString);
-    //   return 'Invalid Date'; // Fallback for null or undefined
-    // }
+
 
     const date = new Date(dateString);
     if (isNaN(date)) {
-      //   console.error('Failed to parse date:', dateString);
-      return 'Invalid Date'; // Fallback for invalid date format
+      return 'Invalid Date';
     }
 
-    // Extract formatted date (YYYY-MM-DD)
+    
     const formattedDate = date.toISOString().split('T')[0];
 
-    // Extract and format time
+ 
     let hours = date.getHours();
     const minutes = date.getMinutes().toString().padStart(2, '0');
     const seconds = date.getSeconds().toString().padStart(2, '0');
     const ampm = hours >= 12 ? 'PM' : 'AM';
 
-    hours = hours % 12 || 12; // Convert to 12-hour format
+    hours = hours % 12 || 12; 
 
     const formattedTime = `${hours.toString().padStart(2, '0')}:${minutes}:${seconds} ${ampm}`;
 

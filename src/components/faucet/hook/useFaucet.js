@@ -13,7 +13,7 @@ const useFaucet = () => {
   const [data, setData] = useState();
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [currency, setCurrency] = useState('');
+  const [currency, setCurrency] = useState('GC');
   const [showToast, setShowToast] = useState(false);
   const [message, setMessage] = useState('GC');
   const [status, setStatus] = useState('success');
@@ -29,10 +29,11 @@ const useFaucet = () => {
       setData(response?.data);
       setActive(response?.data?.isAvailable);
     } catch (err) {
-      setMessage(err.message || 'Something went wrong!');
-      setStatus('error');
-      setShowToast(true);
+      // setMessage(err.message || 'Something went wrong!');
+      // setStatus('error');
+      // setShowToast(true);
       setActive(true);
+      setError(err.message || 'Something went wrong!');
     } finally {
       setLoading(false);
     }

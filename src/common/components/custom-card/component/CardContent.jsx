@@ -6,14 +6,14 @@ import { useRouter } from 'next/navigation';
 
 export default function CardContent({
   iconUrl,
-  onGameClick,
+  // onGameClick,
   handleFavoriteGame,
   casinoGameId,
   id,
   isFavorite,
   hideFavorite,
 }) {
-  const route = useRouter()
+  const route = useRouter();
   return (
     <div className="game-card">
 
@@ -49,7 +49,7 @@ export default function CardContent({
             />}
           </button>
         )}
-        <button type="button" className="play-btn" onClick={()=>{route.push(`/game-play/${casinoGameId}`)}}>
+        <button type="button" className="play-btn" onClick={() => { route.push(`/game-play/${casinoGameId}`); }}>
           <Image src={play} width={30} alt="Game Img" />
         </button>
       </div>

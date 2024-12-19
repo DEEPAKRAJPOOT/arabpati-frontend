@@ -1,9 +1,9 @@
-import Casino from '@/components/casino/components'
-import React from 'react'
+import Casino from '@/components/casino/components';
+import React from 'react';
 const page = () => {
   return (
-<Casino/>
-  )
-}
+    <Casino />
+  );
+};
 
-export default page
+export default page;

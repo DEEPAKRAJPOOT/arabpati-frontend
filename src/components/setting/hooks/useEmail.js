@@ -8,6 +8,10 @@ import { useForm } from 'react-hook-form';
 const useEmail = () => {
   const { control, handleSubmit } = useForm({
     mode: 'onBlur',
+    defaultValues: {
+      userEmail: '',
+      otp: '',
+    },
   });
   const [emailSubmitted, setEmailSubmitted] = useState(false);
   const [emailVerified, setEmailVerified] = useState(false);

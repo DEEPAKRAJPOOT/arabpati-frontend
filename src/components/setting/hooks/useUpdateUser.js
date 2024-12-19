@@ -6,7 +6,6 @@ const useUpdateUser = () => {
         mode: 'onBlur',
     });
     const onSubmit = async (data) => {
-        console.log('data',data);
         
         try {
             const response = await updateUser(data);

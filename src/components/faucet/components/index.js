@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import CustomToast from '@/common/components/custom-toaster';
 import Timer from './timer';
 import ReCAPTCHA from 'react-google-recaptcha';
+// import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
 
 const Faucet = ({ isOpen, handleClick }) => {
   const {
@@ -39,7 +40,10 @@ const Faucet = ({ isOpen, handleClick }) => {
     setCurrency,
     onChange,
     verified,
+    error,
   } = useFaucet();
+
+  // if (loading) return <CustomCardSkeleton rows={1} />;
   return (
     <Dialog open={isOpen} onOpenChange={handleClick} className="border-none">
       <DialogContent className="max-w-[500]  max-h-[420] mx-auto mb-6 rounded-lg bg-[hsl(var(--main-background))] shadow-lg border-none">
@@ -61,9 +65,7 @@ const Faucet = ({ isOpen, handleClick }) => {
         <div className="max-w-[304] mx-auto">
           <CoinToggler setCurrency={setCurrency} isPopupRequired={false} />
         </div>
-        <p className="text-[rgb(var(--lb-blue-200))] text-center">
-          Balance must be 0 to claim faucet
-        </p>
+        <p className=" text-red-500 text-center">{error}</p>
 
         {active ? (
           <form

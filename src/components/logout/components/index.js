@@ -1,3 +1,4 @@
+'use client';
 import { cross } from '@/assets/svg';
 import { Button } from '@/components/ui/button';
 import {
@@ -10,7 +11,8 @@ import Image from 'next/image';
 import React from 'react';
 import useLogout from '../hooks/useLogout';
 const Logout = ({ isOpen, handleClick }) => {
-    const { onClickLogout } = useLogout({ handleClick });
+    const { onClickLogout ,userName} = useLogout({ handleClick });
+    
     return (
         <Dialog open={isOpen} onOpenChange={handleClick} className="">
             <DialogContent className="max-w-lg  mx-auto mb-6 rounded-lg shadow-lg border-none">
@@ -28,7 +30,7 @@ const Logout = ({ isOpen, handleClick }) => {
                         className="invert hover:bg-gray-500 rounded-xl"
                     />
                 </DialogHeader>
-                <div className="text-center text-white">Username: rahul321</div>
+                <div className="text-center text-white">Username: {userName}</div>
                 <div
                     className="flex justify-center"
                 >

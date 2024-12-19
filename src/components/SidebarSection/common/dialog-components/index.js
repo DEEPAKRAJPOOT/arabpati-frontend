@@ -10,7 +10,7 @@ import LiveSupport from '@/components/live-support/component';
 const COMPONENT_MAPPING = {
   tasklist: TaskList,
   notice: Notice,
-  'my-account': UserInfo,
+  myAccount: UserInfo,
   logout: Logout,
   transactions: Transactions,
   seed: Seed,

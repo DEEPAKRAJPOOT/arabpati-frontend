@@ -1,45 +1,67 @@
 const Table = ({ controls = [], data = [] }) => {
-  const itemCount = controls.length;
-
-  // Function to determine the class based on status
   const getStatusClass = (status) => {
     switch (status) {
       case 'Pending':
         return 'text-orange-500';
       case 'Success':
-        return 'text-green-500'; 
+        return 'text-green-500';
       case 'Reject':
-        return 'text-red-500'; 
+        return 'text-red-500';
       default:
         return 'text-gray-500';
     }
   };
 
   return (
-    <div className="bg-[rgb(var(--lb-blue-900))] rounded">
-      <div className={`flex space-x-${itemCount}`}>
-        {controls.map((item) => (
-          <div key={item.label} className="flex-1 text-[rgb(var(--lb-blue-200))] font-bold text-[14px] pt-2 p-3">
-            {item.label}
-          </div>
-        ))}
-      </div>
-      <div>
-        {data.map((valueItem, index) => {
-          return (
-            <div key={index} className={`flex space-x-${itemCount}`}>
-              {controls.map((item) => {
-                const value = valueItem?.[item?.value];
+    <div
+      className="bg-[rgb(var(--lb-blue-900))] rounded-lg overflow-x-auto scrollbar-hide"
+      style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+    >
+      <table className="min-w-max w-full border-collapse">
+        {/* Table Header */}
+        <thead>
+          <tr className="bg-[rgb(var(--lb-blue-800))] text-gray-300">
+            {controls.map((item, index) => (
+              <th
+                key={index}
+                className="px-4 py-3 text-center font-semibold whitespace-nowrap"
+              >
+                {item.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+
+        {/* Table Body */}
+        <tbody>
+          {data.map((row, rowIndex) => (
+            <tr
+              key={rowIndex}
+              className={`${
+                rowIndex % 2 === 0
+                  ? 'bg-[hsl(var(--side-bar-card))]'
+                  : 'bg-[rgb(var(--lb-blue-900))]'
+              }`}
+            >
+              {controls.map((item, colIndex) => {
+                const value = row[item.value];
                 return (
-                  <div key={item.label} className={`flex-1 p-3  text-sm ${item?.value === 'status' ? getStatusClass(value) : 'text-slate-50'}`}>
+                  <td
+                    key={colIndex}
+                    className={`px-4 py-3 text-sm text-center whitespace-nowrap ${
+                      item?.value === 'status'
+                        ? getStatusClass(value)
+                        : 'text-gray-200'
+                    }`}
+                  >
                     {value}
-                  </div>
+                  </td>
                 );
               })}
-            </div>
-          );
-        })}
-      </div>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 };

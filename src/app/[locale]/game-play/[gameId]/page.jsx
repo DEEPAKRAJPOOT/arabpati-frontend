@@ -1,10 +1,10 @@
-import GamePlay from '@/components/game-play/components'
-import React from 'react'
+import GamePlay from '@/components/game-play/components';
+import React from 'react';
 
 const page = () => {
   return (
-    <GamePlay/>
-  )
-}
+    <GamePlay />
+  );
+};
 
-export default page
+export default page;

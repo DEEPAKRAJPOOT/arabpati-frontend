@@ -12,7 +12,6 @@ const useRedeem = () => {
     setRedeemloading(true);
     try {
       const response = await getAllWithdarwTransaction(payload);
-      // console.log(response.data.data.withdrawRequests);
       setRedeemData(response?.data?.data?.withdrawRequests);
     } catch (error) {
       console.log(error.message);

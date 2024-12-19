@@ -1,55 +1,121 @@
-// import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { isEmpty } from '@/lib/utils';
-// import { useState } from 'react';
-// import useUpdateUser from '../../hooks/useUpdateUser';
-
-const Profile = ({ userData }) => {
-//   if (userLoading)
-    // return <div className="text-white text-center">....Loading</div>;
-  // const {handleSubmit,onSubmit}=useUpdateUser();
-  const userName = !isEmpty(userData?.username) ? userData.username : '';
-  // const [nickname, setNickname] = useState(userName);
-
-  // const handleNicknameChange = (event) => {
-  //     setNickname(event.target.value);
-  // };
+import CustomToast from '@/common/components/custom-toaster';
+import { ELEMENT } from '@/common/form-control';
+import { Controller } from 'react-hook-form';
+import useBasicInformation from '../../hooks/useBasicInformation';
+const Profile = () => {
+  const {
+    control,
+    handleSubmit,
+    onSubmit,
+    controls,
+    userName,
+    message,
+    setShowToast,
+    showToast,
+    status,
+    loading,
+  } = useBasicInformation();
 
   return (
-    <section className="border border-[rgb(var(--lb-blue-300))] rounded">
-      <form >
-        <div className="p-4 border-b border-[rgb(var(--lb-blue-300))]">
-          <div className="mb-2">
-            <div className="text-white text-[14px] font-bold">Username</div>
-            <div className="text-[rgb(var(--lb-blue-250))] text-[13px] mb-2">
-              (The username and email are the only credentials for login)
-            </div>
-            <Input
-              className="border border-[rgb(var(--lb-blue-200))] w-[55%]"
-              placeholder={userName}
-              disabled
-            />
-          </div>
-          <div className="text-white text-[14px] font-bold">
-            Nickname <span className="text-red-500">*</span>
-          </div>
-          <Input
-            disabled
-            // value={nickname}
-            value={userName}
-            // onChange={handleNicknameChange}
-            className="border border-[rgb(var(--lb-blue-200))] w-[55%]"
-          />
+    <section className="border border-[rgb(var(--lb-blue-300))] rounded p-4">
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <div className="text-[rgb(var(--lb-blue-250))] text-[13px] mb-2">
+          (The username and email are the only credentials for login)
         </div>
-        {/* <div className="mt-0 p-4 flex justify-end">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {controls?.map((item) => {
+            const Component = ELEMENT[item?.type];
+            const isCheckbox = item.type === 'checkbox';
+            const { pattern, required, options } = item;
+
+            if (item.name === 'username') {
+              return (
+                <div key="dynamic-username">
+                  <label className="text-white text-[14px] font-bold mb-1">
+                    Username
+                  </label>
+                  <Input
+                    value={userName}
+                    disabled
+                    className="border-[rgb(var(--lb-blue-200))] bg-transparent text-white focus:ring-0  w-full sm:max-w-[70%] md:max-w-[100%]"
+                  />
+                </div>
+              );
+            }
+
+            return (
+              <Controller
+                key={item.name}
+                control={control}
+                name={item.name}
+                rules={{ pattern, required }}
+                render={({ field, fieldState }) => {
+                  const error = fieldState?.error;
+                  return (
+                    <div>
+                      {!isCheckbox && (
+                        <label className="text-white text-[14px] font-bold mb-1">
+                          {item.label}
+                        </label>
+                      )}
+                      <div>
+                        {isCheckbox ? (
+                          <Component
+                            placeholder={item.placeholder}
+                            checked={field.value}
+                            onCheckedChange={field.onChange}
+                            {...field}
+                            className={`${
+                              error ? 'border-red-500' : ''
+                            } bg-transparent focus:ring-0 text-white`}
+                          />
+                        ) : (
+                          <Component
+                            placeholder={item.placeholder}
+                            {...field}
+                            className={`${
+                              error ? 'border-red-500' : ''
+                            } border-[rgb(var(--lb-blue-200))] bg-transparent focus:ring-0 w-full sm:max-w-[70%] md:max-w-[100%]`}
+                            {...(item.type === 'select' && { options })}
+                          />
+                        )}
+                      </div>
+                      {error && (
+                        <div className="text-red-500 text-sm mt-1">
+                          {error?.message}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }}
+              />
+            );
+          })}
+        </div>
+
+        <div className="border-t border-[rgb(var(--lb-blue-300))] mt-4 w-full p-4 flex justify-between">
+          <div className="text-[rgb(var(--lb-blue-250))] text-[13px]">
+            All data is safely stored and encrypted.
+          </div>
           <Button
+            loading={loading}
+            disabled={loading}
             type="submit"
             className="bg-green-500 py-2  text-white rounded hover:bg-green-600"
           >
             Update
           </Button>
-        </div> */}
+        </div>
       </form>
+      <CustomToast
+        message={message}
+        setShowToast={setShowToast}
+        showToast={showToast}
+        status={status}
+      />
     </section>
   );
 };

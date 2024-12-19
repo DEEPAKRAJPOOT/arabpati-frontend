@@ -11,12 +11,14 @@ const useGamePlay = (gameId) => {
     const fetchGamePlay = async () => {
       try {
         setIsLoading(true);
-        const payload = {
-          gameId,
-        };
+        // const payload = {
+        //   gameId,
+        // };
         // const response = await getGamePlay(payload);
-        setGamePlayUrl(response.data.data.gameLauchUrl);
+        // setGamePlayUrl(response.data.data.gameLauchUrl);
+        setGamePlayUrl();
       } catch (error) {
+        console.log(error, 'error');
         setIsError(true);
       } finally {
         setIsLoading(false);

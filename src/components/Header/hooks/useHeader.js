@@ -14,6 +14,8 @@ function useHeader() {
   useEffect(() => {
     if (userData && !userLoading && !userError) {
       dispatch({ type: 'SET_USER', payload: userData });
+      dispatch({type:'SET_USER_LOADING',payload:userLoading});
+      dispatch({type:'SET_USER_ERROR',payload:userError});
     }
   }, [userData, userLoading, userError, dispatch]);
 

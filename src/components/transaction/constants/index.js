@@ -15,6 +15,10 @@ export const options = [
     label: 'Tips',
     value: 'tips',
   },
+  {
+    label: 'Casino',
+    value: 'casino',
+  },
   // {
   //   label: 'Vault',
   //   value: 'vault',
@@ -67,5 +71,58 @@ export const REDEEM_TABLE_CONFIG = [
   {
     label: 'Status',
     value: 'status',
+  },
+];
+
+export const TRANSACTION_TABLE_CONFIG = [
+  {
+    label: 'Transaction Id',
+    value: 'transaction_id',
+  },
+  {
+    label: 'Created At"',
+    value: 'created_at"',
+  },
+  {
+    label: 'purpose',
+    value: 'purpose',
+  },
+  {
+    label: 'GC Coin',
+    value: 'gccoin',
+  },
+  {
+    label: 'SC Coin',
+    value: 'sccoins',
+  },
+];
+export const CASINO_TABLE_CONFIG = [
+  {
+    label: 'Action Type',
+    value: 'action_type',
+  },
+  {
+    label: 'Game Id',
+    value: 'casino_game_id',
+  },
+  {
+    label: 'Game Name',
+    value: 'casino_game_name',
+  },
+  {
+    label: 'Transaction Id',
+    value: 'casino_transaction_id',
+  },
+  {
+    label: 'Created At',
+    value: 'created_at',
+  },
+  {
+    label: 'GC Coin',
+    value: 'gccoin',
+  },
+  {
+    label: 'SC Coin',
+    value: 'sccoins',
   },
 ];

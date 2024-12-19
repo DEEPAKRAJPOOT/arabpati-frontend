@@ -8,7 +8,10 @@ import {
 } from '../../constants';
 import Tabs from '@/common/components/custom-tab';
 import Image from 'next/image';
-import { circleHelp, usd } from '@/assets/svg';
+import {
+  // circleHelp,
+  usd
+} from '@/assets/svg';
 const tableData = [
   {
     rank: '1st',
@@ -60,7 +63,7 @@ const SlotsTable = () => {
                     active={gcScActive}
                     setActive={setGcScActive}
                   />
-                  <span className='text-[rgb(var(--lb-blue-200))] text-sm underline cursor-pointer'>Rules</span>
+                  <span className="text-[rgb(var(--lb-blue-200))] text-sm underline cursor-pointer">Rules</span>
                 </>
               )}
             </div>

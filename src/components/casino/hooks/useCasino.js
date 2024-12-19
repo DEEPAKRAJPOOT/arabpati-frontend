@@ -30,7 +30,6 @@ const useCasino = () => {
     getGames();
   }, []);
 
-  console.log('formateData: ', gameData);
 
   return {
     formateData: gameData,

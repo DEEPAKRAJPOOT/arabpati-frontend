@@ -1,3 +1,4 @@
+/* eslint-disable no-undef */
 import { useEffect, useState } from 'react';
 
 const useBottom = (gamePlayRef) => {
@@ -63,7 +64,6 @@ const useBottom = (gamePlayRef) => {
     handleToggle,
     isFullscreen,
     toggleFullscreen,
-    isFullscreen,
   };
 };
 

@@ -12,6 +12,11 @@ const ResponsibleGambling = () => {
     selectedDate,
     handleDate,
     handleRequestSubmit,
+    loading,
+    message,
+    setShowToast,
+    showToast,
+    status,
   } = useResponsibleGambling();
   return (
     <section className="border border-[rgb(var(--lb-blue-300))] rounded">
@@ -48,6 +53,11 @@ const ResponsibleGambling = () => {
         handleDate={handleDate}
         selectedDate={selectedDate}
         handleRequestSubmit={handleRequestSubmit}
+        loading={loading}
+        message={message}
+        showToast={showToast}
+        setShowToast={setShowToast}
+        status={status}
       />
     </section>
   );

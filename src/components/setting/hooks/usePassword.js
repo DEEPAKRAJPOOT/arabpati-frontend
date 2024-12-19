@@ -4,8 +4,7 @@ const usePassword = () => {
     const { control, handleSubmit } = useForm({
         mode: 'onBlur',
     });
-    const onSubmit = async (data) => {
-        console.log(data, 'data');
+    const onSubmit = async () => {
 
     };
     return { control, handleSubmit, onSubmit };

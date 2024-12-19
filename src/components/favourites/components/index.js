@@ -2,13 +2,16 @@
 import Card from '@/common/components/custom-card/component';
 import React from 'react';
 import useFavourite from '../hooks/useFavourite';
-import { CASINO_TEMP_FAV_IMAGES } from '../constants';
+// import { CASINO_TEMP_FAV_IMAGES } from '../constants';
 import Image from 'next/image';
 import { favouriteImg } from '@/assets/png';
-import BetsTable from '@/common/components/bets-table/components';
+// import BetsTable from '@/common/components/bets-table/components';
+import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
+import { isEmpty } from '@/lib/utils';
 
 const Favourites = () => {
-  const { handleFav, t } = useFavourite();
+  const { t, data, loading, handleFavoriteGame } = useFavourite();
+  if (loading) return <CustomCardSkeleton rows={8} />;
   return (
     <div className="bg-[hsl(var(--main-background))] pt-[0vw]">
       <div className=" h-20 flex  justify-between items-center bg-[hsl(var(--lb-purple-950))] my-6">
@@ -25,16 +28,36 @@ const Favourites = () => {
         )}
 
       </div> */}
-      <div className="p-[3vw]">
-        <div className="overflow-hidden">
-          <div className="flex w-full flex-wrap gap-[0.5rem] sm:gap-[2rem]">
-            {CASINO_TEMP_FAV_IMAGES.map((url, index) => (
-              <Card iconUrl={url} key={index} handleFavoriteGame={handleFav} />
-            ))}
+      <div className="px-[3vw]">
+        {isEmpty(data) ? (
+          <div className="text-gray-500 text-center p-5 mx-auto">
+            No favourites yet, use the ❤️ to favourite games.
           </div>
-        </div>
-        <div className="mt-6">
-          <BetsTable />
+        ) : (
+          <div className="overflow-hidden">
+            <div className="flex w-full flex-wrap gap-2 sm:gap-2">
+              {data.map((games) => (
+                <Card
+                  iconUrl={
+                    games?.CasinoGames?.thumbnailUrl?.Image ||
+                    'https://fungamess.games/images/games/yjow4Z3A7NYOHK4r13VeWnEMX0FJ5LjP3bRUNjen.png'
+                  }
+                  key={games?.CasinoGames?.id}
+                  handleFavoriteGame={() =>
+                    handleFavoriteGame(
+                      games?.CasinoGames?.id,
+                      games?.CasinoGames?.isFavorite
+                    )
+                  }
+                  isFavorite={games?.CasinoGames?.isFavorite}
+                  casinoGameId={games?.CasinoGames?.casinoGameId}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+        <div className="my-6">
+          {/* <BetsTable /> */}
         </div>
       </div>
     </div>

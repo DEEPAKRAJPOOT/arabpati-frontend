@@ -9,11 +9,13 @@ import {
 } from '@/components/ui/card';
 import Image from 'next/image';
 import React from 'react';
-import { BuyList } from '../../constants';
+// import { BuyList } from '../../constants';
 import useBuy from '../../hooks/useBuy';
 
 const Buy = () => {
-  const { buyPacakageData, buyPacakageError, buyPacakageLoading } = useBuy();
+  const { buyPacakageData,
+    //  buyPacakageError, 
+    buyPacakageLoading } = useBuy();
   if (buyPacakageLoading)
     return (
       <div className="h-full text-3xl text-white font-bold">.... Loading</div>

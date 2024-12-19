@@ -20,7 +20,6 @@ const useUserAuth = ({ setOpen = () => {}, isSignUp = false }) => {
     try {
       const response = await apiCall(value);
       const { data = {} } = response || {};
-      console.log('data: ', data);
       const { data: userData = {}, accessToken } = data || {};
       const { user = {} } = userData || {};
       const token = accessToken || user?.token;

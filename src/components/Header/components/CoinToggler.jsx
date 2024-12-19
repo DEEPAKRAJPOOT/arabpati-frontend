@@ -10,10 +10,10 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import useUserInfo from '@/components/UserInfo/hooks/useUserInfo';
+// import useUserInfo from '@/components/UserInfo/hooks/useUserInfo';
 import useGetUserDeatil from '@/common/hook/useGetUserDeatil';
 
-function CoinToggler({ setCurrency=()=>{},isPopupRequired = true }) {
+function CoinToggler({ setCurrency = () => { }, isPopupRequired = true }) {
   const [selectedCoin, setSelectedCoin] = useState('gold');
   const [open, setOpen] = useState(false);
   const { userData } = useGetUserDeatil();

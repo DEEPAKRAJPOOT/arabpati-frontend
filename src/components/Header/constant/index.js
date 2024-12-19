@@ -14,7 +14,7 @@ export const PROFILE_ITEMS = [
   {
     label: 'myInfo',
     title: 'My Info',
-    value: 'my-account',
+    value: 'myAccount',
     icon: profile,
     button: true,
   },

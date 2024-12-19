@@ -1,5 +1,5 @@
 import React from 'react';
-import { useForm, Controller } from 'react-hook-form';
+import { Controller } from 'react-hook-form';
 import CustomSelect from '@/common/components/custom-select';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,7 +18,7 @@ const CreateTicket = ({ handleClick }) => {
     setShowToast,
     control,
     handleSubmit,
-  } = useCreateTicket({handleClick});
+  } = useCreateTicket({ handleClick });
 
   return (
     <>

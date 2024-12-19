@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { REEDEM_DROPDOWN_LIST } from '../constants';
@@ -17,7 +16,7 @@ const useReedem = () => {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('success');
   const [isEmailVerified, setIsEmailVerified] = useState(false);
-  const router =useRouter();
+  const router = useRouter();
   const {
     state: { user },
   } = useStateContext();
@@ -29,6 +28,9 @@ const useReedem = () => {
 
   const { control, handleSubmit } = useForm({
     mode: 'onBlur',
+    defaultValues: {
+      amount: '',
+    },
   });
 
   const handleClick = () => {
@@ -82,7 +84,7 @@ const useReedem = () => {
     message,
     status,
     isEmailVerified,
-    router
+    router,
   };
 };
 

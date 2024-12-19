@@ -19,8 +19,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Form } from '@/components/ui/form';
-import { btcIcon } from '@/assets/png';
+// import { Form } from '@/components/ui/form';
+// import { btcIcon } from '@/assets/png';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Controller } from 'react-hook-form';
 import CustomToast from '@/common/components/custom-toaster';
@@ -28,15 +28,15 @@ import CustomToast from '@/common/components/custom-toaster';
 
 const Redeem = () => {
   const {
-    isOpen,
-    handleClick = () => {},
-    handleSelect = () => {},
+    // isOpen,
+    handleClick = () => { },
+    handleSelect = () => { },
     selectedCrypto,
     cryptoCurency = [],
     control = {},
-    handleSubmit = () => {},
-    onSubmit = () => {},
-    res,
+    handleSubmit = () => { },
+    onSubmit = () => { },
+    // res,
     setShowToast,
     showToast,
     message,
@@ -100,8 +100,9 @@ const Redeem = () => {
           </p>
           <p>
             You Can reedem after
-            <span className="underline cursor-pointer" onClick={()=>{router.push('/setting')
-            
+            <span className="underline cursor-pointer" onClick={() => {
+              router.push('/setting');
+
 
             }}> seeting email</span>.
           </p>
@@ -157,7 +158,7 @@ const Redeem = () => {
                 render={({ field, fieldState }) => (
                   <>
                     <Input
-                    disabled={!isEmailVerified}
+                      disabled={!isEmailVerified}
                       type="text"
                       {...field}
                       className="text-white rounded-md bg-[rgb(var(--lb-blue-900))] p-5 border-2 border-[rgb(var(--lb-blue-400))]"

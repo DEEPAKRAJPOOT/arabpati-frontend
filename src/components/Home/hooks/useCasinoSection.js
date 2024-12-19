@@ -1,3 +1,4 @@
+// import { favourite } from '@/assets/svg';
 import { removeFav } from '@/services/deleteRequest';
 import { gamesByCategory } from '@/services/getRequests';
 import { addFav } from '@/services/postRequest';
@@ -18,8 +19,10 @@ function useCasinoSection() {
   const [limit, setLimit] = useState(10);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
-  const [isFavPending, setFavPending] = useState(false);
-  const [favError, setFavError] = useState(null);
+  // const [isFavPending, setFavPending] = useState(false);
+  // const [favError, setFavError] = useState(null);
+
+  const [favSucess, setFavSucess] = useState(false);
   const router = useRouter();
   const {
     state: { user },
@@ -30,7 +33,7 @@ function useCasinoSection() {
     setGameError(null);
     try {
       const response = await gamesByCategory({ limit, pageNo });
-      
+
       setGameData((prevData) => {
         const updatedData = [
           ...prevData,
@@ -50,43 +53,35 @@ function useCasinoSection() {
 
   useEffect(() => {
     getGames();
-  }, [pageNo, limit]);
+    // setFavSucess(false)
+  }, [pageNo, limit, favSucess]);
 
   const handleFav = async ({ gameId, isFav }) => {
-    setFavPending(true);
+
+    // setFavPending(true);
     if (isFav) {
-      await removeFav({ casinoGameId: gameId }).then(() => {
-        setFavPending(false);
-        // if (isFavSec) {
-        //    const data = gamesData.filter(obj => obj.id !== gameId)
-        //    setGamesData(data)
-        // } else {
-        //   setGamesData((prevGames) =>
-        //      prevGames.map((game) =>
-        //        game.id === gameId ? { ...game, isFavorite: !isFav } : game
-        //      )
-        //    )
-        // }
+      const response = await removeFav({
+        casinoGameId: gameId,
+        userId: user?.userId,
       });
+      setFavSucess(response?.data?.success);
     } else {
+      // try {
       try {
-        await addFav({ casinoGameId: gameId, userId: user?.userId }).then(
-          () => {
-            setFavPending(false);
-            // setGamesData((prevGames) =>
-            //   prevGames.map((game) =>
-            //     game.id === gameId ? { ...game, isFavorite: !isFav } : game
-            //   )
-            // )
-          }
-        );
-      } catch (e) {
-        setFavPending(false);
-        setFavError(e.message);
+        await addFav({
+          casinoGameId: gameId,
+          userId: user?.userId,
+        });
+        setFavSucess(true);
+      } catch (error) {
+        console.log('error', error);
       }
+      // } catch (e) {
+      // setFavPending(false);
+      // setFavError(e.message);
+      // }
     }
   };
-
   useEffect(() => {
     if (emblaApi) {
       const checkScrollButtons = () => {
@@ -103,8 +98,8 @@ function useCasinoSection() {
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
-  const handleFavoriteGame = (gameId,isFav) => {
-    handleFav({gameId,isFav});
+  const handleFavoriteGame = (gameId, isFav) => {
+    handleFav({ gameId, isFav });
   };
   const clickHandler = (categoryName) => {
     router.push(`/casino/${categoryName}`);
@@ -122,8 +117,8 @@ function useCasinoSection() {
     canScrollNext,
     canScrollPrev,
     clickHandler,
-    isFavPending,
-    favError,
+    // isFavPending,
+    // favError,
   };
 }
 

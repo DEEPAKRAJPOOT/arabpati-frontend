@@ -2,7 +2,9 @@
 export const initialState = {
   leftPanel: false,
   rightPanel: false,
-  user: null
+  user: null,
+  userLoading: false,
+  userError: null,
   // Add other initial state properties as needed
 };
 
@@ -16,6 +18,10 @@ export function reducer(state, action) {
     // Add other actions as needed
     case 'SET_USER':
       return { ...state, user: action.payload };
+    case 'SET_USER_LOADING':
+      return { ...state, userLoading: action.payload };
+    case 'SET_USER_ERROR':
+      return { ...state, userError: action.payload };
     default:
       return state;
   }

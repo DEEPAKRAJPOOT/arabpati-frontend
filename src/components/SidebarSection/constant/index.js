@@ -44,7 +44,7 @@ export const sidebarData = [
       {
         icon: profile,
         title: 'My Info',
-        url: 'my-account',
+        url: 'myAccount',
         button: true,
       },
       {

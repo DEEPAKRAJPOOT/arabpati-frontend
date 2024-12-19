@@ -1,4 +1,7 @@
-import { chevronDown, coins, usd } from '@/assets/svg';
+import {
+  chevronDown,
+  // coins, usd 
+} from '@/assets/svg';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -15,7 +18,7 @@ import useRain from '../../hooks/useRain';
 import { Msg } from '../../constants';
 
 const Rain = () => {
-  const {currency,message,playerType,rainCurrencyList,setMessage,setPlayerType,handleSelect}=useRain();
+  const { currency, message, playerType, rainCurrencyList, setMessage, setPlayerType, handleSelect } = useRain();
   return (
     <div className="text-white my-2 w-full">
       <div className="my-2 ">
@@ -37,13 +40,13 @@ const Rain = () => {
             </DropdownMenuTrigger>
             <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none">
               <DropdownMenuGroup>
-                {rainCurrencyList.map(item=>(
+                {rainCurrencyList.map(item => (
                   <DropdownMenuItem key={item.id} onClick={() => handleSelect(item)}>
-                  <Image src={item.icon} alt={item.name} className="h-4 w-4" />
-                  <span>{item.name}</span>
-                </DropdownMenuItem>
+                    <Image src={item.icon} alt={item.name} className="h-4 w-4" />
+                    <span>{item.name}</span>
+                  </DropdownMenuItem>
                 ))}
-                
+
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -60,7 +63,7 @@ const Rain = () => {
           <Label>Player Number</Label>
 
           <span className="text-gray-400 font-semibold text-sm">
-            {playerType==='All'?'5-50':'5-10'}
+            {playerType === 'All' ? '5-50' : '5-10'}
           </span>
         </div>
         <div className="flex items-center border-2 border-[rgb(var(--lb-blue-400))]  bg-[rgb(var(--lb-blue-400))] rounded-md">
@@ -73,10 +76,10 @@ const Rain = () => {
             </DropdownMenuTrigger>
             <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none">
               <DropdownMenuGroup>
-                <DropdownMenuItem onClick={()=>setPlayerType('All')} >
+                <DropdownMenuItem onClick={() => setPlayerType('All')} >
                   <span>All</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={()=>setPlayerType('VIP ONLY')}>
+                <DropdownMenuItem onClick={() => setPlayerType('VIP ONLY')}>
                   <span>VIP ONLY</span>
                 </DropdownMenuItem>
               </DropdownMenuGroup>
@@ -110,12 +113,12 @@ const Rain = () => {
           </DropdownMenuTrigger>
           <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none">
             <DropdownMenuGroup>
-              {Msg.map(msg=>(
+              {Msg.map(msg => (
                 <DropdownMenuItem key={msg.id} onClick={() => setMessage(msg)}>
-                <span>{msg.msg}</span>
-              </DropdownMenuItem>
+                  <span>{msg.msg}</span>
+                </DropdownMenuItem>
               ))}
-              
+
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

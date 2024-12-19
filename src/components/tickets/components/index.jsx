@@ -5,10 +5,10 @@ import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import React from 'react';
 import useTicket from '../hook/useTicket';
-import CustomSelect from '@/common/components/custom-select';
-import { selectOptions } from '../constant';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+// import CustomSelect from '@/common/components/custom-select';
+// import { selectOptions } from '../constant';
+// import { Input } from '@/components/ui/input';
+// import { Textarea } from '@/components/ui/textarea';
 import CreateTicket from './create-ticket';
 import { isEmpty } from '@/lib/utils';
 import TicketMessage from './ticket-message';
@@ -18,7 +18,7 @@ const Tickets = () => {
     createTicket,
     handleClick,
     handleClose,
-    dataLoading,
+    // dataLoading,
     ticketData,
     formatDate,
     handleTicketMessage,
@@ -32,6 +32,7 @@ const Tickets = () => {
         {(createTicket || isTicketMessageOpen) && (
           <button
             onClick={() => {
+              // eslint-disable-next-line @typescript-eslint/no-unused-expressions
               isTicketMessageOpen ? handleTicketMessage(null) : handleClick();
             }}
             className="text-white  flex items-center mx-3 hover:bg-transparent"
@@ -52,7 +53,7 @@ const Tickets = () => {
         />
       </div>
       <div className="w-[95%] mx-auto py-5 bg-[rgb(var(--lb-blue-800))] rounded-sm">
-        <div className={`w-[93%] mx-auto ${isTicketMessageOpen?'':'border border-dotted border-white'}  flex items-center justify-center flex-col pb-3 rounded-sm`}>
+        <div className={`w-[93%] mx-auto ${isTicketMessageOpen ? '' : 'border border-dotted border-white'}  flex items-center justify-center flex-col pb-3 rounded-sm`}>
           {!isTicketMessageOpen ? (
             createTicket ? (
               <CreateTicket handleClick={handleClick} />

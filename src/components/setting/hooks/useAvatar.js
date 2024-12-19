@@ -3,23 +3,41 @@ import { useStateContext } from '@/store';
 import { useState } from 'react';
 
 const useAvatar = () => {
-    const [file, setFile] = useState(null);
-    const {state:{user}}=useStateContext();
-    const onSubmit = async (event) => {
-        event.preventDefault();
-        const payload = { profileImage: file };
-        try {
-            await updateUser(payload);
-
-        }
-        // catch (apiError) {
-        //   setError(apiError.message || 'Something went wrong!');
-        // } 
-        finally {
-            // setLoading(false);
-        }
-    };
-    return { onSubmit, setFile,user };
+  const [file, setFile] = useState(null);
+  const {
+    state: { user },
+  } = useStateContext();
+  const [showToast, setShowToast] = useState(false);
+  const [message, setMessage] = useState('');
+  const [status, setStatus] = useState('success');
+  const [loading, setLoading] = useState(false);
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    const payload = { profileImage: file };
+    setLoading(true);
+    try {
+      await updateUser(payload);
+      setMessage('Avatar Update Sucessfully');
+      setShowToast(true);
+      setStatus('success');
+    } catch (apiError) {
+      setMessage(apiError.message || 'Something went wrong!');
+      setShowToast(true);
+      setStatus('error');
+    } finally {
+      setLoading(false);
+    }
+  };
+  return {
+    onSubmit,
+    setFile,
+    user,
+    showToast,
+    setShowToast,
+    message,
+    status,
+    loading,
+  };
 };
 
 export default useAvatar;
