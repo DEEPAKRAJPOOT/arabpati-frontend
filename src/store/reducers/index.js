@@ -5,6 +5,7 @@ export const initialState = {
   user: null,
   userLoading: false,
   userError: null,
+  selectedCoin: 'gold',
   // Add other initial state properties as needed
 };
 
@@ -22,6 +23,8 @@ export function reducer(state, action) {
       return { ...state, userLoading: action.payload };
     case 'SET_USER_ERROR':
       return { ...state, userError: action.payload };
+    case 'SET_SELECTED_COIN':
+      return { ...state, selectedCoin: action.payload };
     default:
       return state;
   }

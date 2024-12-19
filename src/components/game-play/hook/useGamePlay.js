@@ -1,19 +1,30 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { getGamePlay } from '@/services/getRequests';
+import { useStateContext } from '@/store';
 const useGamePlay = () => {
   const [gamePlayUrl, setGamePlayUrl] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isGameTypeSelected, setIsGameTypeSelected] = useState(false);
+  const [isDemo, setIsDemo] = useState(true);
   const [isError, setIsError] = useState(false);
   const { gameId } = useParams();
+  const {
+    state: { selectedCoin },
+  } = useStateContext();
+
+  const handleIsDemo = (type) => {
+    setIsDemo(type);
+    setIsGameTypeSelected(true);
+  };
 
   const fetchGamePlay = async () => {
     try {
       setIsLoading(true);
       const payload = {
         gameId,
-        // coinType: 'GC',
-        isDemo: true
+        coinType: selectedCoin,
+        isDemo: isDemo,
       };
       const response = await getGamePlay(payload);
       setGamePlayUrl(response?.data);
@@ -29,12 +40,17 @@ const useGamePlay = () => {
   useEffect(() => {
     if (!gameId) return;
 
-
-
     fetchGamePlay();
-  }, [gameId]);
+  }, [gameId, isDemo, selectedCoin]);
 
-  return { gamePlayUrl, isLoading, isError };
+  return {
+    gamePlayUrl,
+    isLoading,
+    isError,
+    isGameTypeSelected,
+    handleIsDemo,
+    isDemo,
+  };
 };
 
 export default useGamePlay;

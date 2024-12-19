@@ -2,12 +2,7 @@
 import { useEffect, useState } from 'react';
 
 const useBottom = (gamePlayRef) => {
-  const [isRealPlay, setIsRealPlay] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-
-  const handleToggle = () => {
-    setIsRealPlay((prev) => !prev);
-  };
 
   const toggleFullscreen = () => {
     if (!isFullscreen) {
@@ -53,15 +48,22 @@ const useBottom = (gamePlayRef) => {
 
     return () => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
-      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
-      document.removeEventListener('mozfullscreenchange', handleFullscreenChange);
-      document.removeEventListener('msfullscreenchange', handleFullscreenChange);
+      document.removeEventListener(
+        'webkitfullscreenchange',
+        handleFullscreenChange
+      );
+      document.removeEventListener(
+        'mozfullscreenchange',
+        handleFullscreenChange
+      );
+      document.removeEventListener(
+        'msfullscreenchange',
+        handleFullscreenChange
+      );
     };
   }, []);
 
   return {
-    isRealPlay,
-    handleToggle,
     isFullscreen,
     toggleFullscreen,
   };

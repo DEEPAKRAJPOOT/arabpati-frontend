@@ -3,43 +3,53 @@ import React, { useRef } from 'react';
 import useGamePlay from '../hook/useGamePlay';
 import GamePlayBottom from './game-play-bottom';
 
-
 const GamePlay = () => {
   const gamePlayRef = useRef(null);
-  const { gamePlayUrl } = useGamePlay();
+  const { gamePlayUrl, isGameTypeSelected, handleIsDemo, isDemo } =
+    useGamePlay();
 
   return (
-    <div className="bg-[hsl(var(--main-background))]" >
-      <div className="relative h-screen w-full bg-gray-800">
+    <div className="bg-[hsl(var(--main-background))]">
+      <div className="relative h-[72vh] md:h-[83vh] w-full bg-gray-800">
         <iframe
           sandbox="allow-same-origin allow-scripts"
           referrerPolicy="no-referrer|no-referrer-when-downgrade|origin"
           ref={gamePlayRef}
           src={gamePlayUrl}
           title="game-play"
-          className="border border-green-400 w-full h-full"
+          className={`border-none w-full h-full ${!isGameTypeSelected && 'blur-sm'}`}
           width="100%"
           height="100%"
         ></iframe>
-        {/* <div
-          className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50"
-        >
-          <div className="flex gap-4">
-            <button
-              className="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded shadow-lg"
-            >
-              Real Play
-            </button>
+        {!isGameTypeSelected && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50">
+            <div className="flex gap-4">
+              <button
+                className="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded shadow-lg"
+                onClick={() => {
+                  handleIsDemo(false);
+                }}
+              >
+                Real Play
+              </button>
 
-            <button
-              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded shadow-lg"
-            >
-              Fun Play
-            </button>
+              <button
+                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded shadow-lg"
+                onClick={() => {
+                  handleIsDemo(true);
+                }}
+              >
+                Fun Play
+              </button>
+            </div>
           </div>
-        </div> */}
+        )}
       </div>
-      <GamePlayBottom gamePlayRef={gamePlayRef} />
+      <GamePlayBottom
+        gamePlayRef={gamePlayRef}
+        handleIsDemo={handleIsDemo}
+        isDemo={isDemo}
+      />
     </div>
   );
 };
