@@ -2,23 +2,24 @@
 import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
 import Card from '@/common/components/custom-card/component';
 import CustomNoDataFound from '@/common/components/custom-noData';
-import CustomTableSkeleton from '@/common/components/custom-table-skeleton';
+// import CustomTableSkeleton from '@/common/components/custom-table-skeleton';
 import { isEmpty } from '@/lib/utils';
 import useCategory from '../hooks/useCategory';
 import useCategoryGames from '../hooks/useCategoryGames';
 const Category = () => {
   const { providerLoading, providerData } = useCategory();
   const { formateData, gameLoading, handleFavoriteGame } = useCategoryGames();
-  if (gameLoading || providerLoading) {
-    return (
-      <>
-        <CustomCardSkeleton />
-        <CustomTableSkeleton />
-      </>
-    );
-  }
+  const loading = gameLoading || providerLoading;
+
+
+  const renderLoading = () => {
+    return <>
+      <CustomCardSkeleton />
+      {/* <CustomTableSkeleton /> */}
+    </>;
+  };
   return (
-    <div>
+    <div className="mb-6">
       <div className="font-bold text-2xl h-20 flex  justify-between items-center bg-[hsl(var(--lb-purple-950))] my-6">
         <h1 className="font-bold text-2xl mx-8">{providerData?.name?.EN}</h1>
         <img
@@ -28,28 +29,29 @@ const Category = () => {
         />
       </div>
       <div className="px-[3vw] mb-3">
-        {isEmpty(formateData[0]) ? (
+        {isEmpty(formateData[0]) && !loading ? (
           <CustomNoDataFound />
-        ) : (
-          <div className="overflow-hidden">
-            <div className="flex w-full flex-wrap gap-2 sm:gap-2">
-              {formateData?.map((games) =>
-                games.map((game) => (
-                  <Card
-                    key={game.id}
-                    iconUrl={game?.thumbnailUrl?.Image}
-                    casinoGameId={game?.casinoGameId}
-                    isFavorite={game?.isFavorite}
-                    handleFavoriteGame={() =>
-                      handleFavoriteGame(game?.id, game?.isFavorite)
-                    }
-                    {...game}
-                  />
-                ))
-              )}
+        ) : loading ? renderLoading()
+          : (
+            <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
+              <div className="flex w-full flex-wrap gap-2 sm:gap-3 ">
+                {formateData?.map((games) =>
+                  games.map((game) => (
+                    <Card
+                      key={game.id}
+                      iconUrl={game?.thumbnailUrl?.Image}
+                      casinoGameId={game?.casinoGameId}
+                      isFavorite={game?.isFavorite}
+                      handleFavoriteGame={() =>
+                        handleFavoriteGame(game?.id, game?.isFavorite)
+                      }
+                      {...game}
+                    />
+                  ))
+                )}
+              </div>
             </div>
-          </div>
-        )}
+          )}
       </div>
       {/* <CategoryTable /> */}
     </div>

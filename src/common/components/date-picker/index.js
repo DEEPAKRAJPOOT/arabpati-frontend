@@ -13,6 +13,10 @@ import {
 
 function DatePicker(props) {
     const [date, setDate] = React.useState();
+    const onSelect = (event) => {
+        setDate(event);
+        props.onChange(date);
+    };
 
     return (
         <Popover>
@@ -33,7 +37,7 @@ function DatePicker(props) {
                 <Calendar
                     mode="single"
                     selected={date}
-                    onSelect={setDate}
+                    onSelect={onSelect}
                     initialFocus
                     {...props}
                 />

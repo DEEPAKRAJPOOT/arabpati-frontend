@@ -4,7 +4,7 @@ import {
   getAllCasinoTransaction,
   getAllTransaction,
 } from '@/services/getRequests';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 const useTransactionColList = () => {
   // const [purpose, setPurpose] = useState('');
@@ -59,10 +59,10 @@ const useTransactionColList = () => {
   //     transactionType: 'deposit',
   //   },
   // ];
-  useEffect(() => {
-    getCasinoTransactionData();
-    getTransactionData('purchase');
-  }, [getCasinoTransactionData]);
+  // useEffect(() => {
+  //   getCasinoTransactionData();
+  //   getTransactionData('purchase');
+  // }, [getCasinoTransactionData]);
 
   return {
     loading,

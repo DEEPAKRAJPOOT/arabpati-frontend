@@ -30,11 +30,11 @@ const Favourites = () => {
       </div> */}
       <div className="px-[3vw]">
         {isEmpty(data) ? (
-          <div className="text-gray-500 text-center p-5 mx-auto">
+          <div className="text-gray-500 text-center p-5 mx-auto flex  items-center justify-center h-[300px]">
             No favourites yet, use the ❤️ to favourite games.
           </div>
         ) : (
-          <div className="overflow-hidden">
+          <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
             <div className="flex w-full flex-wrap gap-2 sm:gap-2">
               {data.map((games) => (
                 <Card

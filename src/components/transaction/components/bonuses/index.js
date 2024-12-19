@@ -2,14 +2,12 @@
 import CustomTableCard from '@/common/components/custom-table';
 import React from 'react';
 import { TRANSACTION_TABLE_CONFIG } from '../../constants';
-import useTransactionColList from '../../hooks/useTransactionColList';
 import CustomTableSkeleton from '@/common/components/custom-table-skeleton';
 import Image from 'next/image';
 import { historyNoData } from '@/assets/png';
 import { isEmpty } from '@/lib/utils';
 
-const Bonuses = () => {
-  const {data,limit,loading}=useTransactionColList();
+const Bonuses = ({ data, limit, loading }) => {
   if (loading)
     return (
       <CustomTableSkeleton rows={limit} columns={TRANSACTION_TABLE_CONFIG.length} />

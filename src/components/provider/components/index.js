@@ -2,7 +2,7 @@
 import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
 import Card from '@/common/components/custom-card/component';
 import CustomNoDataFound from '@/common/components/custom-noData';
-import CustomTableSkeleton from '@/common/components/custom-table-skeleton';
+// import CustomTableSkeleton from '@/common/components/custom-table-skeleton';
 import { isEmpty } from '@/lib/utils';
 import useProvider from '../hooks/useProvider';
 import useProviderGames from '../hooks/useProviderGames';
@@ -10,17 +10,25 @@ import useProviderGames from '../hooks/useProviderGames';
 const Provider = () => {
   const { providerLoading, providerData } = useProvider();
   const { formateData, gameLoading, handleFavoriteGame } = useProviderGames();
+  const loading = gameLoading || providerLoading;
 
-  if (gameLoading || providerLoading) {
-    return (
-      <>
-        <CustomCardSkeleton />
-        <CustomTableSkeleton />
-      </>
-    );
-  }
+  const gameData = formateData.map((item) => {
+    if (isEmpty(item.CasinoGames)) {
+      return null;
+    } else {
+      return { ...item.CasinoGames };
+    }
+  })?.filter(item => item !== null)?.flatMap(obj => Object.values(obj));
+
+  const renderLoading = () => {
+    return <>
+      <CustomCardSkeleton />
+      {/* <CustomTableSkeleton /> */}
+    </>;
+  };
+
   return (
-    <div>
+    <div className="mb-6">
       <div className="font-bold text-2xl h-20 flex  justify-between items-center bg-[hsl(var(--lb-purple-950))] my-6">
         <h1 className="font-bold text-2xl mx-8">
           {providerData?.name?.EN || 'Provider'}
@@ -32,15 +40,15 @@ const Provider = () => {
         />
       </div>
       <div className="px-[3vw] mb-3">
-        {isEmpty(formateData) ? (
+        {isEmpty(gameData) && !loading ? (
           <CustomNoDataFound />
-        ) : (
-          <div className="overflow-hidden">
-            <div className="flex w-full flex-wrap gap-2 sm:gap-2">
-              {formateData?.map((game) => (
+        ) : loading ? renderLoading() : (
+          <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
+            <div className="flex w-full flex-wrap gap-2 sm:gap-3">
+              {gameData?.map((game) => (
                 <Card
                   key={game.id}
-                  iconUrl={game?.thumbnailUrl}
+                  iconUrl={''}
                   casinoGameId={game?.casinoGameId}
                   isFavorite={game?.isFavorite}
                   handleFavoriteGame={() =>

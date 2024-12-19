@@ -4,13 +4,11 @@ import CustomTableSkeleton from '@/common/components/custom-table-skeleton';
 import { isEmpty } from '@/lib/utils';
 import Image from 'next/image';
 import { CASINO_TABLE_CONFIG } from '../../constants';
-import useTransactionColList from '../../hooks/useTransactionColList';
 import Table from '../table';
 // import CustomTableCard from '@/common/components/custom-table';
 
-const Casino = () => {
+const Casino = ({ limit, loading, casinoData }) => {
   // const { casinoData, limit,casinoLoading } = useCasinoTransaction();
-  const {limit, loading,casinoData } = useTransactionColList();
   if (loading)
     return (
       <CustomTableSkeleton rows={limit} columns={CASINO_TABLE_CONFIG.length} />

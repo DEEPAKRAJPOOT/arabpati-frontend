@@ -5,11 +5,11 @@ import Buy from '../buy';
 import Redeem from '../redeem';
 import Rains from '../rains';
 import Tips from '../tips';
-import Vault from '../vault';
-import Rakeback from '../rakeback';
-import Bonuses from '../bonuses';
-import Reload from '../reload';
-import Others from '../others';
+// import Vault from '../vault';
+// import Rakeback from '../rakeback';
+// import Bonuses from '../bonuses';
+// import Reload from '../reload';
+// import Others from '../others';
 import Casino from '../Casino';
 import useTransactionColList from '../../hooks/useTransactionColList';
 
@@ -18,16 +18,16 @@ const COMPONENT_MAPPING = {
   redeem: Redeem,
   rains: Rains,
   tips: Tips,
-  vault: Vault,
-  rakeback: Rakeback,
-  bonuses: Bonuses,
-  reload: Reload,
+  // vault: Vault,
+  // rakeback: Rakeback,
+  // bonuses: Bonuses,
+  // reload: Reload,
   casino: Casino,
-  others: Others,
+  // others: Others,
 };
 
 const Tab = ({ buttonType }) => {
-  const { getTransactionData, getCasinoTransactionData } = useTransactionColList();
+  const { loading, casinoData, data, getTransactionData, getCasinoTransactionData } = useTransactionColList();
   const [active, setActive] = useState(buttonType || 'buy');
   useEffect(() => {
     switch (active) {
@@ -81,7 +81,14 @@ const Tab = ({ buttonType }) => {
   return (
     <div className="flex justify-center items-center flex-col w-full">
       <Tabs options={options} active={active} setActive={setActive} />
-      {Components ? <Components /> : null}
+      {Components ?
+        <Components
+          limit={5}
+          loading={loading}
+          casinoData={casinoData}
+          data={data}
+
+        /> : null}
     </div>
   );
 };

@@ -4,7 +4,7 @@ import React from 'react';
 
 const CustomNoDataFound = () => {
   return (
-    <div className="flex flex-col items-center mt-4">
+    <div className="flex flex-col items-center mt-4  items-center justify-center h-[400px]">
       <Image
         src={historyNoData}
         alt="No data available"

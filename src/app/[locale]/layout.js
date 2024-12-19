@@ -68,7 +68,7 @@ export default async function RootLayout({ children, params: { locale } }) {
                   <ChatModule />
                 </SidebarProvider>
               </TranslationsProvider>
-              <Toaster/>
+              <Toaster />
             </StateProvider>
           </Suspense>
         </main>

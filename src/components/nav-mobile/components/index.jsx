@@ -7,13 +7,14 @@ import {
   walletIcon,
 } from '@/assets/svg';
 import useHeader from '@/components/Header/hooks/useHeader';
+import DialogComponentsMapping from '@/components/SidebarSection/common/dialog-components';
 import { useStateContext } from '@/store';
 import Image from 'next/image';
 import React from 'react';
 
 const NavMobile = () => {
   const { state, dispatch } = useStateContext();
-  const { t, handleButtonClick } = useHeader();
+  const { t, handleButtonClick, isOpen, handleClick, activeUrl } = useHeader();
 
   return (
     <div className="flex md:hidden items-center justify-between bg-[hsl(var(--header))] box-border px-[1.3rem] py-2 sticky bottom-0 z-[11]">
@@ -39,7 +40,9 @@ const NavMobile = () => {
         <Image src={walletIcon} width={22} height={22} alt="wallet-icon" />
         <span className="text-black text-xs font-bold">{t('Wallet')}</span>
       </button>
-      <button className="opacity-60 hover:opacity-100 hover:bg-transparent flex flex-col items-center">
+      <button onClick={() => {
+        handleButtonClick('faucet');
+      }} className="opacity-60 hover:opacity-100 hover:bg-transparent flex flex-col items-center">
         <Image src={faucetIcon} width={22} height={22} alt="faucet-icon" />
         <span className="text-white text-xs font-bold">{t('Faucet')}</span>
       </button>
@@ -52,6 +55,11 @@ const NavMobile = () => {
         <Image src={toggleMenuRight} width={22} height={22} alt="menu-icon" />
         <span className="text-white text-xs font-bold">{t('Menu')}</span>
       </button>
+      <DialogComponentsMapping
+        isOpen={isOpen}
+        handleClick={handleClick}
+        activeUrl={activeUrl}
+      />
     </div>
   );
 };

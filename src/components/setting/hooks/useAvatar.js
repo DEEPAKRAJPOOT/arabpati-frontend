@@ -1,9 +1,11 @@
+import useGetUserDeatil from '@/common/hook/useGetUserDeatil';
 import { updateUser } from '@/services/putReguest';
 import { useStateContext } from '@/store';
 import { useState } from 'react';
 
 const useAvatar = () => {
   const [file, setFile] = useState(null);
+  const { getUser } = useGetUserDeatil();
   const {
     state: { user },
   } = useStateContext();
@@ -20,6 +22,7 @@ const useAvatar = () => {
       setMessage('Avatar Update Sucessfully');
       setShowToast(true);
       setStatus('success');
+      getUser();
     } catch (apiError) {
       setMessage(apiError.message || 'Something went wrong!');
       setShowToast(true);

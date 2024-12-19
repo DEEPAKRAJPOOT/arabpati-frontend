@@ -4,12 +4,10 @@ import CustomTableSkeleton from '@/common/components/custom-table-skeleton';
 import { isEmpty } from '@/lib/utils';
 import Image from 'next/image';
 import { TRANSACTION_TABLE_CONFIG } from '../../constants';
-import useTransactionColList from '../../hooks/useTransactionColList';
 import Table from '../table';
 
-const Buy = () => {
-  const {data,limit,loading}=useTransactionColList();
-  
+const Buy = ({ data, limit, loading }) => {
+
   if (loading)
     return (
       <CustomTableSkeleton rows={limit} columns={TRANSACTION_TABLE_CONFIG.length} />

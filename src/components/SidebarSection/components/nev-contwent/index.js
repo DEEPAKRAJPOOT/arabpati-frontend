@@ -118,13 +118,13 @@ const NavContent = () => {
                         key={`${id}-${url}`}
                       >
                         <SidebarMenuButton className="flex px-3 py-[23px] hover:bg-purple-900 group-data-[collapsible=icon]:!p-[1.4rem] group-data-[collapsible=icon]:!w-[10rem]">
-                          <Image
+                          {icon && <Image
                             className="mr-2"
                             src={icon}
                             alt={title}
                             width={18}
                             height={18}
-                          />
+                          />}
                           <span className="text-white text-sm/[17px] font-semibold">
                             {t(title)}
                           </span>
