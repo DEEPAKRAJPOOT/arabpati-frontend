@@ -14,7 +14,7 @@ import {
 import Image from 'next/image';
 import { chevronDown, chevronRight } from '@/assets/svg';
 import Link from 'next/link';
-import { sidebarData } from '../../constant';
+// import { sidebarData } from '../../constant';
 import useSidebar from '../../hooks/useSidebar';
 import DialogComponentsMapping from '../../common/dialog-components';
 import { useStateContext } from '@/store';
@@ -26,6 +26,7 @@ const NavContent = () => {
     openDropdown,
     toggleDropdown,
     handleRedirect,
+    updateSidebarData,
     t,
   } = useSidebar();
   const { dispatch } = useStateContext();
@@ -48,7 +49,7 @@ const NavContent = () => {
 
   return (
     <>
-      {sidebarData?.map(({ id, icon, title, type, options = [] }) => {
+      {updateSidebarData?.map(({ id, icon, title, type, options = [] }) => {
         if (type === 'dropdown') {
           return (
             <Collapsible

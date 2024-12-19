@@ -1,29 +1,43 @@
 'use client';
 import React, { useRef } from 'react';
-// import useGamePlay from '../hook/useGamePlay';
+import useGamePlay from '../hook/useGamePlay';
 import GamePlayBottom from './game-play-bottom';
-// import { useParams } from 'next/navigation';
+
 
 const GamePlay = () => {
-  // const { gameId } = useParams();
   const gamePlayRef = useRef(null);
-  // const { gamePlayUrl, isLoading, isError } = useGamePlay(gameId);
+  const { gamePlayUrl } = useGamePlay();
+
   return (
-    <div className="bg-[hsl(var(--main-background))]" ref={gamePlayRef}>
-      <div className="p-1">
-        {/* {isLoading ? (
-          <div>Loading...</div>
-        ) : isError ? (
-          <div className="error-msg">Error loading game</div>
-        ) : (
-          gamePlayUrl && ( */}
-            <iframe
-              // src={gamePlayUrl}
-              title="game-play"
-              className="border border-green-400 w-full h-full"
-            />
-          {/* )
-        )} */}
+    <div className="bg-[hsl(var(--main-background))]" >
+      <div className="relative h-screen w-full bg-gray-800">
+        <iframe
+          sandbox="allow-same-origin allow-scripts"
+          referrerPolicy="no-referrer|no-referrer-when-downgrade|origin"
+          ref={gamePlayRef}
+          src={gamePlayUrl}
+          title="game-play"
+          className="border border-green-400 w-full h-full"
+          width="100%"
+          height="100%"
+        ></iframe>
+        {/* <div
+          className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50"
+        >
+          <div className="flex gap-4">
+            <button
+              className="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded shadow-lg"
+            >
+              Real Play
+            </button>
+
+            <button
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded shadow-lg"
+            >
+              Fun Play
+            </button>
+          </div>
+        </div> */}
       </div>
       <GamePlayBottom gamePlayRef={gamePlayRef} />
     </div>

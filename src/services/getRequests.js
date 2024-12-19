@@ -35,7 +35,7 @@ export const getBonusService = (payload) =>
 export const getBonusHistoryService = (payload) =>
   getRequest(`${API_URL}/user/user-bonus`, payload);
 export const getGamePlay = (payload) =>
-  getRequest(`${API_URL}/casino/play-game?`, payload);
+  getRequest(`${API_URL}/casino/play-game`, payload);
 
 export const getUserDetails = (payload) =>
   getRequest(`${API_URL}/user`, payload);
@@ -52,8 +52,11 @@ export const getAllWithdarwTransaction = (payload) =>
 export const getFaucetService = (payload) =>
   getRequest(`${API_URL}/faucet`, payload);
 
-export const getTickets = (payload) => getRequest(`${API_URL}/ticket`, payload);
+export const getTickets = (payload) =>
+  getRequest(`${API_URL}/ticket`, payload);
 
 export const getTicketsMessage = (payload) =>
   getRequest(`${API_URL}/ticket/message`, payload);
 
+export const getGamedetails = (payload) =>
+  getRequest(`${API_URL}/casino/play-game`, payload);

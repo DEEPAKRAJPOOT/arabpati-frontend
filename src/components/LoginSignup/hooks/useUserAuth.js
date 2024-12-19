@@ -3,9 +3,14 @@ import { useForm } from 'react-hook-form';
 import { userSignUp, userLogin } from '@/services/postRequest';
 import { addLoginToken } from '@/services/storageUtils';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useStateContext } from '@/store';
 
-const useUserAuth = ({ setOpen = () => {}, isSignUp = false }) => {
+const useUserAuth = ({ setOpen = () => { }, isSignUp = false }) => {
   const [loading, setLoading] = useState(false);
+  const navigate = useRouter();
+  const { dispatch } = useStateContext();
+
   const { control, handleSubmit, setError } = useForm({
     mode: 'onBlur',
     defaultValues: {
@@ -20,13 +25,19 @@ const useUserAuth = ({ setOpen = () => {}, isSignUp = false }) => {
     try {
       const response = await apiCall(value);
       const { data = {} } = response || {};
-      const { data: userData = {}, accessToken } = data || {};
+
+      const { data: userData = {}, user: userInfo, accessToken } = data || {};
+
       const { user = {} } = userData || {};
+
       const token = accessToken || user?.token;
+
+      dispatch({ type: 'SET_USER', payload: userInfo });
 
       addLoginToken(token);
       setOpen(false);
       setLoading(false);
+      navigate('/');
     } catch (error) {
       setLoading(false);
       const { message = '', error: errorType = '' } = error || {};

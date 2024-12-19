@@ -49,7 +49,7 @@ export default function CardContent({
             />}
           </button>
         )}
-        <button type="button" className="play-btn" onClick={() => { route.push(`/game-play/${casinoGameId}`); }}>
+        <button type="button" className="play-btn" onClick={() => { route.push(`/game-play/${id}`); }}>
           <Image src={play} width={30} alt="Game Img" />
         </button>
       </div>

@@ -10,12 +10,9 @@ import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
 const Category = () => {
   const { providerLoading } = useProvider();
   const { formateData, gameLoading } = useCategoryGames();
-
-  const data = formateData[0]?.CasinoGames;
-
   if (gameLoading || providerLoading) {
     return (
-     <CustomCardSkeleton/>
+      <CustomCardSkeleton />
     );
   }
   return (
@@ -45,8 +42,8 @@ const Category = () => {
         </div>
         <div className="overflow-hidden">
           <div className="flex w-full flex-wrap space-x-4">
-            {data?.map((game) => (
-              <Card key={game.id} iconUrl={game?.thumbnailUrl} />
+            {formateData?.map((game) => (
+              <Card key={game.id} iconUrl={game?.thumbnailUrl} {...game} />
             ))}
           </div>
         </div>

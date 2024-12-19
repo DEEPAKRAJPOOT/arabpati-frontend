@@ -1,5 +1,3 @@
-// import { getUserDetails } from '@/services/getRequests';
-// import { getAccessToken } from '@/services/storageUtils';
 import { useStateContext } from '@/store';
 import { useEffect, useState } from 'react';
 
@@ -8,9 +6,7 @@ const useUserInfo = () => {
   // const [userData, setUserData] = useState([]);
   const [userLoading, setUserLoading] = useState(false);
   const [userError, setUserError] = useState(null);
-  const { state: { user } } = useStateContext();
-  console.log(user);
-
+  const {state : {user}} =useStateContext();  
 
   const handleClose = () => {
     setIsOpen((prev) => !prev);

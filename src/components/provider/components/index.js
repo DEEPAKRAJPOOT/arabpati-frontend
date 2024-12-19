@@ -11,11 +11,9 @@ const Provider = () => {
   const { providerLoading } = useProvider();
   const { formateData, gameLoading } = useProviderGames();
 
-  const data = formateData[0]?.CasinoGames;
-
   if (gameLoading || providerLoading) {
-    return <CustomCardSkeleton/>;
-    
+    return <CustomCardSkeleton />;
+
   }
   return (
     <div>
@@ -44,8 +42,9 @@ const Provider = () => {
         </div>
         <div className="overflow-hidden">
           <div className="flex w-full flex-wrap space-x-4">
-            {data?.map((game) => (
-              <Card key={game.id} iconUrl={game?.thumbnailUrl} />
+            {formateData?.map((game) => (
+              <Card key={game.id} iconUrl={game?.thumbnailUrl} casinoGameId={game?.casinoGameId}
+                isFavorite={game?.isFavorite} {...game} />
             ))}
           </div>
         </div>

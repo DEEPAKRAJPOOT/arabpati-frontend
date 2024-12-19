@@ -14,7 +14,6 @@ export default function Card({
   t,
   hideFavorite,
 }) {
-
   return (
     <AnimateCasinoCard id={id} type={type} index={index}>
       <CardContent

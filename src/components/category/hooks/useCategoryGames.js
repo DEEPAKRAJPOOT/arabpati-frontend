@@ -9,19 +9,21 @@ const useProviderGames = () => {
   const [pageNo, setPageNo] = useState(1);
   const [limit, setLimit] = useState(10);
   const params = useParams();
-  const categoryName = params.category;
-  const payload = { limit: limit, pageNo: pageNo };
+
+  const categoryId = params.id;
+
+  const payload = { limit: limit, pageNo: pageNo, categoryId };
 
   const getGames = async () => {
     setGameLoading(true);
     setGameError(null);
     try {
       const response = await gamesByCategory(payload);
-      const formateData =
-        response?.data?.casinoGames?.rows?.filter(
-          (game) => game.name.EN === categoryName
-        ) || [];
-      setGameData(formateData);
+      // const formateData =
+      //   response?.data?.casinoGames?.rows?.filter(
+      //     (game) => game.name.EN === categoryName
+      //   ) || [];
+      setGameData(response?.data?.casinoGames);
     } catch (err) {
       setGameError(err.message);
     } finally {

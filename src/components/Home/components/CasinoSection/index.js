@@ -5,7 +5,7 @@ import Image from 'next/image';
 import useCasinoSection from '../../hooks/useCasinoSection';
 // import { CASINO_TEMP_IMAGES } from '../../constants';
 
-export default function CasinoSection({ categoryName, casinoGames }) {
+export default function CasinoSection({ categoryId, categoryName, casinoGames }) {
   const {
     emblaRef,
     scrollNext,
@@ -24,7 +24,7 @@ export default function CasinoSection({ categoryName, casinoGames }) {
         </h2>
         <div className="flex items-center gap-x-1 md:gap-x-2">
           <button
-            onClick={() => clickHandler(categoryName)}
+            onClick={() => clickHandler({ categoryName, categoryId })}
             className="text-white font-bold text-sm flex-center p-2 rounded-sm hover:bg-transparent bg-[rgb(var(--lb-blue-800))] "
           >
             Show All
@@ -33,11 +33,10 @@ export default function CasinoSection({ categoryName, casinoGames }) {
             <button
               onClick={scrollPrev}
               disabled={!canScrollPrev}
-              className={`flex-center w-8 md:w-11 border border-[hsl(var(--lb-blue-400))] p-2 rounded-l-[50] opacity-30 hover:opacity-100 hover:text-white hover:bg-transparent cursor-default ${
-                canScrollPrev
-                  ? 'hover:opacity-100 hover:text-white'
-                  : 'opacity-30 cursor-not-allowed'
-              }`}
+              className={`flex-center w-8 md:w-11 border border-[hsl(var(--lb-blue-400))] p-2 rounded-l-[50] opacity-30 hover:opacity-100 hover:text-white hover:bg-transparent cursor-default ${canScrollPrev
+                ? 'hover:opacity-100 hover:text-white'
+                : 'opacity-30 cursor-not-allowed'
+                }`}
             >
               <Image src={chevronLeft} alt="left" />
             </button>
@@ -45,11 +44,10 @@ export default function CasinoSection({ categoryName, casinoGames }) {
             <button
               onClick={scrollNext}
               disabled={!canScrollNext}
-              className={`flex-center w-8 md:w-11 border border-[hsl(var(--lb-blue-400))] p-2 border-l-0 hover:opacity-100 text-blue-200 opacity-30 hover:text-white hover:bg-transparent rounded-r-[50] ${
-                canScrollNext
-                  ? 'hover:opacity-100 hover:text-white'
-                  : 'opacity-30 cursor-not-allowed'
-              }`}
+              className={`flex-center w-8 md:w-11 border border-[hsl(var(--lb-blue-400))] p-2 border-l-0 hover:opacity-100 text-blue-200 opacity-30 hover:text-white hover:bg-transparent rounded-r-[50] ${canScrollNext
+                ? 'hover:opacity-100 hover:text-white'
+                : 'opacity-30 cursor-not-allowed'
+                }`}
             >
               <Image src={chevronRight} alt="right" />
             </button>
@@ -62,7 +60,7 @@ export default function CasinoSection({ categoryName, casinoGames }) {
           {casinoGames?.map((game) => (
             <Card
               iconUrl={
-                game?.thumbnailUrl?.image  ||
+                game?.thumbnailUrl?.image ||
                 'https://fungamess.games/images/games/yjow4Z3A7NYOHK4r13VeWnEMX0FJ5LjP3bRUNjen.png'
               }
               key={game?.id}
@@ -71,6 +69,7 @@ export default function CasinoSection({ categoryName, casinoGames }) {
               }
               casinoGameId={game?.casinoGameId}
               isFavorite={game?.isFavorite}
+              id={game?.id}
             />
           ))}
         </div>
