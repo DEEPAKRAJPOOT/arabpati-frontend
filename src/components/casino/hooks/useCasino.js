@@ -13,6 +13,7 @@ const useCasino = () => {
   const [limit, setLimit] = useState(10);
   const searchParams = useSearchParams();
   const [favSucess, setFavSucess] = useState(false);
+  const [totalCount, setTotalCount] = useState(null);
   const {
     state: { user },
   } = useStateContext();
@@ -31,6 +32,8 @@ const useCasino = () => {
     try {
       const response = await getAllGames(payload);
       setGameData(response?.data?.categoryGames?.rows);
+
+      setTotalCount(response?.data?.categoryGames?.count);
     } catch (err) {
       setGameError(err.message);
     } finally {
@@ -73,6 +76,8 @@ const useCasino = () => {
     setPageNo,
     setLimit,
     handleFavoriteGame,
+    limit,
+    totalCount,
   };
 };
 

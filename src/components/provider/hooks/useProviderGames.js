@@ -1,5 +1,5 @@
 import { removeFav } from '@/services/deleteRequest';
-import { gamesByCategory } from '@/services/getRequests';
+import { getAllGames } from '@/services/getRequests';
 import { addFav } from '@/services/postRequest';
 import { useStateContext } from '@/store';
 import { useParams } from 'next/navigation';
@@ -11,20 +11,24 @@ const useProviderGames = () => {
   const [gameError, setGameError] = useState(null);
   const [pageNo, setPageNo] = useState(1);
   const [limit, setLimit] = useState(10);
+  const [totalCount, setTotalCount] = useState(null);
+  const [favSucess, setFavSucess] = useState(false);
+
   const params = useParams();
-  const providerId = params.id;
+  const provider = params.id;
   const {
     state: { user },
   } = useStateContext();
 
-  const payload = { limit: limit, pageNo: pageNo, providerId };
+  const payload = { limit: limit, pageNo: pageNo, provider };
 
   const getGames = async () => {
     setGameLoading(true);
     setGameError(null);
     try {
-      const response = await gamesByCategory(payload);
-      setGameData(response?.data?.casinoGames);
+      const response = await getAllGames(payload);
+      setGameData(response?.data?.categoryGames?.rows);
+      setTotalCount(response?.data?.categoryGames?.count);
     } catch (err) {
       setGameError(err.message);
     } finally {
@@ -34,36 +38,25 @@ const useProviderGames = () => {
 
   useEffect(() => {
     getGames();
-  }, [providerId]);
+  }, [provider, favSucess, limit, pageNo]);
 
   const handleFav = async ({ gameId, isFav }) => {
-    // setFavPending(true);
     if (isFav) {
-       await removeFav({
+      await removeFav({
         casinoGameId: gameId,
         userId: user?.userId,
       });
-      // setFavSucess(response?.data?.success);
+      setFavSucess(!favSucess);
     } else {
       try {
         try {
-          await addFav({ casinoGameId: gameId, userId: user?.userId }).then(
-            () => {
-              // setFavPending(false);
-              // setGameData((prevGames) =>
-              //   prevGames.map((game) =>
-              //     game.id === gameId ? { ...game, isFavorite: !isFav } : game
-              //   )
-              // )
-            }
-          );
+          await addFav({ casinoGameId: gameId, userId: user?.userId });
+          setFavSucess(!favSucess);
         } catch (error) {
           console.log('error', error);
         }
       } catch (e) {
         console.log(e);
-        // setFavPending(false);
-        // setFavError(e.message);
       }
     }
   };
@@ -78,6 +71,9 @@ const useProviderGames = () => {
     setPageNo,
     setLimit,
     handleFavoriteGame,
+    pageNo,
+    limit,
+    totalCount,
   };
 };
 

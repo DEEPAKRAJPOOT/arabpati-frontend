@@ -9,19 +9,28 @@ import useCasino from '../hooks/useCasino';
 import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
 import { isEmpty } from '@/lib/utils';
 import CustomNoDataFound from '@/common/components/custom-noData';
+import PaginationSection from '@/common/components/pagination-section';
 // import CustomTableSkeleton from '@/common/components/custom-table-skeleton';
 const Casino = () => {
   const { providerLoading } = useProvider();
-  const { formateData, gameLoading, handleFavoriteGame } = useCasino();
-
+  const {
+    formateData,
+    gameLoading,
+    handleFavoriteGame,
+    limit,
+    setLimit,
+    totalCount,
+  } = useCasino();
 
   const loading = gameLoading || providerLoading;
 
   const renderLoading = () => {
-    return <>
-      <CustomCardSkeleton />
-      {/* <CustomTableSkeleton /> */}
-    </>;
+    return (
+      <>
+        <CustomCardSkeleton />
+        {/* <CustomTableSkeleton /> */}
+      </>
+    );
   };
   return (
     <div className="mb-6">
@@ -38,7 +47,7 @@ const Casino = () => {
       <div className="pl-[4%] pr-[4%] mt-4 mb-4">
         <div className="flex items-center justify-between gap-3">
           <div className="font-bold text-white flex items-center gap-4">
-            Filter By
+            Filter By Category
             <CustomMultiSelectFilter
               options={providerOptions}
               defaultButtonLabel="Provider"
@@ -54,7 +63,9 @@ const Casino = () => {
       <div className="px-[3vw] mb-3">
         {isEmpty(formateData) && !loading ? (
           <CustomNoDataFound />
-        ) : loading ? renderLoading() : (
+        ) : loading ? (
+          renderLoading()
+        ) : (
           <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
             <div className="flex w-full flex-wrap gap-2 sm:gap-3">
               {formateData?.map((game) => (
@@ -70,6 +81,11 @@ const Casino = () => {
                 />
               ))}
             </div>
+            <PaginationSection
+              limit={limit}
+              totalCount={totalCount}
+              setLimit={setLimit}
+            />
           </div>
         )}
       </div>

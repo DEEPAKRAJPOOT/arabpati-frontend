@@ -6,17 +6,26 @@ import CustomNoDataFound from '@/common/components/custom-noData';
 import { isEmpty } from '@/lib/utils';
 import useCategory from '../hooks/useCategory';
 import useCategoryGames from '../hooks/useCategoryGames';
+import PaginationSection from '@/common/components/pagination-section';
 const Category = () => {
   const { providerLoading, providerData } = useCategory();
-  const { formateData, gameLoading, handleFavoriteGame } = useCategoryGames();
+  const {
+    formateData,
+    gameLoading,
+    handleFavoriteGame,
+    limit,
+    totalCount,
+    setLimit,
+  } = useCategoryGames();
   const loading = gameLoading || providerLoading;
 
-
   const renderLoading = () => {
-    return <>
-      <CustomCardSkeleton />
-      {/* <CustomTableSkeleton /> */}
-    </>;
+    return (
+      <>
+        <CustomCardSkeleton />
+        {/* <CustomTableSkeleton /> */}
+      </>
+    );
   };
   return (
     <div className="mb-6">
@@ -31,27 +40,31 @@ const Category = () => {
       <div className="px-[3vw] mb-3">
         {isEmpty(formateData[0]) && !loading ? (
           <CustomNoDataFound />
-        ) : loading ? renderLoading()
-          : (
-            <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
-              <div className="flex w-full flex-wrap gap-2 sm:gap-3 ">
-                {formateData?.map((games) =>
-                  games.map((game) => (
-                    <Card
-                      key={game.id}
-                      iconUrl={game?.thumbnailUrl?.Image}
-                      casinoGameId={game?.casinoGameId}
-                      isFavorite={game?.isFavorite}
-                      handleFavoriteGame={() =>
-                        handleFavoriteGame(game?.id, game?.isFavorite)
-                      }
-                      {...game}
-                    />
-                  ))
-                )}
-              </div>
+        ) : loading ? (
+          renderLoading()
+        ) : (
+          <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
+            <div className="flex w-full flex-wrap gap-2 sm:gap-3 ">
+              {formateData?.map((game) => (
+                <Card
+                  key={game.id}
+                  iconUrl={''}
+                  casinoGameId={game?.casinoGameId}
+                  isFavorite={game?.isFavorite}
+                  handleFavoriteGame={() =>
+                    handleFavoriteGame(game?.id, game?.isFavorite)
+                  }
+                  {...game}
+                />
+              ))}
             </div>
-          )}
+            <PaginationSection
+              limit={limit}
+              totalCount={totalCount}
+              setLimit={setLimit}
+            />
+          </div>
+        )}
       </div>
       {/* <CategoryTable /> */}
     </div>

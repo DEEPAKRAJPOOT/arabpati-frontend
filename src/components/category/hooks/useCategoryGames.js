@@ -1,5 +1,5 @@
 import { removeFav } from '@/services/deleteRequest';
-import { gamesByCategory } from '@/services/getRequests';
+import { getAllGames } from '@/services/getRequests';
 import { addFav } from '@/services/postRequest';
 import { useStateContext } from '@/store';
 import { useParams, useSearchParams } from 'next/navigation';
@@ -12,6 +12,7 @@ const useProviderGames = () => {
   const [pageNo, setPageNo] = useState(1);
   const [limit, setLimit] = useState(10);
   const [favSucess, setFavSucess] = useState(false);
+  const [totalCount, setTotalCount] = useState(null);
   const params = useParams();
 
   const searchParams = useSearchParams();
@@ -19,7 +20,6 @@ const useProviderGames = () => {
   const {
     state: { user },
   } = useStateContext();
-  console.log('id', id);
 
   const categoryId = id ? id : params?.id;
   const payload = { limit: limit, pageNo: pageNo, categoryId };
@@ -28,14 +28,9 @@ const useProviderGames = () => {
     setGameLoading(true);
     setGameError(null);
     try {
-      const response = await gamesByCategory(payload);
-      // const formateData =
-      //   response?.data?.casinoGames?.rows?.filter(
-      //     (game) => game.name.EN === categoryName
-      //   ) || [];
-      const formattedData =
-        response?.data?.casinoGames?.map((game) => game.CasinoGames) || [];
-      setGameData(formattedData);
+      const response = await getAllGames(payload);
+      setGameData(response?.data?.categoryGames?.rows);
+      setTotalCount(response?.data?.categoryGames?.count);
     } catch (err) {
       setGameError(err.message);
     } finally {
@@ -45,7 +40,7 @@ const useProviderGames = () => {
 
   useEffect(() => {
     getGames();
-  }, [favSucess]);
+  }, [favSucess,pageNo,limit]);
 
   const handleFav = async ({ gameId, isFav }) => {
     if (isFav) {
@@ -78,6 +73,9 @@ const useProviderGames = () => {
     setPageNo,
     setLimit,
     handleFavoriteGame,
+    pageNo,
+    limit,
+    totalCount,
   };
 };
 

@@ -6,25 +6,27 @@ import CustomNoDataFound from '@/common/components/custom-noData';
 import { isEmpty } from '@/lib/utils';
 import useProvider from '../hooks/useProvider';
 import useProviderGames from '../hooks/useProviderGames';
+import PaginationSection from '@/common/components/pagination-section';
 // import ProviderTable from './provider-table';
 const Provider = () => {
   const { providerLoading, providerData } = useProvider();
-  const { formateData, gameLoading, handleFavoriteGame } = useProviderGames();
+  const {
+    formateData,
+    gameLoading,
+    handleFavoriteGame,
+    limit,
+    totalCount,
+    setLimit,
+  } = useProviderGames();
   const loading = gameLoading || providerLoading;
 
-  const gameData = formateData.map((item) => {
-    if (isEmpty(item.CasinoGames)) {
-      return null;
-    } else {
-      return { ...item.CasinoGames };
-    }
-  })?.filter(item => item !== null)?.flatMap(obj => Object.values(obj));
-
   const renderLoading = () => {
-    return <>
-      <CustomCardSkeleton />
-      {/* <CustomTableSkeleton /> */}
-    </>;
+    return (
+      <>
+        <CustomCardSkeleton />
+        {/* <CustomTableSkeleton /> */}
+      </>
+    );
   };
 
   return (
@@ -40,27 +42,31 @@ const Provider = () => {
         />
       </div>
       <div className="px-[3vw] mb-3">
-        {isEmpty(gameData) && !loading ? (
+        {isEmpty(formateData) && !loading ? (
           <CustomNoDataFound />
-        ) : loading ? renderLoading() : (
+        ) : loading ? (
+          renderLoading()
+        ) : (
           <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
             <div className="flex w-full flex-wrap gap-2 sm:gap-3">
-              {gameData?.map((game) => (
+              {formateData?.map((game) => (
                 <Card
                   key={game.id}
                   iconUrl={''}
                   casinoGameId={game?.casinoGameId}
                   isFavorite={game?.isFavorite}
                   handleFavoriteGame={() =>
-                    handleFavoriteGame(
-                      game?.CasinoGames?.id,
-                      game?.CasinoGames?.isFavorite
-                    )
+                    handleFavoriteGame(game?.id, game?.isFavorite)
                   }
                   {...game}
                 />
               ))}
             </div>
+            <PaginationSection
+              limit={limit}
+              totalCount={totalCount}
+              setLimit={setLimit}
+            />
           </div>
         )}
       </div>
