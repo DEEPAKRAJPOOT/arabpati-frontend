@@ -13,6 +13,7 @@ const useFavourite = () => {
   const [pageNo, setPageNo] = useState(1);
   const [limit, setLimit] = useState(10);
   const [favSucess, setFavSucess] = useState(false);
+  const [totalCount, setTotalCount] = useState(false);
   const {
     state: { user },
   } = useStateContext();
@@ -26,6 +27,7 @@ const useFavourite = () => {
       const response = await getFavGameList(payload);
 
       setData(response?.data?.favoriteGames?.rows || []);
+      setTotalCount(response?.data?.favoriteGames?.count);
     } catch (err) {
       setError(err.message || 'Something went wrong!');
     } finally {
@@ -39,7 +41,6 @@ const useFavourite = () => {
   }, [limit, pageNo, favSucess]);
 
   const handleFav = async ({ gameId, isFav }) => {
-
     // setFavPending(true);
     if (isFav) {
       const response = await removeFav({
@@ -74,8 +75,6 @@ const useFavourite = () => {
     handleFav({ gameId, isFav });
   };
 
-
-
   return {
     t,
     data,
@@ -83,7 +82,9 @@ const useFavourite = () => {
     error,
     handleFavoriteGame,
     setPageNo,
-    setLimit
+    setLimit,
+    limit,
+    totalCount,
   };
 };
 

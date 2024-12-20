@@ -30,11 +30,11 @@ const Tab = ({ buttonType, onTabChange, handleCloseDialog }) => {
   return (
     <div className="flex justify-center items-center flex-col w-full">
       <Tabs options={options} active={active} setActive={setActive} />
-      {Components ? <Components handleCloseDialog={handleCloseDialog} /> : null}
-      {/* {active === 'buy' && <Buy />}
-      {active === 'redeem' && <Redeem />}
-      {active === 'rain' && <Rain />}
-      {active === 'tips' && <Tips />} */}
+      {Components ? (
+        <div className="w-full min-h-[300px]">
+          <Components handleCloseDialog={handleCloseDialog} />
+        </div>
+      ) : null}
     </div>
   );
 };

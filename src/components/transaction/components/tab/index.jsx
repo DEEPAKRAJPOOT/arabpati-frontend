@@ -27,7 +27,13 @@ const COMPONENT_MAPPING = {
 };
 
 const Tab = ({ buttonType }) => {
-  const { loading, casinoData, data, getTransactionData, getCasinoTransactionData } = useTransactionColList();
+  const {
+    loading,
+    casinoData,
+    data,
+    getTransactionData,
+    getCasinoTransactionData,
+  } = useTransactionColList();
   const [active, setActive] = useState(buttonType || 'buy');
   useEffect(() => {
     switch (active) {
@@ -81,14 +87,16 @@ const Tab = ({ buttonType }) => {
   return (
     <div className="flex justify-center items-center flex-col w-full">
       <Tabs options={options} active={active} setActive={setActive} />
-      {Components ?
-        <Components
-          limit={5}
-          loading={loading}
-          casinoData={casinoData}
-          data={data}
-
-        /> : null}
+      {Components ? (
+        <div className="w-full min-h-[300px]">
+          <Components
+            limit={6}
+            loading={loading}
+            casinoData={casinoData}
+            data={data}
+          />
+        </div>
+      ) : null}
     </div>
   );
 };

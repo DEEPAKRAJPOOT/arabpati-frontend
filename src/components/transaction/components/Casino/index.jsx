@@ -1,8 +1,7 @@
 'use client';
-import { historyNoData } from '@/assets/png';
+import CustomNoDataFound from '@/common/components/custom-noData';
 import CustomTableSkeleton from '@/common/components/custom-table-skeleton';
 import { isEmpty } from '@/lib/utils';
-import Image from 'next/image';
 import { CASINO_TABLE_CONFIG } from '../../constants';
 import Table from '../table';
 // import CustomTableCard from '@/common/components/custom-table';
@@ -14,17 +13,7 @@ const Casino = ({ limit, loading, casinoData }) => {
       <CustomTableSkeleton rows={limit} columns={CASINO_TABLE_CONFIG.length} />
     );
   if (isEmpty(casinoData)) {
-    return (
-      <div className="flex flex-col items-center mt-4">
-        <Image
-          src={historyNoData}
-          alt="No data available"
-          width={180}
-          height={180}
-        />
-        <p className="text-gray-500 mt-2">No data available</p>
-      </div>
-    );
+    return <CustomNoDataFound />;
   }
   return (
     <div className="mt-2 w-full">

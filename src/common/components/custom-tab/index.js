@@ -25,7 +25,7 @@ const Tabs = ({ options = [], active, setActive = () => { } }) => {
     }, [active, options]);
 
     return (
-        <div className={`${style.tabContainer} bg-[rgb(var(--lb-blue-900))]`} ref={containerRef}>
+        <div className={`${style.tabContainer} bg-[rgb(var(--lb-purple-400))]`} ref={containerRef}>
             <div
                 className={style.activeSlider}
                 style={sliderStyle}

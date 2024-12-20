@@ -2,29 +2,27 @@ import { removeFav } from '@/services/deleteRequest';
 import { getAllGames } from '@/services/getRequests';
 import { addFav } from '@/services/postRequest';
 import { useStateContext } from '@/store';
-import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-const useCasino = () => {
+const useCasino = ({ providerId, categoryId }) => {
   const [gameData, setGameData] = useState([]);
   const [gameLoading, setGameLoading] = useState(false);
   const [gameError, setGameError] = useState(null);
   const [pageNo, setPageNo] = useState(1);
   const [limit, setLimit] = useState(10);
-  const searchParams = useSearchParams();
+  // const searchParams = useSearchParams();
   const [favSucess, setFavSucess] = useState(false);
   const [totalCount, setTotalCount] = useState(null);
   const {
     state: { user },
   } = useStateContext();
 
-  const id = searchParams.get('id');
-  let payload;
-  if (id) {
-    payload = { limit: limit, pageNo: pageNo, category: id };
-  } else {
-    payload = { limit: limit, pageNo: pageNo };
-  }
+  const payload = {
+    limit,
+    pageNo,
+    provider: providerId ? providerId : '',
+    category: categoryId ? categoryId : '',
+  };
 
   const getGames = async () => {
     setGameLoading(true);
@@ -43,7 +41,7 @@ const useCasino = () => {
 
   useEffect(() => {
     getGames();
-  }, [favSucess, pageNo, limit]);
+  }, [favSucess, pageNo, limit, providerId, categoryId]);
 
   const handleFav = async ({ gameId, isFav }) => {
     if (isFav) {

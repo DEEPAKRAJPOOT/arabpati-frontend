@@ -1,18 +1,25 @@
 'use client';
 import Card from '@/common/components/custom-card/component';
-import CustomMultiSelectFilter from '@/common/components/custom-multiSelectFilter';
 import CustomSelect from '@/common/components/custom-select';
-import { providerOptions, sortOptions } from '../constants';
 // import SlotsTable from './SlotsTable';
-import useProvider from '../hooks/useProvider';
-import useCasino from '../hooks/useCasino';
 import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
-import { isEmpty } from '@/lib/utils';
 import CustomNoDataFound from '@/common/components/custom-noData';
 import PaginationSection from '@/common/components/pagination-section';
+import { isEmpty } from '@/lib/utils';
+import useCasino from '../hooks/useCasino';
+import useProvider from '../hooks/useFilters';
 // import CustomTableSkeleton from '@/common/components/custom-table-skeleton';
 const Casino = () => {
-  const { providerLoading } = useProvider();
+  const {
+    providerOptions,
+    providerLoading,
+    handleProviderChange,
+    providerId,
+    categoryId,
+    categoryOptions,
+    handleCategoryChange,
+  } = useProvider();
+
   const {
     formateData,
     gameLoading,
@@ -20,7 +27,7 @@ const Casino = () => {
     limit,
     setLimit,
     totalCount,
-  } = useCasino();
+  } = useCasino({ providerId, categoryId });
 
   const loading = gameLoading || providerLoading;
 
@@ -46,25 +53,30 @@ const Casino = () => {
       </div>
       <div className="pl-[4%] pr-[4%] mt-4 mb-4">
         <div className="flex items-center justify-between gap-3">
-          <div className="font-bold text-white flex items-center gap-4">
-            Filter By Category
-            <CustomMultiSelectFilter
+          <div className="font-bold text-white sm:flex sm:items-center sm:gap-4">
+            {/* <span className="hidden sm:block"> Filter By</span> */}
+            <CustomSelect
               options={providerOptions}
-              defaultButtonLabel="Provider"
+              onValueChange={handleProviderChange}
+              placeholder="Provider"
+              className={' w-[120] sm:w-[180]'}
             />
           </div>
 
-          <div className="font-bold text-white flex items-center gap-4">
-            Sort By
-            <CustomSelect options={sortOptions} />
+          <div className="font-bold text-white sm:flex sm:items-center gap-4">
+            {/* <span className="hidden sm:block"> Filter By</span> */}
+            <CustomSelect
+              options={categoryOptions}
+              onValueChange={handleCategoryChange}
+              placeholder="Category"
+              className={' w-[120] sm:w-[180]'}
+            />
           </div>
         </div>
       </div>
       <div className="px-[3vw] mb-3">
         {isEmpty(formateData) && !loading ? (
           <CustomNoDataFound />
-        ) : loading ? (
-          renderLoading()
         ) : (
           <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
             <div className="flex w-full flex-wrap gap-2 sm:gap-3">
@@ -85,6 +97,8 @@ const Casino = () => {
               limit={limit}
               totalCount={totalCount}
               setLimit={setLimit}
+              loading={loading}
+              renderLoading={renderLoading}
             />
           </div>
         )}

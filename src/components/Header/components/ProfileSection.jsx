@@ -16,7 +16,7 @@ function ProfileSection() {
   const { handleProfileSection, t, isOpen, handleClick, activeUrl } = useProfile();
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex items-center hover:bg-[hsl(var(--header))]">
+      <DropdownMenuTrigger className="flex items-center hover:bg-[hsl(var(--header))] sm:mr-10">
         <Image src={profile} alt="profile" width={15}
           height={15} />
         <Image
@@ -29,7 +29,7 @@ function ProfileSection() {
         />
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent className="bg-[hsl(var(--header))] border-none mt-5 shadow-lg">
+      <DropdownMenuContent className="bg-[hsl(var(--header))] border-none mt-5 mr-2 shadow-lg">
         {PROFILE_ITEMS.map((item) => {
           return (
             <DropdownMenuItem

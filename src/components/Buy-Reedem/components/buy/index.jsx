@@ -11,15 +11,19 @@ import Image from 'next/image';
 import React from 'react';
 // import { BuyList } from '../../constants';
 import useBuy from '../../hooks/useBuy';
+import { isEmpty } from '@/lib/utils';
+import CustomNoDataFound from '@/common/components/custom-noData';
+import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
 
 const Buy = () => {
-  const { buyPacakageData,
-    //  buyPacakageError, 
-    buyPacakageLoading } = useBuy();
-  if (buyPacakageLoading)
+  const renderLoading = () => {
     return (
-      <div className="h-full text-3xl text-white font-bold">.... Loading</div>
+      <>
+        <CustomCardSkeleton rows={2} />
+      </>
     );
+  };
+  const { buyPacakageData, buyPacakageLoading } = useBuy();
   return (
     <div className="">
       <Image
@@ -30,41 +34,46 @@ const Buy = () => {
       <p className="text-green-300 ml-3">
         Get 1 treasure chest for every purchase of 10$
       </p>
-
-      <div className="grid grid-cols-2">
-        {buyPacakageData?.map((item) => (
-          <Card
-            key={item.id}
-            className="w-auto max-w-52 m-2 bg-[rgb(var(--lb-blue-900))] text-white border-none"
-          >
-            <CardHeader className="flex flex-row items-center m-0 p-0 bg-blue-950 rounded-t-lg">
-              <Image src={usd} alt="usd image" className="w-5 h-5 m-2" />
-              <p className="text-sm"> {`${item.scCoin} Free ss Cash`}</p>
-            </CardHeader>
-            <CardContent className="m-0 p-0">
-              <Image
-                // src={item.imageUrl}
-                src={coins}
-                alt="glod coin image"
-                // width={200}
-                // height={200}
-                className="my-1 mx-auto h-14 w-14"
-              />
-              <p className="text-white font-bold text-center text-sm">
-                {item.gcCoin}
-              </p>
-              <p className="text-white font-bold text-center text-sm">
-                Gold Coins
-              </p>
-            </CardContent>
-            <CardFooter className="m-0 p-0">
-              <Button className="bg-green-300 hover:bg-green-400 w-screen m-3">
-                <span className="text-black font-bold">{`$${item.amount}`}</span>
-              </Button>
-            </CardFooter>
-          </Card>
-        ))}
-      </div>
+      {isEmpty(buyPacakageData) && !buyPacakageLoading ? (
+        <CustomNoDataFound />
+      ) : buyPacakageLoading ? (
+        renderLoading()
+      ) : (
+        <div className="grid grid-cols-2">
+          {buyPacakageData?.map((item) => (
+            <Card
+              key={item.id}
+              className="w-auto max-w-52 m-2 bg-[rgb(var(--lb-blue-900))] text-white border-none"
+            >
+              <CardHeader className="flex flex-row items-center m-0 p-0 bg-blue-950 rounded-t-lg">
+                <Image src={usd} alt="usd image" className="w-5 h-5 m-2" />
+                <p className="text-sm"> {`${item.scCoin} Free ss Cash`}</p>
+              </CardHeader>
+              <CardContent className="m-0 p-0">
+                <Image
+                  // src={item.imageUrl}
+                  src={coins}
+                  alt="glod coin image"
+                  // width={200}
+                  // height={200}
+                  className="my-1 mx-auto h-14 w-14"
+                />
+                <p className="text-white font-bold text-center text-sm">
+                  {item.gcCoin}
+                </p>
+                <p className="text-white font-bold text-center text-sm">
+                  Gold Coins
+                </p>
+              </CardContent>
+              <CardFooter className="m-0 p-0">
+                <Button className="bg-green-300 hover:bg-green-400 w-screen m-3">
+                  <span className="text-black font-bold">{`$${item.amount}`}</span>
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      )}
       <p className="text-gray-400 text-center">
         Maximum puchase of $9000 USD per day
       </p>

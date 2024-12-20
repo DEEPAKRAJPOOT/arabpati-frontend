@@ -101,8 +101,8 @@ function useCasinoSection() {
   const handleFavoriteGame = (gameId, isFav) => {
     handleFav({ gameId, isFav });
   };
-  const clickHandler = ({categoryName,categoryId}) => {
-    router.push(`/category/${categoryName}?id=${categoryId}`);
+  const clickHandler = ({categoryId}) => {
+    router.push(`/category/${categoryId}`);
   };
   return {
     emblaRef,

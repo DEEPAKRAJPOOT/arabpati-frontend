@@ -7,9 +7,16 @@ import { isEmpty } from '@/lib/utils';
 import useProvider from '../hooks/useProvider';
 import useProviderGames from '../hooks/useProviderGames';
 import PaginationSection from '@/common/components/pagination-section';
+import CustomSelect from '@/common/components/custom-select';
 // import ProviderTable from './provider-table';
 const Provider = () => {
-  const { providerLoading, providerData } = useProvider();
+  const {
+    providerLoading,
+    providerData,
+    categoryOptions,
+    handleCategoryChange,
+    categoryId,
+  } = useProvider();
   const {
     formateData,
     gameLoading,
@@ -17,7 +24,7 @@ const Provider = () => {
     limit,
     totalCount,
     setLimit,
-  } = useProviderGames();
+  } = useProviderGames({ categoryId });
   const loading = gameLoading || providerLoading;
 
   const renderLoading = () => {
@@ -41,11 +48,18 @@ const Provider = () => {
           className="h-20 w-30 mx-8"
         />
       </div>
+      <div className="pl-[4%] pr-[4%] mt-4 mb-4">
+        <div className="font-bold text-white flex items-center gap-4">
+          {/* Filter By Category */}
+          <CustomSelect
+            options={categoryOptions}
+            onValueChange={handleCategoryChange}
+          />
+        </div>
+      </div>
       <div className="px-[3vw] mb-3">
         {isEmpty(formateData) && !loading ? (
           <CustomNoDataFound />
-        ) : loading ? (
-          renderLoading()
         ) : (
           <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
             <div className="flex w-full flex-wrap gap-2 sm:gap-3">
@@ -66,6 +80,8 @@ const Provider = () => {
               limit={limit}
               totalCount={totalCount}
               setLimit={setLimit}
+              loading={loading}
+              renderLoading={renderLoading}
             />
           </div>
         )}

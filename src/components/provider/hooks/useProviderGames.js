@@ -5,7 +5,7 @@ import { useStateContext } from '@/store';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-const useProviderGames = () => {
+const useProviderGames = ({ categoryId }) => {
   const [gameData, setGameData] = useState([]);
   const [gameLoading, setGameLoading] = useState(false);
   const [gameError, setGameError] = useState(null);
@@ -20,7 +20,18 @@ const useProviderGames = () => {
     state: { user },
   } = useStateContext();
 
-  const payload = { limit: limit, pageNo: pageNo, provider };
+  // let payload;
+  // if (categoryId) {
+  //   payload = { limit: limit, pageNo: pageNo, category: categoryId, provider };
+  // } else {
+  //   payload = { limit: limit, pageNo: pageNo, provider };
+  // }
+  const payload = {
+    limit,
+    pageNo,
+    provider,
+    category: categoryId ? categoryId : '',
+  };
 
   const getGames = async () => {
     setGameLoading(true);
@@ -38,7 +49,7 @@ const useProviderGames = () => {
 
   useEffect(() => {
     getGames();
-  }, [provider, favSucess, limit, pageNo]);
+  }, [provider, favSucess, limit, pageNo, categoryId]);
 
   const handleFav = async ({ gameId, isFav }) => {
     if (isFav) {

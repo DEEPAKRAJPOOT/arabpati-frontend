@@ -16,7 +16,7 @@ const Tab = () => {
   return (
     <div className="flex justify-center items-center flex-col w-full">
       <Tabs options={options} active={active} setActive={setActive} />
-      {Components ? <Components /> : null}
+      {Components ?<div className="w-full min-h-[300px]"> <Components /></div> : null}
     </div>
   );
 };

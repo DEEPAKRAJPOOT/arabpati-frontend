@@ -1,17 +1,24 @@
 'use client';
 import Card from '@/common/components/custom-card/component';
-import React from 'react';
 import useFavourite from '../hooks/useFavourite';
 // import { CASINO_TEMP_FAV_IMAGES } from '../constants';
-import Image from 'next/image';
 import { favouriteImg } from '@/assets/png';
+import Image from 'next/image';
 // import BetsTable from '@/common/components/bets-table/components';
 import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
+import PaginationSection from '@/common/components/pagination-section';
 import { isEmpty } from '@/lib/utils';
 
 const Favourites = () => {
-  const { t, data, loading, handleFavoriteGame } = useFavourite();
-  if (loading) return <CustomCardSkeleton rows={8} />;
+  const { t, data, loading, handleFavoriteGame,limit,setLimit, totalCount} = useFavourite();
+   const renderLoading = () => {
+      return (
+        <>
+          <CustomCardSkeleton />
+          {/* <CustomTableSkeleton /> */}
+        </>
+      );
+    };
   return (
     <div className="bg-[hsl(var(--main-background))] pt-[0vw]">
       <div className=" h-20 flex  justify-between items-center bg-[hsl(var(--lb-purple-950))] my-6">
@@ -54,6 +61,13 @@ const Favourites = () => {
                 />
               ))}
             </div>
+            <PaginationSection
+              limit={limit}
+              totalCount={totalCount}
+              setLimit={setLimit}
+              loading={loading}
+              renderLoading={renderLoading}
+            />
           </div>
         )}
         <div className="my-6">{/* <BetsTable /> */}</div>

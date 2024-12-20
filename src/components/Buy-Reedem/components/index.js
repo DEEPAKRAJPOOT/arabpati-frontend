@@ -35,7 +35,7 @@ const BuyReedem = ({ isOpen, handleClick, buttonType }) => {
       {!showTransactions && (
         <Dialog open={isOpen} onOpenChange={handleClick}>
           <DialogContent className="max-w-lg mx-auto mb-6 rounded-lg shadow-lg border-none">
-            <DialogHeader className="flex flex-row justify-between">
+            <DialogHeader className="flex flex-row justify-between max-h-10">
               <div className="flex justify-center items-center space-x-2">
                 <Image src={storeIcon} alt="store image" />
                 <DialogTitle className="text-white">Store</DialogTitle>
@@ -51,13 +51,13 @@ const BuyReedem = ({ isOpen, handleClick, buttonType }) => {
                   src={cross}
                   alt="close icon"
                   onClick={handleClick}
-                  className="invert hover:bg-gray-500 rounded-xl"
+                  className="invert hover:bg-gray-500 rounded-3xl"
                 />
               </div>
             </DialogHeader>
             <div
               style={{
-                maxHeight: '24rem',
+                maxHeight: '25rem',
                 overflowY: 'auto',
                 scrollbarWidth: 'none',
                 msOverflowStyle: 'none',

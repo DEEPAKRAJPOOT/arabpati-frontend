@@ -40,8 +40,6 @@ const Category = () => {
       <div className="px-[3vw] mb-3">
         {isEmpty(formateData[0]) && !loading ? (
           <CustomNoDataFound />
-        ) : loading ? (
-          renderLoading()
         ) : (
           <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
             <div className="flex w-full flex-wrap gap-2 sm:gap-3 ">
@@ -62,6 +60,8 @@ const Category = () => {
               limit={limit}
               totalCount={totalCount}
               setLimit={setLimit}
+              loading={loading}
+              renderLoading={renderLoading}
             />
           </div>
         )}

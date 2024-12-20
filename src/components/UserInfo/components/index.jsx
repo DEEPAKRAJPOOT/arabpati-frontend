@@ -19,7 +19,7 @@ import useUserInfo from '../hooks/useUserInfo';
 
 const UserInfo = ({ isOpen, handleClick }) => {
   const { userData, handleClickEdit } = useUserInfo();
-  const { userId, username, profileImage } = userData;
+  const { username, profileImage } = userData;
   return (
     <Dialog open={isOpen} onOpenChange={handleClick}>
       <DialogContent className="w-full max-w-lg p-6 rounded-md border-none">
@@ -38,7 +38,7 @@ const UserInfo = ({ isOpen, handleClick }) => {
         </DialogHeader>
 
         <div className="flex  items-center space-x-2">
-          <div className="w-20 h-20 rounded-full overflow-hidden">
+          <div className="w-20 h-20 rounded-full ">
             {/* <Image
               src={ profileImage||headPortrait }
               alt="User Avatar"
@@ -64,7 +64,10 @@ const UserInfo = ({ isOpen, handleClick }) => {
                 {username || 'user Name'}
               </h2>
               <p className="text-sm text-white text-center bg-[rgb(var(--lb-blue-900))] py-1 px-2 rounded-2xl font-bold">
-                Level: <span className="text-white">{userId}</span>
+                Level:{' '}
+                <span className="text-white">
+                  {userData?.userDetails?.VipTier?.level}
+                </span>
               </p>
             </div>
             <div className="flex gap-2">
