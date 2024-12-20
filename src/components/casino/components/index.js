@@ -74,7 +74,7 @@ const Casino = () => {
           </div>
         </div>
       </div>
-      <div className="px-[3vw] mb-3">
+      <div className="px-[1vw] mb-3">
         {isEmpty(formateData) && !loading ? (
           <CustomNoDataFound />
         ) : (

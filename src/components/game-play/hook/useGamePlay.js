@@ -23,7 +23,7 @@ const useGamePlay = () => {
       setIsLoading(true);
       const payload = {
         gameId,
-        coinType: selectedCoin,
+        coinType: selectedCoin === 'gold' ? 'GC' : 'SC',
         isDemo: isDemo,
       };
       const response = await getGamePlay(payload);

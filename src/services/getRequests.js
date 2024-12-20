@@ -57,6 +57,3 @@ export const getTickets = (payload) =>
 
 export const getTicketsMessage = (payload) =>
   getRequest(`${API_URL}/ticket/message`, payload);
-
-export const getGamedetails = (payload) =>
-  getRequest(`${API_URL}/casino/play-game`, payload);

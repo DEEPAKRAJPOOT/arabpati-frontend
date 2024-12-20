@@ -37,7 +37,7 @@ const Category = () => {
           className="h-20 w-30 mx-8"
         />
       </div>
-      <div className="px-[3vw] mb-3">
+      <div className="px-[1vw] mb-3">
         {isEmpty(formateData[0]) && !loading ? (
           <CustomNoDataFound />
         ) : (
