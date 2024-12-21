@@ -13,7 +13,7 @@ const GamePlay = () => {
       <div className="relative h-[72vh] md:h-[83vh] w-full bg-gray-800">
         <iframe
           sandbox="allow-same-origin allow-scripts"
-          referrerPolicy="no-referrer|no-referrer-when-downgrade|origin"
+          // referrerPolicy="no-referrer|no-referrer-when-downgrade|origin"
           ref={gamePlayRef}
           src={gamePlayUrl}
           title="game-play"
