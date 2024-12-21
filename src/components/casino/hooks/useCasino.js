@@ -4,15 +4,21 @@ import { addFav } from '@/services/postRequest';
 import { useStateContext } from '@/store';
 import { useEffect, useState } from 'react';
 
-const useCasino = ({ providerId, categoryId }) => {
+const useCasino = ({
+  providerId,
+  categoryId,
+  limit,
+  setLimit
+}) => {
   const [gameData, setGameData] = useState([]);
   const [gameLoading, setGameLoading] = useState(false);
   const [gameError, setGameError] = useState(null);
   const [pageNo, setPageNo] = useState(1);
-  const [limit, setLimit] = useState(10);
   // const searchParams = useSearchParams();
   const [favSucess, setFavSucess] = useState(false);
   const [totalCount, setTotalCount] = useState(null);
+  const [isLoadMore, setIsLoadMore] = useState(false);
+
   const {
     state: { user },
   } = useStateContext();
@@ -20,13 +26,14 @@ const useCasino = ({ providerId, categoryId }) => {
   const payload = {
     limit,
     pageNo,
-    provider: providerId ? providerId : '',
-    category: categoryId ? categoryId : '',
+    provider: providerId && providerId !== 'all' ? providerId : '',
+    category: categoryId && categoryId !== 'all' ? categoryId : '',
   };
 
   const getGames = async () => {
     setGameLoading(true);
     setGameError(null);
+    if (!isLoadMore) setGameData([]);
     try {
       const response = await getAllGames(payload);
       setGameData(response?.data?.categoryGames?.rows);
@@ -36,12 +43,15 @@ const useCasino = ({ providerId, categoryId }) => {
       setGameError(err.message);
     } finally {
       setGameLoading(false);
+      setIsLoadMore(false);
     }
   };
 
-  useEffect(() => {
-    getGames();
-  }, [favSucess, pageNo, limit, providerId, categoryId]);
+  const onLoadMore = (page) => {
+    setLimit(page);
+    setIsLoadMore(true);
+  };
+
 
   const handleFav = async ({ gameId, isFav }) => {
     if (isFav) {
@@ -67,15 +77,20 @@ const useCasino = ({ providerId, categoryId }) => {
     handleFav({ gameId, isFav });
   };
 
+
+  useEffect(() => {
+    getGames();
+  }, [favSucess, pageNo, limit, providerId, categoryId]);
+
+
   return {
     formateData: gameData,
     gameError,
     gameLoading,
     setPageNo,
-    setLimit,
     handleFavoriteGame,
-    limit,
     totalCount,
+    onLoadMore
   };
 };
 

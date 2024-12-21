@@ -2,7 +2,7 @@
 import Card from '@/common/components/custom-card/component';
 import useFavourite from '../hooks/useFavourite';
 // import { CASINO_TEMP_FAV_IMAGES } from '../constants';
-import { favouriteImg } from '@/assets/png';
+import { favouriteImg, noDataFound } from '@/assets/png';
 import Image from 'next/image';
 // import BetsTable from '@/common/components/bets-table/components';
 import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
@@ -10,15 +10,15 @@ import PaginationSection from '@/common/components/pagination-section';
 import { isEmpty } from '@/lib/utils';
 
 const Favourites = () => {
-  const { t, data, loading, handleFavoriteGame,limit,setLimit, totalCount} = useFavourite();
-   const renderLoading = () => {
-      return (
-        <>
-          <CustomCardSkeleton />
-          {/* <CustomTableSkeleton /> */}
-        </>
-      );
-    };
+  const { t, data, loading, handleFavoriteGame, limit, setLimit, totalCount } = useFavourite();
+  const renderLoading = () => {
+    return (
+      <>
+        <CustomCardSkeleton />
+        {/* <CustomTableSkeleton /> */}
+      </>
+    );
+  };
   return (
     <div className="bg-[hsl(var(--main-background))] pt-[0vw]">
       <div className=" h-20 flex  justify-between items-center bg-[hsl(var(--lb-purple-950))] my-6">
@@ -37,8 +37,16 @@ const Favourites = () => {
       </div> */}
       <div className="px-[3vw]">
         {isEmpty(data) ? (
-          <div className="text-gray-500 text-center p-5 mx-auto flex  items-center justify-center h-[300px]">
-            No favourites yet, use the ❤️ to favourite games.
+          <div className="text-gray-500 text-center  p-10 mx-auto flex  items-center justify-center h-[400px] m-6">
+            <div>
+              <Image
+                src={noDataFound}
+                alt="No data found"
+                className="h-60 w-60 mx-8"
+
+              />
+              <div>No favourites yet, use the ❤️ to favourite games.</div>
+            </div>
           </div>
         ) : (
           <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">

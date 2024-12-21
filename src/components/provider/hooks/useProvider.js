@@ -1,3 +1,4 @@
+import { useIsMobile } from '@/hooks/use-mobile';
 import { getCategoryList, getProviderList } from '@/services/getRequests';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -8,6 +9,9 @@ const useProvider = () => {
   const [providerError, setProviderError] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [categoryOptions, setCategoryOptions] = useState([]);
+  const isMobile = useIsMobile();
+  const defaultLimit = isMobile ? 9 : 10;
+  const [limit, setLimit] = useState(defaultLimit);
 
   const params = useParams();
   const providerId = params.id;
@@ -32,8 +36,10 @@ const useProvider = () => {
   useEffect(() => {
     getProviderGamesList();
   }, []);
+
   const handleCategoryChange = (value) => {
     setSelectedCategory(value);
+    setLimit(defaultLimit);
   };
   const getCategoryGames = async () => {
     setProviderLoading(true);
@@ -45,7 +51,7 @@ const useProvider = () => {
           value: item?.id,
         }))
         .filter((option) => option.label && option.value);
-      setCategoryOptions(options);
+      setCategoryOptions([{ label: 'All', value: 'all' }, ...options]);
     } catch (err) {
       console.log(err.message);
     } finally {
@@ -56,6 +62,11 @@ const useProvider = () => {
     getProviderGamesList();
     getCategoryGames();
   }, []);
+
+  useEffect(() => {
+    setLimit(defaultLimit);
+  }, [isMobile]);
+
   return {
     providerLoading,
     providerError,
@@ -64,6 +75,9 @@ const useProvider = () => {
     categoryOptions,
     handleCategoryChange,
     categoryId: selectedCategory,
+    limit,
+    setLimit,
+    defaultLimit
   };
 };
 

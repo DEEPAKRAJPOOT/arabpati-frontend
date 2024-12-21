@@ -1,6 +1,7 @@
+'use client';
 /* eslint-disable no-undef */
 import { Button } from '@/components/ui/button';
-
+import { useIsMobile } from '@/hooks/use-mobile';
 const PaginationSection = ({
   limit,
   totalCount,
@@ -8,13 +9,16 @@ const PaginationSection = ({
   loading,
   renderLoading,
 }) => {
+  const isMobile = useIsMobile();
+  const defaultLimit = isMobile ? 9 : 10;
+
   const onShowMore = () => {
     const remaining = totalCount - limit;
 
     if (limit >= totalCount) {
-      setLimit(10);
+      setLimit(defaultLimit);
     } else {
-      setLimit(limit + (remaining < 10 ? remaining : 10));
+      setLimit(limit + (remaining < defaultLimit ? remaining : defaultLimit));
     }
     // window.scrollTo({ top: 0, behavior: 'smooth' });
   };

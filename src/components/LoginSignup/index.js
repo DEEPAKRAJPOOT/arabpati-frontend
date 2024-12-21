@@ -26,12 +26,12 @@ const LoginSignup = () => {
         <Dialog open={open} onOpenChange={handleOpenChange} modal className="w-full">
             <DialogContent
                 onPointerDownOutside={(e) => e.preventDefault()}
-                className="p-2 border-radius-0 gap-0 w-full sm:w-[680px] flex border-none"
+                className="p-2 border-radius-0 gap-0 w-full sm:w-[700px] flex border-none"
             >
                 <DialogTitle />
                 <DialogHeader className="w-full">
                     <div className="flex w-full">
-                        <Tabs defaultValue="siguUp" className="w-full sm:w-[400px]">
+                        <Tabs defaultValue="siguUp" className="w-full sm:w-[400px] p-2">
                             <TabsList className="bg-dark-blue w-full text-gray-400">
                                 <TabsTrigger
                                     className="w-1/2 py-2 text-center font-semibold focus:outline-none aria-selected:text-white aria-selected:text-[22px] aria-selected:border-b-2 aria-selected:border-green-500"
@@ -48,10 +48,10 @@ const LoginSignup = () => {
                                     Sign In
                                 </TabsTrigger>
                             </TabsList>
-                            <TabsContent value="siguUp" className="h-full mt-6">
+                            <TabsContent value="siguUp" className="h-full mt-6 pl-4 pr-3">
                                 <UserForm controls={SIGNIN} isSignUp={true} setOpen={setOpen} />
                             </TabsContent>
-                            <TabsContent value="signIn" className="h-full mt-6">
+                            <TabsContent value="signIn" className="h-full mt-6 pl-4 pr-3">
                                 <UserForm controls={SIGNUP} setOpen={setOpen} />
                             </TabsContent>
                         </Tabs>

@@ -9,7 +9,7 @@ import Image from 'next/image';
 import React from 'react';
 import Tab from './tab';
 
-const Transactions = ({ isOpen, handleClick, buttonType='buy' }) => {
+const Transactions = ({ isOpen, handleClick, buttonType = 'buy' }) => {
   return (
     <Dialog open={isOpen} onOpenChange={handleClick} className="">
       <DialogContent className="max-w-[500] max-h-[413] mx-auto mb-6 rounded-lg shadow-lg border-none">

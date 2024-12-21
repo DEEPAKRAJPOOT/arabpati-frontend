@@ -1,3 +1,8 @@
+
+const ACTION_TYPE_MAPPING = {
+  casino_bet: 'Bet',
+  casino_win: 'Win'
+};
 const Table = ({ controls = [], data = [] }) => {
   const getStatusClass = (status) => {
     switch (status) {
@@ -9,6 +14,18 @@ const Table = ({ controls = [], data = [] }) => {
         return 'text-red-500';
       default:
         return 'text-gray-500';
+    }
+  };
+
+  const renderValue = (item, value) => {
+    const { formatType } = item || {};
+    switch (formatType) {
+      case 'date':
+        return new Date(value)?.toLocaleDateString('en-US');
+      case 'actionType':
+        return ACTION_TYPE_MAPPING?.[value];
+      default:
+        return value;
     }
   };
 
@@ -37,24 +54,22 @@ const Table = ({ controls = [], data = [] }) => {
           {data.map((row, rowIndex) => (
             <tr
               key={rowIndex}
-              className={`${
-                rowIndex % 2 === 0
-                  ? 'bg-[hsl(var(--side-bar-card))]'
-                  : 'bg-[rgb(var(--lb-blue-900))]'
-              }`}
+              className={`${rowIndex % 2 === 0
+                ? 'bg-[hsl(var(--side-bar-card))]'
+                : 'bg-[rgb(var(--lb-blue-900))]'
+                }`}
             >
               {controls.map((item, colIndex) => {
                 const value = row[item.value];
                 return (
                   <td
                     key={colIndex}
-                    className={`px-4 py-3 text-sm text-center whitespace-nowrap ${
-                      item?.value === 'status'
-                        ? getStatusClass(value)
-                        : 'text-gray-200'
-                    }`}
+                    className={`px-4 py-3 text-sm text-center whitespace-nowrap ${item?.value === 'status'
+                      ? getStatusClass(value)
+                      : 'text-gray-200'
+                      }`}
                   >
-                    {value}
+                    {renderValue(item, value)}
                   </td>
                 );
               })}

@@ -33,7 +33,7 @@ function ProfileSection() {
         {PROFILE_ITEMS.map((item) => {
           return (
             <DropdownMenuItem
-              className="text-white"
+              className="text-white cursor-pointer"
               onClick={() => handleProfileSection(item.value, item?.button)}
               key={item.value}
             >

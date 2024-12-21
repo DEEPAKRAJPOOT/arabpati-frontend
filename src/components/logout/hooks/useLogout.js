@@ -1,12 +1,14 @@
 'use client';
 import { removeLoginToken } from '@/services/storageUtils';
 import { useStateContext } from '@/store';
-
+import { useRouter } from 'next/navigation';
 const useLogout = ({ handleClick }) => {
+  const router = useRouter();
   const {
     state: { user },
   } = useStateContext();
-  const onClickLogout = () => {
+  const onClickLogout = async () => {
+    await router.push('/');
     removeLoginToken();
     handleClick();
   };

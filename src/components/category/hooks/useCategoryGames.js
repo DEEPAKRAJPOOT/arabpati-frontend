@@ -1,3 +1,4 @@
+import { useIsMobile } from '@/hooks/use-mobile';
 import { removeFav } from '@/services/deleteRequest';
 import { getAllGames } from '@/services/getRequests';
 import { addFav } from '@/services/postRequest';
@@ -13,10 +14,13 @@ const useProviderGames = () => {
   const [limit, setLimit] = useState(10);
   const [favSucess, setFavSucess] = useState(false);
   const [totalCount, setTotalCount] = useState(null);
+  const isMobile = useIsMobile();
+  const defaultLimit = isMobile ? 9 : 10;
   const params = useParams();
 
   const searchParams = useSearchParams();
   const id = searchParams.get('id');
+
   const {
     state: { user },
   } = useStateContext();
@@ -40,7 +44,7 @@ const useProviderGames = () => {
 
   useEffect(() => {
     getGames();
-  }, [favSucess,pageNo,limit]);
+  }, [favSucess, pageNo, limit]);
 
   const handleFav = async ({ gameId, isFav }) => {
     if (isFav) {
@@ -66,6 +70,10 @@ const useProviderGames = () => {
     handleFav({ gameId, isFav });
   };
 
+  useEffect(() => {
+    setLimit(defaultLimit);
+  }, [isMobile]);
+
   return {
     formateData: gameData,
     gameError,
@@ -76,6 +84,7 @@ const useProviderGames = () => {
     pageNo,
     limit,
     totalCount,
+    defaultLimit
   };
 };
 

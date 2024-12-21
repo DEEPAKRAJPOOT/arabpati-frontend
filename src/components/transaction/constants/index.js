@@ -76,15 +76,16 @@ export const REDEEM_TABLE_CONFIG = [
 
 export const TRANSACTION_TABLE_CONFIG = [
   {
-    label: 'Transaction Id',
+    label: 'ID',
     value: 'transaction_id',
   },
   {
     label: 'Created At',
     value: 'created_at',
+    formatType: 'date'
   },
   {
-    label: 'purpose',
+    label: 'Purpose',
     value: 'purpose',
   },
   {
@@ -96,10 +97,12 @@ export const TRANSACTION_TABLE_CONFIG = [
     value: 'sccoins',
   },
 ];
+
 export const CASINO_TABLE_CONFIG = [
   {
-    label: 'Action Type',
+    label: 'Action',
     value: 'action_type',
+    formatType: 'actionType'
   },
   {
     label: 'Game Id',
@@ -110,12 +113,14 @@ export const CASINO_TABLE_CONFIG = [
     value: 'casino_game_name',
   },
   {
-    label: 'Transaction Id',
+    label: 'ID',
     value: 'casino_transaction_id',
   },
   {
     label: 'Created At',
     value: 'created_at',
+    formatType: 'date'
+
   },
   {
     label: 'GC Coin',

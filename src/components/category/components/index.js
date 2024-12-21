@@ -16,13 +16,14 @@ const Category = () => {
     limit,
     totalCount,
     setLimit,
+    defaultLimit
   } = useCategoryGames();
   const loading = gameLoading || providerLoading;
 
   const renderLoading = () => {
     return (
       <>
-        <CustomCardSkeleton />
+        <CustomCardSkeleton rows={defaultLimit} />
         {/* <CustomTableSkeleton /> */}
       </>
     );
@@ -42,7 +43,7 @@ const Category = () => {
           <CustomNoDataFound />
         ) : (
           <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
-            <div className="flex w-full flex-wrap gap-2 sm:gap-3 ">
+            <div className="flex w-full flex-wrap gap-2 sm:gap-3 mx-auto w-[96%] sm:w-[95%]">
               {formateData?.map((game) => (
                 <Card
                   key={game.id}

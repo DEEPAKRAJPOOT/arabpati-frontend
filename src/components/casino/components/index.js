@@ -18,23 +18,30 @@ const Casino = () => {
     categoryId,
     categoryOptions,
     handleCategoryChange,
+    limit,
+    setLimit,
+    defaultLimit
   } = useProvider();
 
   const {
     formateData,
     gameLoading,
     handleFavoriteGame,
+    totalCount,
+    onLoadMore,
+  } = useCasino({
+    providerId,
+    categoryId,
     limit,
     setLimit,
-    totalCount,
-  } = useCasino({ providerId, categoryId });
+  });
 
   const loading = gameLoading || providerLoading;
 
   const renderLoading = () => {
     return (
       <>
-        <CustomCardSkeleton />
+        <CustomCardSkeleton rows={defaultLimit} />
         {/* <CustomTableSkeleton /> */}
       </>
     );
@@ -78,8 +85,8 @@ const Casino = () => {
         {isEmpty(formateData) && !loading ? (
           <CustomNoDataFound />
         ) : (
-          <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
-            <div className="flex w-full flex-wrap gap-2 sm:gap-3">
+          <div className="overflow-hidden mx-auto w-[93%] sm:w-[95%]">
+            <div className="flex w-full flex-wrap gap-2 sm:gap-3 mx-auto w-[94%] sm:w-[95%]">
               {formateData?.map((game) => (
                 <Card
                   key={game.id}
@@ -96,7 +103,7 @@ const Casino = () => {
             <PaginationSection
               limit={limit}
               totalCount={totalCount}
-              setLimit={setLimit}
+              setLimit={onLoadMore}
               loading={loading}
               renderLoading={renderLoading}
             />

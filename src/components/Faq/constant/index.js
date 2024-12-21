@@ -39,7 +39,7 @@ export const FAQ_MAPPING = [
           list: [
             {
               point:
-                'To Participate, you must have an active ArabpatiAccount. To enter the Luckybird, a Participant must access Luckybird.io and sign in to their Account',
+                'To Participate, you must have an active ArabpatiAccount. To enter the Luckybird, a Participant must access Orion stars and sign in to their Account',
               subPoint: [],
             },
             {
@@ -175,7 +175,7 @@ export const FAQ_MAPPING = [
             {
               question: "Why can't I log in?",
               answer:
-                'First make sure you are on https://luckybird.io and using the correct email and password, try closing the tab or tabs that you are playing on and clearing your cache. Also make sure you’re on the latest version of the web browser you are using (Chrome, Edge, Safari, etc.). If the issue persists, then contact us and provide as much information as possible so that we can help quickly and efficiently',
+                'First make sure you are on Orion stars and using the correct email and password, try closing the tab or tabs that you are playing on and clearing your cache. Also make sure you’re on the latest version of the web browser you are using (Chrome, Edge, Safari, etc.). If the issue persists, then contact us and provide as much information as possible so that we can help quickly and efficiently',
             },
             {
               question: 'The games keep freezing.',

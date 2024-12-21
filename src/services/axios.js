@@ -26,6 +26,7 @@ const makeRequest = async (url, method, data = {}, config = {}, params = {}) => 
   const headers = {
     'Content-Type': 'application/json',
     'ngrok-skip-browser-warning': '1',
+    'Authorization': `Bearer ${getAccessToken()}`,
     ...config,
   };
 

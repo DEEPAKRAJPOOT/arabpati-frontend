@@ -16,21 +16,27 @@ const Provider = () => {
     categoryOptions,
     handleCategoryChange,
     categoryId,
+    limit,
+    setLimit,
+    defaultLimit
   } = useProvider();
   const {
     formateData,
     gameLoading,
     handleFavoriteGame,
-    limit,
     totalCount,
+    onLoadMore
+  } = useProviderGames({
+    categoryId,
+    limit,
     setLimit,
-  } = useProviderGames({ categoryId });
+  });
   const loading = gameLoading || providerLoading;
 
   const renderLoading = () => {
     return (
       <>
-        <CustomCardSkeleton />
+        <CustomCardSkeleton rows={defaultLimit} />
         {/* <CustomTableSkeleton /> */}
       </>
     );
@@ -62,7 +68,7 @@ const Provider = () => {
           <CustomNoDataFound />
         ) : (
           <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
-            <div className="flex w-full flex-wrap gap-2 sm:gap-3">
+            <div className="flex w-full flex-wrap gap-2 sm:gap-3 mx-auto w-[96%] sm:w-[95%]">
               {formateData?.map((game) => (
                 <Card
                   key={game.id}
@@ -79,7 +85,7 @@ const Provider = () => {
             <PaginationSection
               limit={limit}
               totalCount={totalCount}
-              setLimit={setLimit}
+              setLimit={onLoadMore}
               loading={loading}
               renderLoading={renderLoading}
             />

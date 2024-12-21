@@ -1,4 +1,5 @@
 // import { favourite } from '@/assets/svg';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { removeFav } from '@/services/deleteRequest';
 import { gamesByCategory } from '@/services/getRequests';
 import { addFav } from '@/services/postRequest';
@@ -13,20 +14,22 @@ function useCasinoSection() {
     align: 'start',
   });
   const [gameData, setGameData] = useState([]);
-  const [gameLoading, setGameLoading] = useState(false);
+  const [gameLoading, setGameLoading] = useState(true);
   const [gameError, setGameError] = useState(null);
   const [pageNo, setPageNo] = useState(1);
   const [limit, setLimit] = useState(10);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
+  const isMobile = useIsMobile();
   // const [isFavPending, setFavPending] = useState(false);
   // const [favError, setFavError] = useState(null);
 
   const [favSucess, setFavSucess] = useState(false);
   const router = useRouter();
   const {
-    state: { user },
+    state: { user, rightPanel },
   } = useStateContext();
+  const defaultLoadingCount = isMobile ? 3 : rightPanel ? 8 : 6;
 
   const getGames = async () => {
     setGameLoading(true);
@@ -101,7 +104,7 @@ function useCasinoSection() {
   const handleFavoriteGame = (gameId, isFav) => {
     handleFav({ gameId, isFav });
   };
-  const clickHandler = ({categoryId}) => {
+  const clickHandler = ({ categoryId }) => {
     router.push(`/category/${categoryId}`);
   };
   return {
@@ -117,6 +120,7 @@ function useCasinoSection() {
     canScrollNext,
     canScrollPrev,
     clickHandler,
+    defaultLoadingCount
     // isFavPending,
     // favError,
   };

@@ -1,7 +1,7 @@
 'use client';
 import style from './style.module.scss';
 import { useIsMobile } from '@/hooks/use-mobile';
-import BetsTable from '@/common/components/bets-table/components';
+// import BetsTable from '@/common/components/bets-table/components';
 
 // const data = [
 //   {
@@ -110,9 +110,9 @@ const Promotions = () => {
         </p>
       </div> */}
 
-      <div className="w-full mb-5">
+      {/* <div className="w-full mb-5">
         <BetsTable />
-      </div>
+      </div> */}
     </div>
   );
 };

@@ -32,7 +32,7 @@ const UserForm = ({ controls, isSignUp = false, setOpen }) => {
                                     {!isCheckbox && (
                                         <label className="text-blue-100 tw-font-bold">{item.label}</label>
                                     )}
-                                    <div className="flex items-center space-x-2">
+                                    <div className="flex items-center space-x-2 mt-2">
                                         <div
                                             className={`${error ? 'border-red-500' : 'border-gray-300'} transition-colors duration-200 ${!isCheckbox ? 'w-full' : 'w-8 h-8'}`}
                                         >
