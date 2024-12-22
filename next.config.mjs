@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
-  swcMinify: true,
+  // swcMinify: true,
   images: {
     domains: ['fungamess.games', 'sweepmobi.s3.us-east-1.amazonaws.com', 'github.com'],
   },

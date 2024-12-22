@@ -1,3 +1,4 @@
+'use client';
 import { getBannersService } from '@/services/getRequests';
 import React, { useCallback, useEffect, useState } from 'react';
 
