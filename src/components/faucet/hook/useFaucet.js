@@ -1,5 +1,5 @@
 'use client';
-import { getFaucetService } from '@/services/getRequests';
+import { getFaucetService } from '../../../services/getRequests';
 import { awailFaucet } from '@/services/postRequest';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
