@@ -15,7 +15,7 @@ const Logout = ({ isOpen, handleClick }) => {
     
     return (
         <Dialog open={isOpen} onOpenChange={handleClick} className="">
-            <DialogContent className="max-w-lg  mx-auto mb-6 rounded-lg shadow-lg border-none">
+            <DialogContent className="max-w-lg min-h-[100] mx-auto mb-6 rounded-lg shadow-lg border-none">
                 <DialogHeader className="flex flex-row justify-between">
                     <div className="flex justify-center items-center space-x-2">
                         <DialogTitle className="text-white text-[18px]">

@@ -88,7 +88,7 @@ const Tab = ({ buttonType }) => {
     <div className="flex justify-center items-center flex-col w-full">
       <Tabs options={options} active={active} setActive={setActive} />
       {Components ? (
-        <div className="w-full min-h-[200px] max-h-[280px]  overflow-scroll">
+        <div className="w-full min-h-[300px] max-h-[380px]">
           <Components
             limit={6}
             loading={loading}

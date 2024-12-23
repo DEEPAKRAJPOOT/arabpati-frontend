@@ -41,7 +41,7 @@ const Faucet = ({ isOpen, handleClick }) => {
     onChange,
     verified,
     error,
-  } = useFaucet();
+  } = useFaucet({handleClick});
 
   // if (loading) return <CustomCardSkeleton rows={1} />;
   return (

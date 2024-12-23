@@ -13,7 +13,7 @@ const Transactions = ({ isOpen, handleClick, buttonType = 'buy' }) => {
   return (
     <Dialog open={isOpen} onOpenChange={handleClick} className="">
       <DialogContent className="max-w-lg max-h-[413] mx-auto mb-6 rounded-lg shadow-lg border-none">
-        <DialogHeader className="flex flex-row justify-between">
+        <DialogHeader className="flex flex-row justify-between max-h-10">
           <div className="flex justify-center items-center space-x-2">
             <Image
               src={transactions}

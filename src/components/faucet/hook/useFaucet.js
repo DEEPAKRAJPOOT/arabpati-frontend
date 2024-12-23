@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-const useFaucet = () => {
+const useFaucet = ({ handleClick }) => {
   const { t } = useTranslation();
   const { control, handleSubmit } = useForm({
     mode: 'onBlur',
@@ -55,6 +55,7 @@ const useFaucet = () => {
       setStatus('success');
       setShowToast(true);
       setIsFaucetClaimed(true);
+      handleClick();
     } catch (apiError) {
       setMessage(apiError.message || 'Something went wrong!');
       setStatus('error');

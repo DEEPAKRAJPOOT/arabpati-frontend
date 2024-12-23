@@ -16,21 +16,21 @@ export const banners = [
     imageUrl: banner3,
     alt: 'image-3',
   },
-  {
-    id: 4,
-    imageUrl: banner1,
-    alt: 'image-4',
-  },
-  {
-    id: 5,
-    imageUrl: banner2,
-    alt: 'image-5',
-  },
-  {
-    id: 6,
-    imageUrl: banner3,
-    alt: 'image-6',
-  },
+  // {
+  //   id: 4,
+  //   imageUrl: banner1,
+  //   alt: 'image-4',
+  // },
+  // {
+  //   id: 5,
+  //   imageUrl: banner2,
+  //   alt: 'image-5',
+  // },
+  // {
+  //   id: 6,
+  //   imageUrl: banner3,
+  //   alt: 'image-6',
+  // },
 ];
 
 export const CASINO_TEMP_IMAGES = [

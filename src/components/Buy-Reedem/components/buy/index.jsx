@@ -1,4 +1,4 @@
-import { storeBanner } from '@/assets/png';
+import { noDataTickit, storeBanner } from '@/assets/png';
 import { coins, usd } from '@/assets/svg';
 import { Button } from '@/components/ui/button';
 import {
@@ -8,12 +8,10 @@ import {
   CardHeader,
 } from '@/components/ui/card';
 import Image from 'next/image';
-import React from 'react';
 // import { BuyList } from '../../constants';
-import useBuy from '../../hooks/useBuy';
-import { isEmpty } from '@/lib/utils';
-import CustomNoDataFound from '@/common/components/custom-noData';
 import CustomCardSkeleton from '@/common/components/custom-card-skeleton';
+import { isEmpty } from '@/lib/utils';
+import useBuy from '../../hooks/useBuy';
 
 const Buy = () => {
   const renderLoading = () => {
@@ -31,12 +29,21 @@ const Buy = () => {
         alt="store banner image"
         className="my-4 w-[95%] mx-auto "
       />
-      <p className="text-green-300 ml-3">{t('treasureChestOffer')}</p>
+      
       {isEmpty(buyPacakageData) && !buyPacakageLoading ? (
-        <CustomNoDataFound />
+        <div className="flex flex-col items-center mt-4 justify-center">
+              <Image
+                src={noDataTickit}
+                alt="No data available"
+                width={140}
+                height={140}
+              />
+              <p className="text-gray-500 mt-2">packages not available</p>
+            </div>
       ) : buyPacakageLoading ? (
         renderLoading()
-      ) : (
+      ) : (<>
+      <p className="text-green-300 ml-3">{t('treasureChestOffer')}</p>
         <div className="grid grid-cols-2">
           {buyPacakageData?.map((item) => (
             <Card
@@ -74,8 +81,8 @@ const Buy = () => {
             </Card>
           ))}
         </div>
+      <p className="text-gray-400 text-center">{t('maxPurchasePerDay')}</p></>
       )}
-      <p className="text-gray-400 text-center">{t('maxPurchasePerDay')}</p>
     </div>
   );
 };
