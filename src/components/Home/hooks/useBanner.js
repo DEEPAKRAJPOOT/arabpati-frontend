@@ -1,6 +1,6 @@
 'use client';
-import { getBannersService } from '../../../services/getRequests';
 import React, { useCallback, useEffect, useState } from 'react';
+import { getBannersService } from '../../../services/getRequests';
 
 function useBanner() {
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -36,13 +36,20 @@ function useBanner() {
     api.on('select', onSelect);
     return () => api.off('select', onSelect);
   }, [api, onSelect]);
+
+  const getItemClassName = (length) => {
+    if (length === 1) return 'basis-full'; 
+    if (length === 2) return 'basis-1/2'; 
+    return 'sm:basis-1/2 md:basis-1/3';
+  };
   return {
     selectedIndex,
     setApi,
     api,
     bannerData,
     bannerError,
-    bannerLoading
+    bannerLoading,
+    getItemClassName,
   };
 }
 

@@ -29,7 +29,7 @@ function useCasinoSection() {
   const {
     state: { user, rightPanel },
   } = useStateContext();
-  const defaultLoadingCount = isMobile ? 3 : rightPanel ? 8 : 6;
+  const defaultLoadingCount = isMobile ? 3 : rightPanel ? 7 : 5;
 
   const getGames = async () => {
     setGameLoading(true);

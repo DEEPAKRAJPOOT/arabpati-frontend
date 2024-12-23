@@ -15,34 +15,31 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { isEmpty } from '@/lib/utils';
 
 const Banner = () => {
-  const { selectedIndex, setApi, api, bannerData,
-    // bannerError, bannerLoading
-  } =
-    useBanner();
+  const { selectedIndex, setApi, api, bannerData,getItemClassName } = useBanner();
   const isMobile = useIsMobile();
   const bannerList = bannerData?.length > 0 ? bannerData : banners;
 
   return (
     <>
-      {isEmpty(!bannerList) && (
+      {!isEmpty(bannerList) && (
         <Carousel className="relative w-full" setApi={setApi}>
-          <CarouselContent className="mx-1 mt-2">
-            {bannerList.map((banner) => (
+          <CarouselContent className="mx-1 mt-2 flex">
+            {bannerList.map((banner, index) => (
               <CarouselItem
-                key={banner.id}
-                className="sm:basis-1/2 md:basis-1/3 p-2 overflow-hidden"
+                key={banner.id || index}
+                className={`${getItemClassName(bannerList.length)} p-2 overflow-hidden`}
               >
                 <Image
                   src={banner.imageUrl}
                   alt="banner"
-                  className="object-cover w-full h-auto rounded-lg"
+                  className="object-fit w-full h-full max-h-[210] rounded-lg"
                 />
               </CarouselItem>
             ))}
           </CarouselContent>
-          {!isMobile && (
+          {!isMobile  && (
             <>
-              <CarouselPrevious className="absolute -left-6 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
+              <CarouselPrevious  className="absolute -left-6 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
               <CarouselNext className="absolute -right-6 top-1/2 transform -translate-y-1/2 bg-transparent opacity-30 hover:opacity-100 hover:bg-transparent" />
             </>
           )}
