@@ -1,12 +1,11 @@
 FROM node:18-alpine as builder
 RUN apk add --no-cache g++ make py3-pip libc6-compat
 WORKDIR /app
-ARG BUILD_COMMAND=build:Dev
 COPY package*.json ./
 RUN npm ci --no-cache
 COPY . .
 RUN rm -rf /app/.git /app/.next/cache
-RUN npm run $BUILD_COMMAND
+RUN npm run build
 
 FROM builder as production
 WORKDIR /app
