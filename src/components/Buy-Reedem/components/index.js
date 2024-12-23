@@ -9,6 +9,7 @@ import Image from 'next/image';
 import React, { useState } from 'react';
 import Tab from './tab';
 import Transactions from '@/components/transaction/components';
+import { useTranslation } from 'react-i18next';
 
 const TAB_LABEL_MAPPING = {
   buy: 'Buy Transaction',
@@ -18,6 +19,7 @@ const TAB_LABEL_MAPPING = {
 };
 
 const BuyReedem = ({ isOpen, handleClick, buttonType }) => {
+  const {t} = useTranslation();
   const [currentTab, setCurrentTab] = useState(buttonType || 'buy');
   const [showTransactions, setShowTransactions] = useState(false);
 
@@ -38,7 +40,7 @@ const BuyReedem = ({ isOpen, handleClick, buttonType }) => {
             <DialogHeader className="flex flex-row justify-between max-h-10">
               <div className="flex justify-center items-center space-x-2">
                 <Image src={storeIcon} alt="store image" />
-                <DialogTitle className="text-white">Store</DialogTitle>
+                <DialogTitle className="text-white">{t('store')}</DialogTitle>
               </div>
               <div className="flex">
                 <p
@@ -63,7 +65,11 @@ const BuyReedem = ({ isOpen, handleClick, buttonType }) => {
                 msOverflowStyle: 'none',
               }}
             >
-              <Tab buttonType={buttonType} onTabChange={setCurrentTab} handleCloseDialog={handleClick} />
+              <Tab
+                buttonType={buttonType}
+                onTabChange={setCurrentTab}
+                handleCloseDialog={handleClick}
+              />
             </div>
           </DialogContent>
         </Dialog>

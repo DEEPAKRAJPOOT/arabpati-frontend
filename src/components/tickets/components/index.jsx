@@ -24,6 +24,7 @@ const Tickets = () => {
     handleTicketMessage,
     isTicketMessageOpen,
     ticketId,
+    t,
   } = useTicket();
 
   return (
@@ -38,12 +39,12 @@ const Tickets = () => {
             className="text-white  flex items-center mx-3 hover:bg-transparent"
           >
             <Image src={chevronLeft} alt="back" />
-            Back
+            {t('back')}
           </button>
         )}
         <div className="flex mx-6">
           <Image src={tickets} alt="tickets" />
-          <h1 className="font-bold text-2xl mx-3">Tickets</h1>
+          <h1 className="font-bold text-2xl mx-3"> {t('tickets')} </h1>
         </div>
         <Image
           src={cross}
@@ -53,7 +54,9 @@ const Tickets = () => {
         />
       </div>
       <div className="w-[95%] mx-auto py-5 bg-[rgb(var(--lb-blue-800))] rounded-sm">
-        <div className={`w-[93%] mx-auto ${isTicketMessageOpen ? '' : 'border border-dotted border-white'}  flex items-center justify-center flex-col pb-3 rounded-sm`}>
+        <div
+          className={`w-[93%] mx-auto ${isTicketMessageOpen ? '' : 'border border-dotted border-white'}  flex items-center justify-center flex-col pb-3 rounded-sm`}
+        >
           {!isTicketMessageOpen ? (
             createTicket ? (
               <CreateTicket handleClick={handleClick} />
@@ -68,17 +71,17 @@ const Tickets = () => {
                       width={180}
                     />
                     <p className="py-2 text-[rgb(var(--lb-blue-200))]">
-                      You don't have any open tickets
+                      {t('youDontHaveOpenTickets')}
                     </p>
                   </div>
                 ) : (
                   <div className="w-[100%] px-2 py-2 mb-2">
                     <div className="flex justify-between border-b border-dotted border-white mb-2 p-3">
                       <div className="font-bold text-base text-[rgb(var(--lb-blue-200))]">
-                        <p>Title</p>
+                        <p>{t('title')}</p>
                       </div>
                       <div className="font-bold text-base text-[rgb(var(--lb-blue-200))]">
-                        <p>Status</p>
+                      <p>{t('status')}</p>
                       </div>
                     </div>
                     {ticketData.map((ticket) => (
@@ -107,7 +110,7 @@ const Tickets = () => {
                   onClick={handleClick}
                   className="bg-green-400 p-5 hover:bg-green-300 cursor-pointer font-bold text-black"
                 >
-                  Create New Ticket
+                {t('createNewTicket')}
                 </Button>
               </>
             )

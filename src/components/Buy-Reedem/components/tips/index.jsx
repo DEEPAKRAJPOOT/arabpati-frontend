@@ -16,7 +16,8 @@ import { Form } from '@/components/ui/form';
 import useTip from '../../hooks/useTip';
 
 const Tips = () => {
-  const { currency, handleSelect, tipCurrencyList, checked, setChecked } = useTip();
+  const { currency, handleSelect, tipCurrencyList, checked, setChecked, t } =
+    useTip();
 
   return (
     <div className="text-white w-full">
@@ -50,7 +51,7 @@ const Tips = () => {
       </div>
       <Form>
         <div className="my-2">
-          <Label className="font-bold">UserName</Label>
+          <Label className="font-bold">{t('userName')}</Label>
           <Input
             type="text"
             placeholder="User Name"
@@ -58,7 +59,7 @@ const Tips = () => {
           />
         </div>
         <div className="my-2">
-          <Label className="font-bold">Tip Amount</Label>
+          <Label className="font-bold">{t('tipAmount')}</Label>
           <div className="relative">
             <Input
               type="text"
@@ -80,15 +81,15 @@ const Tips = () => {
             onCheckedChange={(value) => setChecked(value)}
           />
           <span className={checked ? 'text-green-400' : ''}>
-            Make tip public (will appear on global chat)
+            {t('makeTipPublic')}
           </span>
         </div>
         <Button className="w-full bg-green-400 p-5 hover:bg-green-300 cursor-pointer text-black">
-          Send {currency.name}
+          {t('send')} {currency.name}
         </Button>
       </Form>
       <p className="text-md text-gray-400 text-center mt-2">
-        Your remaining balance must be greater or equal to 20 SC
+        {t('remainingBalanceWarning')}
       </p>
     </div>
   );

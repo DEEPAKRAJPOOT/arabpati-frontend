@@ -2,14 +2,14 @@
 export const SIGNIN = [
     {
         name: 'username',
-        label: 'Email or Username',
+        label: 'Username',
         type: 'input',
         placeholder: 'Username',
         required: 'Please enter a username',
-        pattern: {
-            value: /^[a-zA-Z0-9_]{5,}$/,
-            message: 'Username must be at least 5 characters long'
-        }
+        // pattern: {
+        //     value: /^[a-zA-Z0-9_]{5,}$/,
+        //     message: 'Username must be at least 5 characters long'
+        // }
     },
     {
         name: 'password',
@@ -40,14 +40,14 @@ export const SIGNIN = [
 export const SIGNUP = [
     {
         name: 'username',
-        label: 'Email or Username',
+        label: 'Username',
         type: 'input',
         placeholder: 'Username',
         required: 'Please enter a username',
-        pattern: {
-            value: /^[a-zA-Z0-9_]{5,}$/,
-            message: 'Username must be at least 5 characters long'
-        }
+        // pattern: {
+        //     value: /^[a-zA-Z0-9_]{5,}$/,
+        //     message: 'Username must be at least 5 characters long'
+        // }
     },
     {
         name: 'password',

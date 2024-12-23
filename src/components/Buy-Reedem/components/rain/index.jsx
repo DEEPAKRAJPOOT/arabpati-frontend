@@ -1,6 +1,6 @@
 import {
   chevronDown,
-  // coins, usd 
+  // coins, usd
 } from '@/assets/svg';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,12 +18,21 @@ import useRain from '../../hooks/useRain';
 import { Msg } from '../../constants';
 
 const Rain = () => {
-  const { currency, message, playerType, rainCurrencyList, setMessage, setPlayerType, handleSelect } = useRain();
+  const {
+    currency,
+    message,
+    playerType,
+    rainCurrencyList,
+    setMessage,
+    setPlayerType,
+    handleSelect,
+    t,
+  } = useRain();
   return (
     <div className="text-white my-2 w-full">
       <div className="my-2 ">
         <div className="flex justify-between">
-          <Label>Rain Amount</Label>
+          <Label> {t('rainAmount')} </Label>
 
           <span className="text-gray-400 font-semibold text-sm">
             {currency.range}
@@ -40,13 +49,19 @@ const Rain = () => {
             </DropdownMenuTrigger>
             <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none">
               <DropdownMenuGroup>
-                {rainCurrencyList.map(item => (
-                  <DropdownMenuItem key={item.id} onClick={() => handleSelect(item)}>
-                    <Image src={item.icon} alt={item.name} className="h-4 w-4" />
+                {rainCurrencyList.map((item) => (
+                  <DropdownMenuItem
+                    key={item.id}
+                    onClick={() => handleSelect(item)}
+                  >
+                    <Image
+                      src={item.icon}
+                      alt={item.name}
+                      className="h-4 w-4"
+                    />
                     <span>{item.name}</span>
                   </DropdownMenuItem>
                 ))}
-
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -60,7 +75,7 @@ const Rain = () => {
       </div>
       <div className="my-2 ">
         <div className="flex justify-between">
-          <Label>Player Number</Label>
+          <Label> {t('playerNumber')} </Label>
 
           <span className="text-gray-400 font-semibold text-sm">
             {playerType === 'All' ? '5-50' : '5-10'}
@@ -76,11 +91,11 @@ const Rain = () => {
             </DropdownMenuTrigger>
             <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none">
               <DropdownMenuGroup>
-                <DropdownMenuItem onClick={() => setPlayerType('All')} >
-                  <span>All</span>
+                <DropdownMenuItem onClick={() => setPlayerType('All')}>
+                  <span> {t('all')} </span>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setPlayerType('VIP ONLY')}>
-                  <span>VIP ONLY</span>
+                  <span> {t('vipOnly')}</span>
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
@@ -95,7 +110,7 @@ const Rain = () => {
       </div>
 
       <div className="my-2 flex-col">
-        <Label>Message</Label>
+        <Label> {t('message')}</Label>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <div className="relative">
@@ -113,18 +128,17 @@ const Rain = () => {
           </DropdownMenuTrigger>
           <DropdownMenuContent className="bg-[rgb(var(--lb-blue-400))] p-2 text-white border-none">
             <DropdownMenuGroup>
-              {Msg.map(msg => (
+              {Msg.map((msg) => (
                 <DropdownMenuItem key={msg.id} onClick={() => setMessage(msg)}>
                   <span>{msg.msg}</span>
                 </DropdownMenuItem>
               ))}
-
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
       <Button className="w-full bg-green-400 hover:bg-green-300 p-5 font-bold text-black my-2">
-        Pour Rain
+      {t('pourRain')}
       </Button>
     </div>
   );

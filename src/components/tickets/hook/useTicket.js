@@ -3,6 +3,7 @@ import { getTickets } from '@/services/getRequests';
 import { getAccessToken } from '@/services/storageUtils';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const useTicket = () => {
   const [createTicket, setCreateTicket] = useState(false);
@@ -11,18 +12,18 @@ const useTicket = () => {
   const [ticketData, setTicketData] = useState([]);
   const [dataLoading, setDataLoading] = useState(false);
   const router = useRouter();
+  const { t } = useTranslation();
   const handleClick = () => {
     setCreateTicket((prev) => !prev);
   };
   const handleTicketMessage = (id) => {
     if (id) {
-        setIsTicketMessageOpen(true); 
-        setTicketId(id); 
-      } else {
-        setIsTicketMessageOpen(false); 
-        setTicketId(null); 
-      }
-      
+      setIsTicketMessageOpen(true);
+      setTicketId(id);
+    } else {
+      setIsTicketMessageOpen(false);
+      setTicketId(null);
+    }
   };
   const handleClose = () => {
     router.push('/');
@@ -67,6 +68,7 @@ const useTicket = () => {
     handleTicketMessage,
     ticketId,
     setTicketId,
+    t,
   };
 };
 

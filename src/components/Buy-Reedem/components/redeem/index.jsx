@@ -44,6 +44,7 @@ const Redeem = ({ handleCloseDialog }) => {
     loading,
     isEmailVerified,
     router,
+    t,
   } = useReedem();
   return (
     <div>
@@ -96,10 +97,10 @@ const Redeem = ({ handleCloseDialog }) => {
         <div className="border border-red-500 bg-[rgb(var(--lb-blue-900))] text-white text-center p-3 font-semibold">
           <p className="text-2xl flex justify-center items-center">
             <Image src={warningIcon} alt="warning icon " className="mx-2" />
-            Warning:
+           {t('warning')}:
           </p>
           <p>
-            You Can reedem after &nbsp;
+          {t('redeemAfter')} &nbsp;
             <span
               className="underline cursor-pointer"
               onClick={() => {
@@ -107,9 +108,8 @@ const Redeem = ({ handleCloseDialog }) => {
                 handleCloseDialog();
               }}
             >
-             seeting email
+             {t('settingEmail')}.
             </span>
-            .
           </p>
         </div>
       )}
@@ -119,13 +119,13 @@ const Redeem = ({ handleCloseDialog }) => {
           <div>
             <div className="flex justify-between mb-1">
               <Label className="flex flex-col">
-                Amount To Redeem
-                <span className="text-gray-500 text-xs">(Min 30SC)</span>
+              {t('amountToRedeem')}
+                <span className="text-gray-500 text-xs">  {t('minSC')}</span>
               </Label>
               <div>
                 <Label className="flex flex-col">
                   <p className="flex items-center">
-                    Redeemable
+                  {t('redeemable')}
                     <Image
                       src={circleHelp}
                       alt="circle help icon"
@@ -136,7 +136,7 @@ const Redeem = ({ handleCloseDialog }) => {
                   </p>
                   <div className="flex items-center">
                     <span className="text-green-400 text-xs underline">
-                      0.0000 SC
+                      0.0000 {t('sc')}
                     </span>
                     <Image
                       src={equalApprox}
@@ -187,7 +187,7 @@ const Redeem = ({ handleCloseDialog }) => {
           </div>
 
           <div>
-            <Label>Bitcoin(BTC) Address</Label>
+            <Label> {t('bitcoinAddress')}</Label>
             <Input
               disabled
               type="text"
@@ -196,7 +196,8 @@ const Redeem = ({ handleCloseDialog }) => {
           </div>
           <div className="space-y-2">
             <div className="flex justify-between">
-              <span className="text-sm font-bold">Transaction Fee:</span>
+              <span className="text-sm font-bold">
+              {t('transactionFee')}:</span>
               <span className="text-green-400 font-semibold">
                 0.05 {selectedCrypto?.name?.toUpperCase()}
               </span>
@@ -205,7 +206,8 @@ const Redeem = ({ handleCloseDialog }) => {
           <div>
             <div className="flex justify-between ">
               <p className="flex items-center">
-                <span className="text-sm font-bold">Estimate Receive:</span>
+                <span className="text-sm font-bold">
+                {t('estimateReceive')}:</span>
                 <Image
                   src={circleHelp}
                   alt="circle help icon"
@@ -234,9 +236,7 @@ const Redeem = ({ handleCloseDialog }) => {
           </div>
           <div className="bg-[rgb(var(--lb-blue-900))] p-3 rounded-md">
             <p className="text-gray-400">
-              Note: Most redemptions are completed instantly. However, in rare
-              cases, large or suspicious redemptions may require a 1-24 hours
-              review process. Thank you for your patience.
+            {t('redemptionNote')} 
             </p>
           </div>
           <Button
@@ -245,7 +245,7 @@ const Redeem = ({ handleCloseDialog }) => {
             type="submit"
             className="w-full bg-green-400 hover:bg-green-300 cursor-pointer text-black"
           >
-            Reedem
+           {t('redeem')}
           </Button>
           <CustomToast
             showToast={showToast}

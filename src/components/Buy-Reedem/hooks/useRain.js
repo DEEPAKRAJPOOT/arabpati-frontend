@@ -1,17 +1,29 @@
 import { useState } from 'react';
 import { RainCurrencyList } from '../constants';
+import { useTranslation } from 'react-i18next';
 
 const useRain = () => {
-    const rainCurrencyList = RainCurrencyList;
-    const [currency, setCurrency] = useState(rainCurrencyList[1]);
-    const [playerType, setPlayerType] = useState('All');
-    const [message, setMessage] = useState('Good luck everyone!');
+  const { t } = useTranslation();
+  const rainCurrencyList = RainCurrencyList;
+  const [currency, setCurrency] = useState(rainCurrencyList[1]);
+  const [playerType, setPlayerType] = useState('All');
+  const [message, setMessage] = useState('Good luck everyone!');
 
-    const handleSelect = (item)=>{
-        setCurrency(item);
-    };
+  const handleSelect = (item) => {
+    setCurrency(item);
+  };
 
-    return { rainCurrencyList, setCurrency, setPlayerType, setMessage, currency, playerType, message,handleSelect };
+  return {
+    t,
+    rainCurrencyList,
+    setCurrency,
+    setPlayerType,
+    setMessage,
+    currency,
+    playerType,
+    message,
+    handleSelect,
+  };
 };
 
 export default useRain;

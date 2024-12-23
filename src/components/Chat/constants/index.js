@@ -1,19 +1,19 @@
 import { avatar1, avatar2, avatar3 } from '@/assets/png';
-import { chestAndCard, notice, peoples, rain, task } from '@/assets/svg';
+import { notice, task } from '@/assets/svg';
 
 export const chatNavBtnData = [
-  {
-    id: 1,
-    icon: chestAndCard,
-    path: '/',
-    tooltip: 'Chest & Card',
-  },
-  {
-    id: 2,
-    icon: rain,
-    path: '/',
-    tooltip: 'Rain',
-  },
+  // {
+  //   id: 1,
+  //   icon: chestAndCard,
+  //   path: '/',
+  //   tooltip: 'Chest & Card',
+  // },
+  // {
+  //   id: 2,
+  //   icon: rain,
+  //   path: '/',
+  //   tooltip: 'Rain',
+  // },
   {
     id: 3,
     icon: notice,
@@ -28,12 +28,12 @@ export const chatNavBtnData = [
     tooltip: 'Task',
     value: 7,
   },
-  {
-    id: 5,
-    icon: peoples,
-    path: '/',
-    tooltip: 'Friends',
-  },
+  // {
+  //   id: 5,
+  //   icon: peoples,
+  //   path: '/',
+  //   tooltip: 'Friends',
+  // },
 ];
 
 export const chatData = [

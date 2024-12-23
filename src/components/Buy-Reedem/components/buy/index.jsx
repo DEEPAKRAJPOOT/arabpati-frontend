@@ -23,7 +23,7 @@ const Buy = () => {
       </>
     );
   };
-  const { buyPacakageData, buyPacakageLoading } = useBuy();
+  const { buyPacakageData, buyPacakageLoading, t } = useBuy();
   return (
     <div className="">
       <Image
@@ -31,9 +31,7 @@ const Buy = () => {
         alt="store banner image"
         className="my-4 w-[95%] mx-auto "
       />
-      <p className="text-green-300 ml-3">
-        Get 1 treasure chest for every purchase of 10$
-      </p>
+      <p className="text-green-300 ml-3">{t('treasureChestOffer')}</p>
       {isEmpty(buyPacakageData) && !buyPacakageLoading ? (
         <CustomNoDataFound />
       ) : buyPacakageLoading ? (
@@ -47,7 +45,10 @@ const Buy = () => {
             >
               <CardHeader className="flex flex-row items-center m-0 p-0 bg-blue-950 rounded-t-lg">
                 <Image src={usd} alt="usd image" className="w-5 h-5 m-2" />
-                <p className="text-sm"> {`${item.scCoin} Free ss Cash`}</p>
+                <p className="text-sm">
+                  {' '}
+                  {`${item.scCoin} ${t('freeSsCash')}`}
+                </p>
               </CardHeader>
               <CardContent className="m-0 p-0">
                 <Image
@@ -62,7 +63,7 @@ const Buy = () => {
                   {item.gcCoin}
                 </p>
                 <p className="text-white font-bold text-center text-sm">
-                  Gold Coins
+                  {t('goldCoins')}
                 </p>
               </CardContent>
               <CardFooter className="m-0 p-0">
@@ -74,9 +75,7 @@ const Buy = () => {
           ))}
         </div>
       )}
-      <p className="text-gray-400 text-center">
-        Maximum puchase of $9000 USD per day
-      </p>
+      <p className="text-gray-400 text-center">{t('maxPurchasePerDay')}</p>
     </div>
   );
 };

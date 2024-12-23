@@ -1,15 +1,17 @@
 import { createTicket } from '@/services/postRequest';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
-const useCreateTicket = ({handleClick}) => {
+const useCreateTicket = ({ handleClick }) => {
   const [loading, setLoading] = useState(false);
   const [showToast, setShowToast] = useState(false);
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('success');
-  const { control, handleSubmit,reset } = useForm({
+  const { control, handleSubmit, reset } = useForm({
     mode: 'onBlur',
   });
+  const { t } = useTranslation();
 
   const onSubmit = async (formData) => {
     setLoading(true);
@@ -38,6 +40,7 @@ const useCreateTicket = ({handleClick}) => {
     setShowToast,
     control,
     handleSubmit,
+    t,
   };
 };
 

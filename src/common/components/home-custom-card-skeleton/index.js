@@ -2,7 +2,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export default function HomeCustomCardSkeleton({ rows = 10 }) {
   return (
-    <div className="flex gap-3 mt-4 w-full mx-auto w-[93%] sm:w-[98%] overflow-scroll justify-center">
+    <div className="flex gap-3 mt-4 w-full mx-auto w-[93%] sm:w-[98%] overflow-x-hidden-scroll justify-center">
       {Array.from(new Array(rows)).map((_, rowIndex) => (
         <div
           key={rowIndex}

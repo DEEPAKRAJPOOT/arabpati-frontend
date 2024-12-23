@@ -13,7 +13,6 @@ import { Textarea } from '@/components/ui/textarea';
 import CustomToast from '@/common/components/custom-toaster';
 
 const TicketMessage = ({ ticketId }) => {
-
   const {
     ticketMessageData,
     user,
@@ -26,6 +25,7 @@ const TicketMessage = ({ ticketId }) => {
     setShowToast,
     showToast,
     toastStatus,
+    t,
   } = useTicketMessage({
     ticketId,
   });
@@ -44,9 +44,7 @@ const TicketMessage = ({ ticketId }) => {
         <div className="border border-[rgb(var(--lb-blue-400))]  my-3 rounded-sm">
           <div className="flex items-center gap-2 border-b border-[rgb(var(--lb-blue-400))] p-3 ">
             <AvatarIcon className="h-10 w-10">
-              <AvatarImage src={profileImage} alt="avatar" >
-              
-              </AvatarImage>
+              <AvatarImage src={profileImage} alt="avatar"></AvatarImage>
               <AvatarFallback>
                 <Image
                   src={headPortrait}
@@ -123,7 +121,7 @@ const TicketMessage = ({ ticketId }) => {
                   disabled={dataLoading}
                   loading={dataLoading}
                 >
-                  Submit
+                  {t('submit')}
                 </Button>
               </div>
             </form>
@@ -136,7 +134,7 @@ const TicketMessage = ({ ticketId }) => {
                 height={80}
               />
               <p className="text-sm font-semibold text-[rgb(var(--lb-blue-200))]">
-                This ticket has been closed
+              {t('ticketClosed')}
               </p>
             </div>
           )}

@@ -1,8 +1,9 @@
 import { getTicketsMessage } from '@/services/getRequests';
 import { createTicketMessage } from '@/services/postRequest';
 import { useStateContext } from '@/store';
-import  { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 const useTicketMessage = ({ ticketId }) => {
   const [ticketMessageData, setTicketMessageData] = useState([]);
@@ -17,7 +18,7 @@ const useTicketMessage = ({ ticketId }) => {
   const { control, handleSubmit, reset } = useForm({
     mode: 'onBlur',
   });
-
+  const { t } = useTranslation();
   const fetchTickets = async () => {
     setDataLoading(true);
     try {
@@ -53,23 +54,19 @@ const useTicketMessage = ({ ticketId }) => {
     }
   };
   const formatDate = (dateString) => {
-
-
     const date = new Date(dateString);
     if (isNaN(date)) {
       return 'Invalid Date';
     }
 
-    
     const formattedDate = date.toISOString().split('T')[0];
 
- 
     let hours = date.getHours();
     const minutes = date.getMinutes().toString().padStart(2, '0');
     const seconds = date.getSeconds().toString().padStart(2, '0');
     const ampm = hours >= 12 ? 'PM' : 'AM';
 
-    hours = hours % 12 || 12; 
+    hours = hours % 12 || 12;
 
     const formattedTime = `${hours.toString().padStart(2, '0')}:${minutes}:${seconds} ${ampm}`;
 
@@ -88,6 +85,7 @@ const useTicketMessage = ({ ticketId }) => {
     message,
     showToast,
     setShowToast,
+    t,
   };
 };
 

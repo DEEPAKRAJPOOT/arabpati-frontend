@@ -6,8 +6,9 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStateContext } from '@/store';
 
-const useUserAuth = ({ setOpen = () => { }, isSignUp = false }) => {
+const useUserAuth = ({ setOpen = () => {}, isSignUp = false }) => {
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useRouter();
   const { dispatch } = useStateContext();
 
@@ -26,8 +27,12 @@ const useUserAuth = ({ setOpen = () => { }, isSignUp = false }) => {
       const response = await apiCall(value);
       const { data = {} } = response || {};
 
-      const { user: userInfo, accessToken } = data || {};
-      const token = accessToken || data?.user?.token;
+      const { data: userData = {}, user: userInfo, accessToken,  } = data || {};
+
+      const { user = {} } = userData || {};
+
+      const token = isSignUp ?  user?.token: accessToken;
+      
 
       dispatch({ type: 'SET_USER', payload: userInfo });
 
@@ -51,6 +56,16 @@ const useUserAuth = ({ setOpen = () => { }, isSignUp = false }) => {
       }
     }
   };
-  return { control, handleSubmit, onSubmit, loading };
+  const togglePasswordVisibility = () => {
+    setShowPassword((prev) => !prev);
+  };
+  return {
+    control,
+    handleSubmit,
+    onSubmit,
+    loading,
+    showPassword,
+    togglePasswordVisibility,
+  };
 };
 export default useUserAuth;

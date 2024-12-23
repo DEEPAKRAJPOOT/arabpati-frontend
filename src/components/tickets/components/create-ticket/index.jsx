@@ -18,30 +18,23 @@ const CreateTicket = ({ handleClick }) => {
     setShowToast,
     control,
     handleSubmit,
+    t,
   } = useCreateTicket({ handleClick });
 
   return (
     <>
       <div className="w-[100%] px-3 border-b border-dotted border-white py-2 mb-2">
         <ol className="text-sm text-[rgb(var(--lb-blue-200))]">
-          <h3>Notice</h3>
-          <li>
-            1. Ticket is only used to solve problems. For more discussion,
-            please contact online customer service.
-          </li>
-          <li>
-            2. If the topic of the question is incorrectly selected, the ticket
-            will be closed directly.
-          </li>
-          <li>
-            3. Ticket response time is usually 2 to 24 hours, please be patient.
-          </li>
-          <li>4. Response speed on weekends will be slower than usual.</li>
+          <h3>{t('notice')}</h3>
+          <li>1. {t('ticketDescription')}</li>
+          <li>2. {t('ticketClosureWarning')}</li>
+          <li>3. {t('ticketResponseTime')}</li>
+          <li>4. {t('weekendResponseTime')}</li>
         </ol>
       </div>
 
       <div className="w-[100%] px-3 mb-2">
-        <h3 className="text-white font-bold text-sm">Create a New Ticket</h3>
+        <h3 className="text-white font-bold text-sm">{t('createNewTicket')}</h3>
         <form onSubmit={handleSubmit(onSubmit)}>
           {/* <Controller
             name="category"
@@ -100,7 +93,7 @@ const CreateTicket = ({ handleClick }) => {
               disabled={loading}
               loading={loading}
             >
-              Submit
+              {t('submit')}
             </Button>
           </div>
         </form>

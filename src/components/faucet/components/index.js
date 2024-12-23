@@ -46,7 +46,7 @@ const Faucet = ({ isOpen, handleClick }) => {
   // if (loading) return <CustomCardSkeleton rows={1} />;
   return (
     <Dialog open={isOpen} onOpenChange={handleClick} className="border-none">
-      <DialogContent className="max-w-[500]  max-h-[420] mx-auto mb-6 rounded-lg bg-[hsl(var(--main-background))] shadow-lg border-none">
+      <DialogContent className="max-w-lg  max-h-[420] mx-auto mb-6 rounded-lg bg-[hsl(var(--main-background))] shadow-lg border-none">
         <DialogHeader className="flex flex-row justify-between">
           <div className="flex justify-center items-center space-x-2">
             <Image src={faucetIcon} alt="sotre image" />

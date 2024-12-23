@@ -33,6 +33,7 @@ export const PROFILE_ITEMS = [
     icon: vip,
     label: 'VIP',
     value: 'vip',
+    button: true,
   },
   // {
   //   icon: affiliate,

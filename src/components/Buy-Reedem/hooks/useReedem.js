@@ -4,8 +4,10 @@ import { REEDEM_DROPDOWN_LIST } from '../constants';
 import { WithdrawPayment } from '@/services/postRequest';
 import { useStateContext } from '@/store';
 import { useRouter } from 'next/navigation';
+import { useTranslation } from 'react-i18next';
 
 const useReedem = () => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const cryptoCurency = REEDEM_DROPDOWN_LIST;
   const [selectedCrypto, setSelectedCrypto] = useState(cryptoCurency[0]);
@@ -68,6 +70,7 @@ const useReedem = () => {
   };
 
   return {
+    t,
     isOpen,
     handleClick,
     handleSelect,

@@ -7,14 +7,14 @@ export const options = [
     label: 'Redeem',
     value: 'redeem',
   },
-  {
-    label: 'Rains',
-    value: 'rains',
-  },
-  {
-    label: 'Tips',
-    value: 'tips',
-  },
+  // {
+  //   label: 'Rains',
+  //   value: 'rains',
+  // },
+  // {
+  //   label: 'Tips',
+  //   value: 'tips',
+  // },
   {
     label: 'Casino',
     value: 'casino',

@@ -126,7 +126,7 @@ function CoinToggler({ setCurrency = () => {}, isPopupRequired = true }) {
               </span>
               <span className="flex items-center justify-center gap-1">
                 <Image src={usd} alt="Sweepstake Cash" className="w-4 h-4" />
-                <span className="text-[0.9rem]">0.0000 SC</span>
+                <span className="text-[0.9rem]"> {`${(parseFloat(getBalance('PSC')) + parseFloat(getBalance('BSC'))).toFixed(2)} SC`}</span>
               </span>
             </div>
 

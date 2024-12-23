@@ -2,10 +2,11 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const useFooter = () => {
   const [isGamePlay, setIsGamePlay] = useState(false);
-
+  const { t } = useTranslation();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -15,7 +16,7 @@ const useFooter = () => {
       setIsGamePlay(false);
     }
   }, [pathname]);
-  return { isGamePlay };
+  return { isGamePlay, t };
 };
 
 export default useFooter;
