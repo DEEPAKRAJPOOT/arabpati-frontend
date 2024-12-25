@@ -12,8 +12,10 @@ const handleResponse = async (response) => {
   if (!response.ok) {
     const { status } = response;
     if (status === 401 || status === 403) {
-      removeLoginToken();
-      // Implement redirection logic if required, e.g., window.location.href = '/login';
+      if (getAccessToken()) {
+        removeLoginToken();
+      }
+      // window.location.href = '/';
     }
     const errorData = await response.json();
     throw errorData.errors;
