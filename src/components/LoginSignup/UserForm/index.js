@@ -43,7 +43,7 @@ const UserForm = ({ controls, isSignUp = false, setOpen }) => {
               return (
                 <div>
                   {!isCheckbox && (
-                    <label className="text-blue-100 tw-font-bold">
+                    <label className="text-blue-100 tw-font-bold text-left">
                       {item.label}
                     </label>
                   )}

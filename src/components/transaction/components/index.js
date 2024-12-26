@@ -12,7 +12,7 @@ import Tab from './tab';
 const Transactions = ({ isOpen, handleClick, buttonType = 'buy' }) => {
   return (
     <Dialog open={isOpen} onOpenChange={handleClick} className="max-w-[500px]">
-      <DialogContent className="max-w-lg max-h-[500px] mx-auto mb-6 rounded-lg shadow-lg border-none" style={{ width: '500px' }}>
+      <DialogContent className="max-w-lg max-h-[500px] w-full mx-auto mb-6 rounded-lg shadow-lg border-none">
         <DialogHeader className="flex flex-row justify-between max-h-10">
           <div className="flex justify-center items-center space-x-2">
             <Image

@@ -1,12 +1,6 @@
 'use client';
-import {
-  maximize,
-  minimize,
-  star,
-  // status
-} from '@/assets/svg';
+import { heart, heartLike, maximize, minimize } from '@/assets/svg';
 import Image from 'next/image';
-import React from 'react';
 import useBottom from '../../hook/useBottom';
 // import LiveStatusModal from '../live-status-modal';
 
@@ -16,6 +10,8 @@ const GamePlayBottom = ({ gamePlayRef, handleIsDemo, isDemo }) => {
     // setModalOpen,
     toggleFullscreen,
     isFullscreen,
+    favSucess,
+    handleFavoriteGame,
   } = useBottom(gamePlayRef);
 
   return (
@@ -29,14 +25,19 @@ const GamePlayBottom = ({ gamePlayRef, handleIsDemo, isDemo }) => {
           className="cursor-pointer"
           onClick={toggleFullscreen}
         />
-        <Image
+        {/* <Image
           src={star}
           alt="favourite"
           height={20}
           width={20}
           className="cursor-pointer"
           // onClick={() => setModalOpen(!isModalOpen)}
-        />
+        /> */}
+        {favSucess ? (
+          <Image src={heartLike} alt="Game Img" onClick={handleFavoriteGame}/>
+        ) : (
+          <Image src={heart} alt="Game Img" onClick={handleFavoriteGame} />
+        )}
         {/* <Image
           src={status}
           alt="live status"

@@ -78,7 +78,7 @@ const Profile = () => {
                             {...field}
                             className={`${
                               error ? 'border-red-500' : ''
-                            } border-[rgb(var(--lb-blue-200))] bg-transparent focus:ring-0 w-full sm:max-w-[70%] md:max-w-[100%]`}
+                            } border-[rgb(var(--lb-blue-200))] text-white bg-transparent focus:ring-0 w-full sm:max-w-[70%] md:max-w-[100%]`}
                             {...(item.type === 'select' && { options })}
                           />
                         )}

@@ -5,22 +5,30 @@ import GamePlayBottom from './game-play-bottom';
 
 const GamePlay = () => {
   const gamePlayRef = useRef(null);
-  const { gamePlayUrl, isGameTypeSelected, handleIsDemo, isDemo } =
+  const { gamePlayUrl, isGameTypeSelected, handleIsDemo, isDemo, isLoading } =
     useGamePlay();
 
   return (
     <div className="bg-[hsl(var(--main-background))]">
       <div className="relative h-[72vh] md:h-[83vh] w-full bg-gray-800">
-        <iframe
-          sandbox="allow-same-origin allow-scripts"
-          // referrerPolicy="no-referrer|no-referrer-when-downgrade|origin"
-          ref={gamePlayRef}
-          src={gamePlayUrl}
-          title="game-play"
-          className={`border-none w-full h-full ${!isGameTypeSelected && 'blur-sm'}`}
-          width="100%"
-          height="100%"
-        ></iframe>
+        {isLoading ? (
+          <div class="flex items-center justify-center h-full ">
+            <div class="relative w-16 h-16">
+              <div class="w-full h-full border-4 border-t-transparent border-white rounded-full animate-spin"></div>
+            </div>
+          </div>
+        ) : (
+          <iframe
+            sandbox="allow-same-origin allow-scripts"
+            // referrerPolicy="no-referrer|no-referrer-when-downgrade|origin"
+            ref={gamePlayRef}
+            src={gamePlayUrl}
+            title="game-play"
+            className={`border-none w-full h-full ${!isGameTypeSelected && 'blur-sm'}`}
+            width="100%"
+            height="100%"
+          ></iframe>
+        )}
         {!isGameTypeSelected && (
           <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50">
             <div className="flex gap-4">

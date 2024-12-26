@@ -58,3 +58,7 @@ export const getTickets = (payload) =>
 
 export const getTicketsMessage = (payload) =>
   getRequest(`${API_URL}/ticket/message`, payload);
+
+export const getVipService = (payload) =>
+  getRequest(`${API_URL}/vip-tier/`, payload);
+

@@ -12,34 +12,28 @@ const useGetUserDeatil = () => {
 
   const getUser = async () => {
     setUserLoading(true);
+    dispatch({ type: 'SET_USER_LOADING', payload: userLoading });
     setUserError(null);
     try {
       const response = await getUserDetails();
-      setUserData(response?.data);
+      dispatch({ type: 'SET_USER', payload: response.data });
+      setUserData(response.data);
     } catch (err) {
       setUserError(err.message);
+      dispatch({ type: 'SET_USER_ERROR', payload: userError });
     } finally {
       setUserLoading(false);
+      dispatch({ type: 'SET_USER_LOADING', payload: userLoading });
     }
   };
   useEffect(() => {
-    if (getAccessToken())
-      getUser();
+    if (getAccessToken()) getUser();
   }, []);
-
-  useEffect(() => {
-    if (userData && !userLoading && !userError) {
-      dispatch({ type: 'SET_USER', payload: userData });
-      dispatch({ type: 'SET_USER_LOADING', payload: userLoading });
-      dispatch({ type: 'SET_USER_ERROR', payload: userError });
-    }
-  }, [userData, userLoading, userError, dispatch]);
-
   return {
     userData,
     userLoading,
     userError,
-    getUser
+    getUser,
   };
 };
 

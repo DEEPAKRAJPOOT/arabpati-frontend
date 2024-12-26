@@ -1,8 +1,39 @@
 /* eslint-disable no-undef */
+import { removeFav } from '@/services/deleteRequest';
+import { getAllGames } from '@/services/getRequests';
+import { addFav } from '@/services/postRequest';
+import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 const useBottom = (gamePlayRef) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const { gameId } = useParams();
+  const router = useRouter();
+  const isFav = router.state?.isFavorite;
+  const [favSucess, setFavSucess] = useState(false);
+  console.log('gameId', gameId);
+  console.log('extraData', router.state);
+  useEffect(() => {
+    // Access the state object
+  }, [router]);
+
+  const getFavorite = async () => {
+    try {
+      const response = await getAllGames();
+      console.log('response', response.data.categoryGames);
+    const game = response.data.categoryGames.find(game => game.id === gameId);
+    console.log('game', game);
+    } catch (error) {
+      console.log('error', error);
+    }
+  };
+  useEffect(() => {
+    getFavorite();
+  }, []);
+
+  const handleFavoriteGame = () => {
+    handleFav({ gameId, isFav });
+  };
 
   const toggleFullscreen = () => {
     if (!isFullscreen) {
@@ -63,9 +94,32 @@ const useBottom = (gamePlayRef) => {
     };
   }, []);
 
+  const handleFav = async ({ gameId, isFav }) => {
+    if (isFav) {
+      await removeFav({
+        casinoGameId: gameId,
+        userId: user?.userId,
+      });
+      setFavSucess(false);
+    } else {
+      try {
+        try {
+          await addFav({ casinoGameId: gameId, userId: user?.userId });
+          setFavSucess(true);
+        } catch (error) {
+          console.log('error', error);
+        }
+      } catch (e) {
+        console.log(e);
+      }
+    }
+  };
+
   return {
     isFullscreen,
     toggleFullscreen,
+    handleFavoriteGame,
+    favSucess,
   };
 };
 

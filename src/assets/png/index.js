@@ -36,6 +36,7 @@ import rank3 from './rank-3.png';
 import ticketClose from './ticketclose.png';
 import historyNoData from './history_noData.png';
 import noDataFound from './nodatafound.png';
+import vipIcon from './vipimage.png';
 
 export {
   logoImage,
@@ -75,4 +76,5 @@ export {
   ticketClose,
   historyNoData,
   noDataFound,
+  vipIcon,
 };

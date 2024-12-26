@@ -1,48 +1,59 @@
 'use client';
 
-import * as React from 'react';
-import { format } from 'date-fns';
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Calendar } from '@/components/ui/calendar';
 import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
 } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
+import * as React from 'react';
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
 
-function DatePicker(props) {
-    const [date, setDate] = React.useState();
-    const onSelect = (event) => {
-        setDate(event);
-        props.onChange(date);
-    };
+function CustomDatePicker({ onChange, className, ...props }) {
+  const [date, setDate] = React.useState(null);
+  const [isOpen, setIsOpen] = React.useState(false);
 
-    return (
-        <Popover>
-            <PopoverTrigger asChild>
-                <Button
-                    variant={'outline'}
-                    className={cn(
-                        'w-full justify-start text-left font-normal',
-                        !date && 'text-muted-foreground',
-                        props.className
-                    )}
-                >
-                    {/* <CalendarIcon /> */}
-                    {date ? format(date, 'PPP') : <span>Pick a date</span>}
-                </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0" align="start">
-                <Calendar
-                    mode="single"
-                    selected={date}
-                    onSelect={onSelect}
-                    initialFocus
-                    {...props}
-                />
-            </PopoverContent>
-        </Popover>
-    );
+  const handleSelect = (selectedDate) => {
+    setDate(selectedDate);
+    if (onChange) {
+      onChange(selectedDate);
+    }
+    setIsOpen(false);
+  };
+
+  return (
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          className={cn(
+            'w-full justify-start text-left font-normal p-2 bg-white border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500',
+            !date && 'text-gray-500',
+            className
+          )}
+        >
+          {date ? date.toLocaleDateString() : <span>Pick a date</span>}
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        className="w-auto p-0 bg-white rounded-lg shadow-lg border border-gray-200"
+        align="start"
+      >
+        <DatePicker
+          selected={date}
+          onChange={handleSelect}
+          showTimeSelect={false}
+          inline
+          showYearDropdown
+          dropdownMode="select"
+          onClickOutside={() => setIsOpen(false)}
+          {...props}
+        />
+      </PopoverContent>
+    </Popover>
+  );
 }
-export default DatePicker;
+
+export default CustomDatePicker;
