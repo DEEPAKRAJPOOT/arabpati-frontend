@@ -41,9 +41,9 @@ const UserForm = ({ controls, isSignUp = false, setOpen }) => {
             render={({ field, fieldState }) => {
               const error = fieldState?.error;
               return (
-                <div>
+                <div className="text-left">
                   {!isCheckbox && (
-                    <label className="text-blue-100 tw-font-bold text-left">
+                    <label className="text-blue-100 tw-font-bold">
                       {item.label}
                     </label>
                   )}

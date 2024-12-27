@@ -2,9 +2,9 @@ import { noDataFound } from '@/assets/png';
 import Image from 'next/image';
 import React from 'react';
 
-const CustomNoDataFound = () => {
+const CustomNoDataFound = ({className=''}) => {
   return (
-    <div className="flex flex-col items-center mt-4 justify-center h-[400px]">
+    <div className={`flex flex-col items-center mt-4 justify-center h-[400px] ${className}`}>
       <Image
         src={noDataFound}
         alt="No data available"

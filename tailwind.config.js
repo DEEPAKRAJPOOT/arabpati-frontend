@@ -12,7 +12,7 @@ module.exports = {
     extend: {
       screens: {
         'sm': '533px',
-        'md': '700px',
+        'md': '768px',
       },
       transitionProperty: {
         height: 'height',

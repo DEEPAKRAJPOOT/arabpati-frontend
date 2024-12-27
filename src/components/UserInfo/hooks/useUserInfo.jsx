@@ -5,10 +5,10 @@ import { useEffect, useState } from 'react';
 const useUserInfo = () => {
   const [isOpen, setIsOpen] = useState(true);
   // const [userData, setUserData] = useState([]);
-  const [userLoading, setUserLoading] = useState(false);
+  // const [userLoading, setUserLoading] = useState(false);
   const [userError, setUserError] = useState(null);
   const {
-    state: { user },
+    state: { user,userLoading },
   } = useStateContext();
   const router = useRouter();
   const handleClose = () => {
@@ -18,7 +18,7 @@ const useUserInfo = () => {
     router.push('/setting?active=profile');
   };
   useEffect(() => {
-    setUserLoading(false);
+    // setUserLoading(false);
     setUserError(null);
   }, []);
 

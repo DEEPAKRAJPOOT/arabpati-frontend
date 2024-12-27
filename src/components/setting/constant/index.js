@@ -40,7 +40,7 @@ export const BASIC_INFO_FORM_CONTROLS = [
     label: 'Date of Birth',
     type: 'date',
     placeholder: 'Date of Birth',
-    // required: 'This field is required',
+    required: 'This field is required',
     // width: '400px',
   },
   // {

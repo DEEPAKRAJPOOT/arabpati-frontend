@@ -16,7 +16,7 @@ const Category = () => {
     limit,
     totalCount,
     setLimit,
-    defaultLimit
+    defaultLimit,
   } = useCategoryGames();
   const loading = gameLoading || providerLoading;
 
@@ -43,7 +43,7 @@ const Category = () => {
           <CustomNoDataFound />
         ) : (
           <div className="overflow-hidden mx-auto w-[96%] sm:w-[95%]">
-            <div className="flex w-full flex-wrap gap-2 sm:gap-3 mx-auto w-[96%] sm:w-[95%]">
+            <div className="grid  grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:flex w-full flex-wrap gap-2 sm:gap-3 mx-auto">
               {formateData?.map((game) => (
                 <Card
                   key={game.id}

@@ -33,6 +33,7 @@ export const getAccessToken = () => {
 export const removeLoginToken = () => {
   localStorage.removeItem('access-token');
   window.location.reload();
+  window.location.replace('/');
 };
 
 export const addLoginToken = (value) => {

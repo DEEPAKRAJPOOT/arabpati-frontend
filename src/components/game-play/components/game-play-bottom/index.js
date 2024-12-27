@@ -4,7 +4,7 @@ import Image from 'next/image';
 import useBottom from '../../hook/useBottom';
 // import LiveStatusModal from '../live-status-modal';
 
-const GamePlayBottom = ({ gamePlayRef, handleIsDemo, isDemo }) => {
+const GamePlayBottom = ({ gamePlayRef, handleIsDemo, isDemo, isFavourite }) => {
   const {
     // isModalOpen,
     // setModalOpen,
@@ -12,7 +12,7 @@ const GamePlayBottom = ({ gamePlayRef, handleIsDemo, isDemo }) => {
     isFullscreen,
     favSucess,
     handleFavoriteGame,
-  } = useBottom(gamePlayRef);
+  } = useBottom(gamePlayRef,isFavourite);
 
   return (
     <div className="flex items-center justify-between p-4 rounded-lg h-[63]">
