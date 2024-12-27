@@ -27,7 +27,7 @@ const useGamePlay = () => {
         isDemo: isDemo,
       };
       const response = await getGamePlay(payload);
-      setGamePlayUrl(response?.data);
+      setGamePlayUrl(response?.data?.gameLauchUrl);
       // setGamePlayUrl();
     } catch (error) {
       setIsError(true);
