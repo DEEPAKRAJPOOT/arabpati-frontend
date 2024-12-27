@@ -12,9 +12,9 @@ const GamePlay = () => {
     <div className="bg-[hsl(var(--main-background))]">
       <div className="relative h-[72vh] md:h-[83vh] w-full bg-gray-800">
         {isLoading ? (
-          <div class="flex items-center justify-center h-full ">
-            <div class="relative w-16 h-16">
-              <div class="w-full h-full border-4 border-t-transparent border-white rounded-full animate-spin"></div>
+          <div className="flex items-center justify-center h-full ">
+            <div className="relative w-16 h-16">
+              <div className="w-full h-full border-4 border-t-transparent border-white rounded-full animate-spin"></div>
             </div>
           </div>
         ) : (
@@ -57,6 +57,7 @@ const GamePlay = () => {
         gamePlayRef={gamePlayRef}
         handleIsDemo={handleIsDemo}
         isDemo={isDemo}
+        isFavourite={gamePlayUrl?.isFavourite}
       />
     </div>
   );

@@ -1,4 +1,5 @@
 'use client';
+import useGetUserDeatil from '@/common/hook/useGetUserDeatil';
 import { getFaucetService } from '../../../services/getRequests';
 import { awailFaucet } from '@/services/postRequest';
 import { useEffect, useState } from 'react';
@@ -20,6 +21,7 @@ const useFaucet = ({ handleClick }) => {
   const [active, setActive] = useState(false);
   const [isFaucetClaimed, setIsFaucetClaimed] = useState(false);
   const [verified, setVerified] = useState(false);
+  const {getUser}= useGetUserDeatil();
 
   const getFaucet = async () => {
     setLoading(true);
@@ -51,11 +53,14 @@ const useFaucet = ({ handleClick }) => {
 
     try {
       const response = await awailFaucet(data);
-      setMessage(response?.data?.message);
+      setMessage(response?.data?.message || 'Claimed Successfully');
       setStatus('success');
       setShowToast(true);
       setIsFaucetClaimed(true);
-      handleClick();
+      setTimeout(() => {
+        handleClick();
+      }, 3000);
+      getUser();
     } catch (apiError) {
       setMessage(apiError.message || 'Something went wrong!');
       setStatus('error');

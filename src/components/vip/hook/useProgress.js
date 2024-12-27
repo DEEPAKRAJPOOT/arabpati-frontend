@@ -1,25 +1,28 @@
 import { getVipService } from '@/services/getRequests';
 import { useStateContext } from '@/store';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 const useProgress = () => {
   const {
     state: { user },
   } = useStateContext();
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(false);
   const getVipRewards = async () => {
+    setLoading(true);
     try {
       const response = await getVipService();
-      console.log(response);
+      setData(response?.data?.data?.vipTiers);
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
-
-    //    const response = await getVipService();
   };
   useEffect(() => {
     getVipRewards();
   }, []);
-  return { user };
+  return { user, data, loading };
 };
 
 export default useProgress;

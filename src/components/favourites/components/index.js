@@ -66,6 +66,8 @@ const Favourites = () => {
                   }
                   isFavorite={games?.CasinoGames?.isFavorite}
                   casinoGameId={games?.CasinoGames?.casinoGameId}
+                  id={games?.CasinoGames?.id}
+                  {...games}
                 />
               ))}
             </div>

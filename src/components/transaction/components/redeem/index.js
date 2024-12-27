@@ -16,7 +16,7 @@ const Redeem = ({ data, limit, loading }) => {
       />
     );
   if (isEmpty(data)) {
-    return <CustomNoDataFound />;
+    return <CustomNoDataFound className="h-[260]" />;
   }
 
   return (

@@ -20,7 +20,7 @@ const Casino = () => {
     handleCategoryChange,
     limit,
     setLimit,
-    defaultLimit
+    defaultLimit,
   } = useProvider();
 
   const {
@@ -85,19 +85,23 @@ const Casino = () => {
         {isEmpty(formateData) && !loading ? (
           <CustomNoDataFound />
         ) : (
-          <div className="overflow-hidden mx-auto w-[93%] sm:w-[95%]">
-            <div className="flex w-full flex-wrap gap-2 sm:gap-3 mx-auto w-[94%] sm:w-[95%]">
+          <div className="overflow-hidden mx-auto w-[93%] sm:w-[95%] ">
+            <div className="grid  grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:flex w-full flex-wrap gap-2 sm:gap-3 mx-auto">
               {formateData?.map((game) => (
-                <Card
+                <div
                   key={game.id}
-                  iconUrl={game?.thumbnailUrl?.Image}
-                  casinoGameId={game?.casinoGameId}
-                  isFavorite={game?.isFavorite}
-                  handleFavoriteGame={() =>
-                    handleFavoriteGame(game?.id, game?.isFavorite)
-                  }
-                  {...game}
-                />
+                  className="flex-auto w-auto md:max-w-[160px] md:w-auto lg:max-w-[180px] lg:w-auto md:min-w-[140px] lg:min-w-[160px] h-auto "
+                >
+                  <Card
+                    iconUrl={game?.thumbnailUrl?.Image}
+                    casinoGameId={game?.casinoGameId}
+                    isFavorite={game?.isFavorite}
+                    handleFavoriteGame={() =>
+                      handleFavoriteGame(game?.id, game?.isFavorite)
+                    }
+                    {...game}
+                  />
+                </div>
               ))}
             </div>
             <PaginationSection
