@@ -19,7 +19,7 @@ import useUserInfo from '../hooks/useUserInfo';
 
 const UserInfo = ({ isOpen, handleClick }) => {
   const { userData, handleClickEdit, userLoading } = useUserInfo();
-  const { username, profileImage } = userData;
+  const { username, profileImage } = userData||{};
   return (
     <Dialog open={isOpen} onOpenChange={handleClick}>
       <DialogContent className="w-full max-w-lg p-6 rounded-md border-none">

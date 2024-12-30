@@ -3,7 +3,7 @@ import { useParams } from 'next/navigation';
 import { getGamePlay } from '@/services/getRequests';
 import { useStateContext } from '@/store';
 const useGamePlay = () => {
-  const [gamePlayUrl, setGamePlayUrl] = useState(null);
+  const [gamePlayData, setGamePlayData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isGameTypeSelected, setIsGameTypeSelected] = useState(false);
   const [isDemo, setIsDemo] = useState(true);
@@ -27,8 +27,7 @@ const useGamePlay = () => {
         isDemo: isDemo,
       };
       const response = await getGamePlay(payload);
-      setGamePlayUrl(response?.data?.gameLauchUrl);
-      // setGamePlayUrl();
+      setGamePlayData(response?.data);
     } catch (error) {
       setIsError(true);
       console.log(error, 'error');
@@ -44,7 +43,7 @@ const useGamePlay = () => {
   }, [gameId, isDemo, selectedCoin]);
 
   return {
-    gamePlayUrl,
+    gamePlayData,
     isLoading,
     isError,
     isGameTypeSelected,

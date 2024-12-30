@@ -7,6 +7,7 @@ import TaskList from '@/components/TaskList/components';
 import Vip from '@/components/vip/components';
 import Faucet from '@/components/faucet/components';
 import LiveSupport from '@/components/live-support/component';
+import BuyReedem from '@/components/Buy-Reedem/components';
 const COMPONENT_MAPPING = {
   tasklist: TaskList,
   notice: Notice,
@@ -17,12 +18,18 @@ const COMPONENT_MAPPING = {
   vip: Vip,
   faucet: Faucet,
   livesupport: LiveSupport,
+  buy: BuyReedem,
+  redeem: BuyReedem,
 };
 const DialogComponentsMapping = ({ isOpen, handleClick, activeUrl }) => {
   const COMPONENT = COMPONENT_MAPPING?.[activeUrl];
 
   return COMPONENT ? (
-    <COMPONENT isOpen={isOpen} handleClick={handleClick} />
+    <COMPONENT
+      isOpen={isOpen}
+      handleClick={handleClick}
+      buttonType={activeUrl}
+    />
   ) : null;
 };
 

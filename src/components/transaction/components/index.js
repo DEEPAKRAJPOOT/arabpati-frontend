@@ -10,6 +10,7 @@ import React from 'react';
 import Tab from './tab';
 
 const Transactions = ({ isOpen, handleClick, buttonType = 'buy' }) => {
+  buttonType = buttonType === 'transaction' && 'buy';
   return (
     <Dialog open={isOpen} onOpenChange={handleClick} className="max-w-[500px]">
       <DialogContent className="max-w-lg max-h-[500px] w-full mx-auto mb-6 rounded-lg shadow-lg border-none">

@@ -64,6 +64,10 @@ export default function CasinoSection({
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex space-x-2 w-[352px]">
           {casinoGames?.map((game) => (
+            <div
+              key={game.id}
+              className="min-w-[110px] md:min-w-[160px]"
+              >
             <Card
               iconUrl={
                 game?.thumbnailUrl?.image ||
@@ -77,6 +81,7 @@ export default function CasinoSection({
               isFavorite={game?.isFavorite}
               id={game?.id}
             />
+            </div>
           ))}
         </div>
       </div>

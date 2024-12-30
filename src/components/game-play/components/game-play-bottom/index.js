@@ -12,7 +12,7 @@ const GamePlayBottom = ({ gamePlayRef, handleIsDemo, isDemo, isFavourite }) => {
     isFullscreen,
     favSucess,
     handleFavoriteGame,
-  } = useBottom(gamePlayRef,isFavourite);
+  } = useBottom(gamePlayRef, isFavourite);
 
   return (
     <div className="flex items-center justify-between p-4 rounded-lg h-[63]">
@@ -25,18 +25,20 @@ const GamePlayBottom = ({ gamePlayRef, handleIsDemo, isDemo, isFavourite }) => {
           className="cursor-pointer"
           onClick={toggleFullscreen}
         />
-        {/* <Image
-          src={star}
-          alt="favourite"
-          height={20}
-          width={20}
-          className="cursor-pointer"
-          // onClick={() => setModalOpen(!isModalOpen)}
-        /> */}
         {favSucess ? (
-          <Image src={heartLike} alt="Game Img" onClick={handleFavoriteGame}/>
+          <Image
+            src={heartLike}
+            alt="Game Img"
+            onClick={handleFavoriteGame}
+            className="cursor-pointer"
+          />
         ) : (
-          <Image src={heart} alt="Game Img" onClick={handleFavoriteGame} />
+          <Image
+            src={heart}
+            alt="Game Img"
+            onClick={handleFavoriteGame}
+            className="cursor-pointer"
+          />
         )}
         {/* <Image
           src={status}

@@ -14,7 +14,7 @@ const COMPONENT_MAPPING = {
   faucet: Faucet,
 };
 const CmsLink = () => {
-  const { cmsData, cmsLoading } = useCms();
+  const { cmsData, cmsLoading, handleOnClick } = useCms();
   const [isOpen, setIsOpen] = useState(false);
 
   const [activeUrl, setActiveUrl] = useState('');
@@ -111,13 +111,19 @@ const CmsLink = () => {
           ) : (
             <div>
               {cmsData?.map(({ cmsPageId, slug, title = {} }) => (
-                <Link
+                // <Link
+                //   key={cmsPageId}
+                //   href={slug}
+                //   className="block mb-2 text-slate-500 text-sm cursor-pointer hover:text-white"
+                // >
+                <div
                   key={cmsPageId}
-                  href={slug}
+                  onClick={()=>handleOnClick(slug)}
                   className="block mb-2 text-slate-500 text-sm cursor-pointer hover:text-white"
                 >
                   {title[DEFAULT_LOCALE] || title?.EN}
-                </Link>
+                </div>
+                // </Link>
               ))}
             </div>
           )}

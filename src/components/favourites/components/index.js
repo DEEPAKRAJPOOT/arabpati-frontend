@@ -54,9 +54,7 @@ const Favourites = () => {
               {data.map((games) => (
                 <Card
                   iconUrl={
-                    games?.CasinoGames?.thumbnailUrl?.Image ||
-                    'https://fungamess.games/images/games/yjow4Z3A7NYOHK4r13VeWnEMX0FJ5LjP3bRUNjen.png'
-                  }
+                    games?.CasinoGames?.thumbnailUrl?.Image}
                   key={games?.CasinoGames?.id}
                   handleFavoriteGame={() =>
                     handleFavoriteGame(

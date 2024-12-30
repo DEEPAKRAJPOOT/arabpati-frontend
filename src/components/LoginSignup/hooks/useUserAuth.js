@@ -29,11 +29,9 @@ const useUserAuth = ({ setOpen = () => {}, isSignUp = false }) => {
       const response = await apiCall(value);
       const { data = {} } = response || {};
 
-      const { data: userData = {}, user: userInfo, accessToken,  } = data || {};
+      const { user: userInfo, accessToken } = data || {};
 
-      const { user = {} } = userData || {};
-
-      const token = isSignUp ? user?.token : accessToken;
+      const token = isSignUp ? data?.user?.token : accessToken;
 
       dispatch({ type: 'SET_USER', payload: userInfo });
 

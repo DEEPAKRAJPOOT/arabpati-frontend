@@ -5,8 +5,9 @@ import GamePlayBottom from './game-play-bottom';
 
 const GamePlay = () => {
   const gamePlayRef = useRef(null);
-  const { gamePlayUrl, isGameTypeSelected, handleIsDemo, isDemo, isLoading } =
+  const { gamePlayData, isGameTypeSelected, handleIsDemo, isDemo, isLoading } =
     useGamePlay();
+  const { gameLauchUrl, isFavourite } = gamePlayData || {};
 
   return (
     <div className="bg-[hsl(var(--main-background))]">
@@ -22,7 +23,7 @@ const GamePlay = () => {
             sandbox="allow-same-origin allow-scripts"
             // referrerPolicy="no-referrer|no-referrer-when-downgrade|origin"
             ref={gamePlayRef}
-            src={gamePlayUrl}
+            src={gameLauchUrl}
             title="game-play"
             className={`border-none w-full h-full ${!isGameTypeSelected && 'blur-sm'}`}
             width="100%"
@@ -57,7 +58,7 @@ const GamePlay = () => {
         gamePlayRef={gamePlayRef}
         handleIsDemo={handleIsDemo}
         isDemo={isDemo}
-        isFavourite={gamePlayUrl?.isFavourite}
+        isFavourite={isFavourite}
       />
     </div>
   );

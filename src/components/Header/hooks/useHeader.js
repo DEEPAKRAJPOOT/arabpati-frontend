@@ -1,5 +1,6 @@
 'use client';
-import { useState } from 'react';
+import useGetUserDeatil from '@/common/hook/useGetUserDeatil';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 function useHeader() {
@@ -7,8 +8,10 @@ function useHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeUrl, setActiveUrl] = useState('');
 
-  // const { userLoading } = useGetUserDeatil();
-
+  const { getUser } = useGetUserDeatil();
+  useEffect(() => {
+    getUser(); 
+  }, []);
   const handleClick = () => {
     setIsOpen((prevState) => !prevState);
   };
@@ -27,7 +30,7 @@ function useHeader() {
     handleButtonClick,
     handleClick,
     // userLoading,
-    activeUrl
+    activeUrl,
   };
 }
 

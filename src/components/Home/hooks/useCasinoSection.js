@@ -21,8 +21,6 @@ function useCasinoSection() {
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const isMobile = useIsMobile();
-  // const [isFavPending, setFavPending] = useState(false);
-  // const [favError, setFavError] = useState(null);
 
   const [favSucess, setFavSucess] = useState(false);
   const router = useRouter();
@@ -56,33 +54,25 @@ function useCasinoSection() {
 
   useEffect(() => {
     getGames();
-    // setFavSucess(false)
   }, [pageNo, limit, favSucess]);
 
   const handleFav = async ({ gameId, isFav }) => {
-
-    // setFavPending(true);
     if (isFav) {
-      const response = await removeFav({
+      await removeFav({
         casinoGameId: gameId,
         userId: user?.userId,
       });
-      setFavSucess(response?.data?.success);
+      setFavSucess(!favSucess);
     } else {
-      // try {
       try {
         await addFav({
           casinoGameId: gameId,
           userId: user?.userId,
         });
-        setFavSucess(true);
+        setFavSucess(!favSucess);
       } catch (error) {
         console.log('error', error);
       }
-      // } catch (e) {
-      // setFavPending(false);
-      // setFavError(e.message);
-      // }
     }
   };
   useEffect(() => {
@@ -120,9 +110,7 @@ function useCasinoSection() {
     canScrollNext,
     canScrollPrev,
     clickHandler,
-    defaultLoadingCount
-    // isFavPending,
-    // favError,
+    defaultLoadingCount,
   };
 }
 

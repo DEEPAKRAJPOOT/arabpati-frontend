@@ -10,8 +10,12 @@ const useBottom = (gamePlayRef, isFavourite) => {
   const { gameId } = useParams();
   const [favSucess, setFavSucess] = useState(isFavourite);
   const handleFavoriteGame = () => {
-    handleFav({ gameId, isFavourite });
+    handleFav({ gameId, isFav: favSucess });
   };
+  useEffect(() => {
+    setFavSucess(isFavourite);
+  }, [isFavourite]);
+
   const {
     state: { user },
   } = useStateContext();
@@ -75,13 +79,12 @@ const useBottom = (gamePlayRef, isFavourite) => {
   }, []);
 
   const handleFav = async ({ gameId, isFav }) => {
-    
     if (isFav) {
       await removeFav({
         casinoGameId: parseInt(gameId),
         userId: user?.userId,
       });
-      setFavSucess(false);
+      setFavSucess(!favSucess);
     } else {
       try {
         try {
@@ -89,7 +92,7 @@ const useBottom = (gamePlayRef, isFavourite) => {
             casinoGameId: parseInt(gameId),
             userId: user?.userId,
           });
-          setFavSucess(true);
+          setFavSucess(!favSucess);
         } catch (error) {
           console.log('error', error);
         }

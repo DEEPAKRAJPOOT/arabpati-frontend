@@ -86,7 +86,7 @@ const Casino = () => {
           <CustomNoDataFound />
         ) : (
           <div className="overflow-hidden mx-auto w-[93%] sm:w-[95%] ">
-            <div className="grid  grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:flex w-full flex-wrap gap-2 sm:gap-3 mx-auto">
+            <div className="grid  grid-cols-3 sm:grid-cols-4 md:flex w-full flex-wrap gap-2 sm:gap-3 mx-auto">
               {formateData?.map((game) => (
                 <div
                   key={game.id}
